@@ -156,7 +156,7 @@ const $=id=>document.getElementById(id);
 const sh='<ellipse cx="60" cy="110" rx="38" ry="6" fill="#000" opacity=".12"/>';
 let rays='';for(let i=0;i<8;i++){const a=i*Math.PI/4;rays+=`<line x1="${(60+40*Math.cos(a)).toFixed(1)}" y1="${(58+40*Math.sin(a)).toFixed(1)}" x2="${(60+52*Math.cos(a)).toFixed(1)}" y2="${(58+52*Math.sin(a)).toFixed(1)}"/>`}
 const eyes=(y,c='#222')=>`<circle cx="48" cy="${y}" r="4.5" fill="${c}"/><circle cx="72" cy="${y}" r="4.5" fill="${c}"/><circle cx="49.5" cy="${y-1.5}" r="1.4" fill="#fff"/><circle cx="73.5" cy="${y-1.5}" r="1.4" fill="#fff"/>`;
-const svg=b=>`<svg viewBox="0 0 120 120" aria-hidden="true">${b}</svg>`;
+const svg=b=>`<svg viewBox="8 6 104 104" aria-hidden="true">${b}</svg>`;
 const PIC={
 sun:svg(`<g stroke="#ffb703" stroke-width="7" stroke-linecap="round">${rays}</g><circle cx="60" cy="58" r="30" fill="#ffd23f"/><circle cx="52" cy="50" r="10" fill="#fff" opacity=".35"/>${eyes(56)}<path d="M50 67q10 8 20 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`),
 cat:svg(`${sh}<path d="M28 52 36 16 58 40ZM92 52 84 16 62 40Z" fill="#f08a3c"/><path d="M34 44 38 26 50 40ZM86 44 82 26 70 40Z" fill="#ffc2a8"/><circle cx="60" cy="66" r="34" fill="#f4a259"/><ellipse cx="50" cy="56" rx="12" ry="8" fill="#fff" opacity=".2"/>${eyes(62)}<path d="M55 72h10l-5 6z" fill="#ff7aa2"/><g stroke="#7a4a22" stroke-width="2" stroke-linecap="round"><path d="M40 76H18M40 82l-20 5M80 76h22M80 82l20 5"/></g>`),
@@ -175,7 +175,7 @@ const WORDS=Object.keys(PIC);
 const PX={};const svgURL=k=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(PIC[k].replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" '));
 const img=k=>`<img class="px" alt="" data-k="${k}" src="${PX[k]||svgURL(k)}">`;
 let pxLeft=WORDS.length;
-WORDS.forEach(k=>{const im=new Image();im.onload=()=>{try{const n=30,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(im,0,0,n,n);const d=g.getImageData(0,0,n,n),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;g.putImageData(d,0,0);PX[k]=c.toDataURL()}catch(e){}if(--pxLeft===0)document.querySelectorAll('img.px').forEach(i=>{if(PX[i.dataset.k])i.src=PX[i.dataset.k]})};im.onerror=()=>{--pxLeft};im.src=svgURL(k)});
+WORDS.forEach(k=>{const im=new Image();im.onload=()=>{try{const n=44,c=document.createElement('canvas');c.width=c.height=n;const g=c.getContext('2d');g.imageSmoothingEnabled=true;g.drawImage(im,2,2,n-4,n-4);const d=g.getImageData(0,0,n,n),a=d.data;for(let i=3;i<a.length;i+=4)a[i]=a[i]>110?255:0;const op=j=>j>=0&&j<n*n&&a[j*4+3]===255,o=[];for(let y=0;y<n;y++)for(let x=0;x<n;x++){const j=y*n+x;if(a[j*4+3]===0&&((x>0&&op(j-1))||(x<n-1&&op(j+1))||op(j-n)||op(j+n)))o.push(j)}for(const j of o){a[j*4]=29;a[j*4+1]=29;a[j*4+2]=29;a[j*4+3]=255}for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=(y*n+x)*4;if(a[i+3]===255&&!(a[i]===29&&a[i+1]===29)){const q=Math.round(a[i]/24)*24,r=Math.round(a[i+1]/24)*24,b=Math.round(a[i+2]/24)*24;a[i]=Math.min(255,q);a[i+1]=Math.min(255,r);a[i+2]=Math.min(255,b)}}g.putImageData(d,0,0);PX[k]=c.toDataURL()}catch(e){}if(--pxLeft===0)document.querySelectorAll('img.px').forEach(i=>{if(PX[i.dataset.k])i.src=PX[i.dataset.k]})};im.onerror=()=>{--pxLeft};im.src=svgURL(k)});
 const SENTS=[{s:'The cat is on the bed.',p:'cat'},{s:'The sun is hot.',p:'sun'},{s:'I see a red bug.',p:'bug'},{s:'The dog can run.',p:'dog'},{s:'Get on the bus.',p:'bus'},{s:'A big pig sat in the mud.',p:'pig'},{s:'The hen is in the box.',p:'hen'},{s:'Dad has a hat.',p:'hat'},{s:'The fox ran to the den.',p:'fox'},{s:'I can sip from a cup.',p:'cup'}];
 const SND={};'abcdefghijklmnopqrstuvwxyz'.split('').forEach(c=>SND[c]='snd-'+c);
 const HOMO={sun:['son'],dog:['doug','dawg'],bus:['buss'],fox:['fawks','fux'],box:['bocks','bachs'],cat:['kat'],cup:['cop'],hen:['henn']};
@@ -280,8 +280,8 @@ $('prevW').addEventListener('click',()=>{wi=(wi-1+order.length)%order.length;sho
 let pickT=null,pickLock=false;
 function newPick(){let t;do{t=rand(WORDS)}while(t===pickT);pickT=t;const ch=shuffle([t,...shuffle(WORDS.filter(x=>x!==t)).slice(0,2)]);$('bigP').textContent=t;$('choicesP').innerHTML=ch.map(c=>`<button class="choice bev" data-w="${c}" aria-label="${c}">${img(c)}</button>`).join('');setFb($('fbP'),'Maleeq, read the word and tap its picture!');pickLock=false}
 $('choicesP').addEventListener('click',e=>{const b=e.target.closest('.choice');if(!b||pickLock)return;
-  if(b.dataset.w===pickT){b.classList.add('yes');pickLock=true;addStar();burst();const p=rand(PRAISE);setFb($('fbP'),`${p} That's the ${pickT}!`);say(p).then(()=>say(pickT));setTimeout(newPick,1800)}
-  else{b.classList.add('no');setFb($('fbP'),`That's a ${b.dataset.w}. Look at the first letter: ${pickT[0]}`);say(b.dataset.w,.8)}});
+  if(b.dataset.w===pickT){b.classList.add('yes');pickLock=true;addStar();burst();const p=rand(PRAISE);setFb($('fbP'),`${p} That's the ${pickT}!`);say(p);setTimeout(newPick,2200)}
+  else{b.classList.add('no');setFb($('fbP'),`Not that one. Look at the first letter: ${pickT[0]}`)}});
 $('hearP').addEventListener('click',()=>say(pickT,.7));
 
 /* read a sentence */
