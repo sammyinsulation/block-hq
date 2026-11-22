@@ -229,7 +229,7 @@ function addStar(){stars++;drawXP();try{localStorage.setItem('maleeq-stars',star
 function burst(){const fx=$('fx'),cols=['#7ee03a','#f6c936','#5ce1e6','#d63a2f','#5dbb3a'];for(let i=0;i<28;i++){const b=document.createElement('i');const a=Math.random()*Math.PI*2,d=120+Math.random()*220;b.style.background=rand(cols);b.style.setProperty('--x',Math.cos(a)*d+'px');b.style.setProperty('--y',Math.sin(a)*d-60+'px');fx.append(b);setTimeout(()=>b.remove(),1300)}}
 
 /* voice out */
-let tts=null,dict=null,cur=null,voice=null,nativeBad=false,srBlocked=false,listening=false;
+let micErr='',tts=null,dict=null,cur=null,voice=null,nativeBad=false,srBlocked=false,listening=false;
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function pickVoice(){try{const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_](US|CA)/i.test(v.lang)&&/samantha|google us|aria|jenny|female/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||null}catch(e){}}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
@@ -262,6 +262,7 @@ function sayTTS(text,rate=.8){
 /* voice in */
 const micOK=()=>!!dict||(!!SR&&!srBlocked);
 function refreshMic(){const ok=micOK();$('adultW').classList.toggle('on',!ok);$('adultS').classList.toggle('on',!ok);$('note').textContent=ok?'Maleeq, tap the red mic and read out loud. A grown-up can always tap the check if the app mishears him.':'The mic isn\'t available here, so a grown-up listens: tap the red button, have Maleeq read out loud, then tap the check.'}
+function micMsg(){return micErr==='network'?'The mic needs internet to work. Check the Wi-Fi.':/not-allowed|service-not-allowed/.test(micErr)?'The mic is blocked. Allow the microphone for this page in the browser settings.':micErr==='audio-capture'?'No microphone found on this device.':'I didn\'t hear you. Hold the device close and try a big voice!'}
 function listen(ms,good){
   return new Promise(resolve=>{
     const heard=[];let partial='',done=false,t,seen=false;listening=true;
@@ -271,12 +272,14 @@ function listen(ms,good){
       dict.start().catch(e=>{const c=e&&(e.code||e.message)||e;if(c==='not_granted'){dict=null;refreshMic()}finish()});
       t=setTimeout(()=>dict.stop().catch(()=>{}).finally(finish),ms);
     }else if(SR&&!srBlocked){
-      const r=new SR();r.lang='en-US';r.interimResults=true;r.maxAlternatives=10;r.continuous=true;
-      r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++)for(const alt of e.results[i])heard.push(alt.transcript);if(good&&good(heard)){try{r.stop()}catch(_){}}};
-      r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error)){srBlocked=true;refreshMic()}};
-      r.onend=finish;
-      try{r.start()}catch(e){finish()}
-      t=setTimeout(()=>{try{r.stop()}catch(e){finish()}},ms);
+      const deadline=Date.now()+ms;let rr=null,stopF=false,fatal=false,finalSeen=false;micErr='';
+      const one=()=>{const r=new SR();rr=r;r.lang='en-US';r.interimResults=true;r.maxAlternatives=10;r.continuous=false;
+        r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){if(e.results[i].isFinal)finalSeen=true;for(const alt of e.results[i])heard.push(alt.transcript)}if(good&&good(heard)){stopF=true;try{r.stop()}catch(_){}}};
+        r.onerror=e=>{micErr=e.error||'';if(/not-allowed|service-not-allowed|audio-capture/.test(micErr)){fatal=true;srBlocked=true;refreshMic()}};
+        r.onend=()=>{if(done)return;if(fatal||stopF||finalSeen||Date.now()>deadline-400)finish();else{try{one()}catch(_){finish()}}};
+        try{r.start()}catch(e){micErr='start';finish()}};
+      one();
+      t=setTimeout(()=>{stopF=true;try{rr.stop()}catch(e){}setTimeout(finish,800)},ms);
     }else finish();
   });
 }
@@ -308,7 +311,7 @@ $('micW').addEventListener('click',()=>{if(listening||busy)return;
   const loose=tries>0,hit=h=>h.some(t=>norm(t).some(x=>near(x,cw(),loose)));
   listen(6000,hit).then(h=>{$('micW').classList.remove('live');
     if(hit(h))return winWord();
-    tries++;const said=h.length?`I heard “${norm(h[0]).join(' ')}.”`:'I didn\'t hear you. Try a big voice!';
+    tries++;const said=h.length?`I heard “${norm(h[h.length-1]).join(' ')}.”`:micMsg();
     setFb($('fbW'),said,tries>1?'Tap “Sound it out” and copy me!':'Tap the blocks, then try again.');$('adultW').classList.add('on')})});
 $('peekW').addEventListener('click',()=>{$('picW').classList.remove('hide');say(cw(),.75);setFb($('fbW'),`This says “${cw()}.” Now you try!`)});
 $('adultW').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.ok==='1')winWord();else setFb($('fbW'),'Let\'s try again! Tap the blocks to hear the sounds.')});
