@@ -90,6 +90,32 @@ main{max-width:920px;margin:auto;padding:22px max(4vw,14px) 40px}
 .fx i{position:absolute;left:50%;top:42%;width:14px;height:14px;animation:pop 1.2s steps(10) forwards}
 @keyframes pop{to{transform:translate(var(--x),var(--y));opacity:0}}
 @media(prefers-reduced-motion:reduce){.mic.live::after{animation:none}.fx{display:none}.tile,.pic img,.q,.xpbar i{transition:none}}
+
+/* compact: fit one screen */
+.top{padding:8px max(4vw,12px) 8px}h1{font-size:clamp(20px,5.5vw,30px);text-shadow:3px 3px 0 #1d1d1d}.xp{font-size:14px;gap:8px}.xpbar{height:14px;width:clamp(80px,24vw,200px)}
+.ground{height:16px;background:linear-gradient(#5dbb3a 0 6px,#3f8f22 6px 8px,transparent 8px),conic-gradient(#7a4e26 25%,#8b5a2b 0 50%,#7a4e26 0 75%,#8b5a2b 0) 0 0/8px 8px}
+.tabs{margin:6px auto 0;gap:4px}.tab{min-height:40px;padding:6px 10px;font-size:14px}
+main{padding:6px 12px 10px}
+.lvls{margin:0 0 6px;gap:4px;padding:2px}.lv{min-height:34px;padding:4px 10px;font-size:13px}
+.stage{gap:10px}.pic{width:min(100% - 8px,30vh);max-width:300px}
+@media(max-width:660px){.pic{max-width:none;width:min(62vw,25vh)}}
+.tiles{gap:10px;padding:2px}.tile{width:clamp(52px,min(19vw,10vh),100px);font-size:clamp(34px,min(13vw,7vh),70px)}
+.tiles.n4{gap:8px}.tiles.n4 .tile{width:clamp(50px,min(17vw,9.5vh),96px);font-size:clamp(32px,min(11vw,6.5vh),64px)}
+.tiles.n5{gap:7px}.tiles.n5 .tile{width:clamp(44px,min(14.5vw,8.5vh),86px);font-size:clamp(28px,min(9.5vw,6vh),56px)}
+.hint,.note,.miclab{display:none}
+.ctrls{margin-top:12px;gap:8px}.btn{min-height:46px;padding:6px 12px;font-size:15px;margin:3px}.mic{width:clamp(60px,9vh,80px);height:clamp(60px,9vh,80px)}.mic svg{width:34px;height:34px}
+.fb{min-height:0;margin:8px auto 0;font-size:18px;line-height:1.3}.fb small{font-size:14px}
+.adult{margin-top:6px}.adult button{min-height:40px;padding:4px 12px}
+.nav{margin-top:8px}
+.big{font-size:clamp(44px,min(16vw,9vh),100px);margin:0 0 2px}
+#vp .ctrls{margin-top:2px}.choices{gap:12px;margin-top:10px;max-width:min(620px,78vh)}
+.sstage{grid-template-columns:min(170px,20vh) minmax(0,1fr);gap:12px}
+@media(max-width:660px){.sstage{grid-template-columns:minmax(0,1fr)}.sstage .pic{width:min(40vw,17vh)}}
+.sent{gap:8px}.chip{font-size:clamp(22px,min(7vw,4.6vh),44px);min-height:0;padding:4px 10px}
+.sndhelp{margin:0 0 8px;padding:8px 12px;font-size:15px}
+.bar{flex-wrap:nowrap}.xpbar{width:clamp(56px,20vw,200px)}@media(max-width:380px){.lvl{padding:2px 6px}}
+h1,.lvl,#starN{white-space:nowrap}@media(max-width:400px){h1{font-size:19px}.xp{font-size:12px;gap:5px}}
+@media(min-width:661px){.pic{width:min(100% - 8px,44vh);max-width:440px}.tile{width:clamp(52px,12vh,112px);font-size:clamp(34px,8vh,78px)}.tiles.n4 .tile{width:clamp(50px,11vh,104px);font-size:clamp(32px,7.5vh,72px)}.tiles.n5 .tile{width:clamp(44px,10vh,96px);font-size:clamp(28px,6.8vh,64px)}}
 </style>
 </head>
 <body>
@@ -101,9 +127,9 @@ main{max-width:920px;margin:auto;padding:22px max(4vw,14px) 40px}
 </header>
 <div class="ground" aria-hidden="true"></div>
 <nav class="tabs" role="tablist">
-    <button class="tab bev" role="tab" aria-selected="true" data-v="vw">Read a word</button>
-    <button class="tab bev" role="tab" aria-selected="false" data-v="vp">Find the picture</button>
-    <button class="tab bev" role="tab" aria-selected="false" data-v="vs">Read a sentence</button>
+    <button class="tab bev" role="tab" aria-selected="true" data-v="vw">Words</button>
+    <button class="tab bev" role="tab" aria-selected="false" data-v="vp">Pictures</button>
+    <button class="tab bev" role="tab" aria-selected="false" data-v="vs">Sentences</button>
   </nav>
 
 <main>
