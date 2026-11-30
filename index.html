@@ -231,6 +231,22 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;z-inde
 .g1{background:var(--red);--ge:#A51F1F} .g2{background:var(--green);--ge:#178A31} .g3{background:var(--grape);--ge:#4A2BA8} .g4{background:#1B1F3B;--ge:#000}
 .g4 .gic{color:#fff}
 .g5{background:#14A3A3;--ge:#0B6E6E} .g6{background:#E8478B;--ge:#9E2459}
+.g7{background:#C0392B;--ge:#7A1E14;grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;gap:14px}
+.g7 .gic{font-size:44px;margin:0}.g7 .gtx{display:flex;flex-direction:column;gap:2px}
+/* School this month */
+.school .schd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.school h2{margin:0}.school .ssub{font-weight:700;color:var(--muted);font-size:14px}
+.scols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.scol{background:var(--well);border-radius:6px;padding:12px;border-top:6px solid var(--kc)}
+.scol.tyson{--kc:var(--blue)}.scol.riyek{--kc:var(--orange)}
+.scol>b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--kc)}.scol>small{display:block;font-weight:700;color:var(--muted);margin-bottom:6px}
+.scol ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.scol li{display:grid;grid-template-columns:30px 1fr;gap:6px;font-size:16px;line-height:1.3}
+.scol li .si{font-size:22px;line-height:1}.scol li b{display:block;font-size:14px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.snext{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.snext span{background:var(--well);border-radius:4px;padding:6px 10px;font-weight:700;font-size:15px;border-left:6px solid var(--green)}
+.snext span.tyson{border-color:var(--blue)}.snext span.riyek{border-color:var(--orange)}
+@media (max-width:700px){.scols{grid-template-columns:1fr}}
 .qzcard{padding-top:16px}.qzemo{font-size:70px;line-height:1.1}.qzq{font-family:var(--display);font-size:clamp(26px,4.5vw,40px);line-height:1.15;margin-top:8px}
 .qzopts{width:min(820px,100%);display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .qzo{border:0;border-radius:6px;padding:20px 14px;font-weight:700;font-size:clamp(19px,2.8vw,26px);background:#fff;color:var(--ink);box-shadow:0 7px 0 #9AA7C7;min-height:84px}
@@ -654,6 +670,13 @@ dialog textarea{min-height:110px;resize:vertical;font-weight:700}
     <button class="gtile press g4" id="chessBtn"><span class="gic">♞</span><b>Chess</b><small>vs computer or each other</small></button>
     <button class="gtile press g5" id="geoBtn"><span class="gic">🌎</span><b>Geography Quest</b><small>Explore the world</small></button>
     <button class="gtile press g6" id="spaceBtn"><span class="gic">🚀</span><b>Space Quest</b><small>Planets &amp; stars</small></button>
+    <button class="gtile press g7" id="schoolBtn"><span class="gic">🏫</span><span class="gtx"><b>School Quest</b><small>Practise what you're learning at school this month</small></span></button>
+  </section>
+
+  <section class="school block panel" id="school" aria-label="School this month">
+    <div class="schd"><h2><span class="ico">🏫</span><span id="schTitle">School this month</span></h2><span class="ssub" id="schSub"></span></div>
+    <div class="scols" id="schCols"></div>
+    <div class="snext" id="schNext"></div>
   </section>
 
   <section class="road block" aria-label="Prize road">
@@ -989,6 +1012,46 @@ var MATH=(function(){
 })();
 
 
+
+/* ---------- SCHOOL: what the boys are learning (from teacher emails). Update this block each month. ---------- */
+var SCHOOL={
+ version:"2026-12a", month:"December 2026", updated:"Nov 30, 2026",
+ /* school days off: the 8am school alarm stays quiet on these */
+ off:[["2026-12-19","2027-01-03"]],
+ kids:{
+  tyson:{teacher:"Ms. Jackson · Grade 4/5",items:[
+   ["✖️","Math","Multiplication: 2-digit × 2-digit (and 1-digit × 2-digit). Test Friday Dec 4!"],
+   ["📚","Language","Novel study, comprehension questions, independent reading, persuasive paragraphs"],
+   ["🏛️","Social Studies","What government is and does; different views on environmental and social issues; balancing people's needs with caring for the environment"],
+   ["🙏","Religion & Family Life","Holiness and conscience; God's gift of self"],
+   ["💛","Virtue of the month","Hope"]]},
+  riyek:{teacher:"Mrs. Burnett-Cooke · Grade 1",items:[
+   ["🔤","Phonics","sh, th, ch sounds; -ck and -ng endings; ff, ll, ss, zz words; all, ull, oll words; blends like bl, st, spl, str"],
+   ["📖","Reading & writing","Magic words and high-frequency words, retelling Christmas stories, Christmas quick writes, neat upper and lower case printing"],
+   ["➕","Math","+0 and −0, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"],
+   ["🌱","Science","Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"],
+   ["🙏","Religion & Family Life","Advent, the Holy Family, angels as God's messengers, a new baby brings love"]]}},
+ events:[
+  ["2026-11-30","","family","Last day for Angel Tree gifts + gift shop drop-off"],
+  ["2026-12-03","17:45","riyek","Christmas concert 6pm (arrive 5:45, wear Christmas colours)"],
+  ["2026-12-04","","tyson","Multiplication test"],
+  ["2026-12-04","","family","Gift shop: last drop-off day"],
+  ["2026-12-07","","family","Christmas gift shop ($3 a ticket, 2 gifts max)"],
+  ["2026-12-08","","family","Christmas gift shop ($3 a ticket, 2 gifts max)"],
+  ["2026-12-10","09:30","family","Advent Mass at school"],
+  ["2026-12-10","","riyek","Return blue Home Reading folder"],
+  ["2026-12-11","","riyek","Library day"],
+  ["2026-12-14","","family","Christmas Hat Day"],
+  ["2026-12-14","","tyson","Field trip (details coming)"],
+  ["2026-12-15","","family","Candy Cane Day"],
+  ["2026-12-16","","family","Christmas Character Day + Christmas luncheon"],
+  ["2026-12-17","","family","Christmas Sweater Day"],
+  ["2026-12-18","","family","PJ Day · last school day before break"],
+  ["2026-12-19","","family","Christmas break starts 🎄"],
+  ["2027-01-04","","family","Back to school"]]
+};
+function schoolOff(k){return SCHOOL.off.some(function(r){return k>=r[0]&&k<=r[1];});}
+
 /* [emoji, question, correct, wrong, wrong, (wrong)] — first answer is right; options get shuffled */
 var QUIZ={
  geo:{riyek:[
@@ -1183,6 +1246,67 @@ QUIZ.geo.tyson=QUIZ.geo.tyson.concat([
  ["🏖️","Which Great Lake is closest to London, Ontario?","Lake Erie","Lake Superior","Lake Michigan","Lake Ontario"],
  ["🌉","Which river runs through London, Ontario?","Thames River","Ottawa River","St. Lawrence River","Grand River"]]);
 
+
+/* School Quest: built from the teachers' December 2026 updates */
+QUIZ.school={
+ riyek:[
+  ["🐟","What sound do you hear at the end of fish?","sh","ch","th"],
+  ["🚢","What sound starts the word ship?","sh","ch","th"],
+  ["🧀","What sound starts the word cheese?","ch","sh","th"],
+  ["👍","What sound starts the word thumb?","th","sh","ch"],
+  ["🛁","What sound is at the end of bath?","th","sh","ck"],
+  ["🦆","What sound is at the end of duck?","ck","ng","sh"],
+  ["💍","What sound is at the end of ring?","ng","ck","th"],
+  ["🧱","Brick ends with…","ck","ch","ng"],
+  ["🔔","Bell ends with two of which letter?","l","s","f"],
+  ["⚽","Which word ends with ll, like ball?","tall","cat","sun"],
+  ["🧩","Which one is a magic word you know by heart?","said","zog","plim"],
+  ["❤️","Which word means the same as 'big love'?","love","fog","mud"],
+  ["🔟","Which two numbers make 10?","6 and 4","5 and 4","3 and 3"],
+  ["🔟","Which two numbers make 10?","7 and 3","7 and 2","6 and 6"],
+  ["👯","Double 5 is…","10","8","12"],
+  ["👯","Double 6 is…","12","10","14"],
+  ["0️⃣","7 + 0 = ?","7","0","8"],
+  ["0️⃣","9 − 0 = ?","9","0","8"],
+  ["🐦","The bird flies up in the sky, over the tree. The bird is ___ the tree.","above","below","underneath"],
+  ["🐛","The bug hides under the rock. The bug is ___ the rock.","underneath","on top of","above"],
+  ["🎁","The present sits on the table. It is ___ the table.","on top of","underneath","behind"],
+  ["📅","How many days are in a week?","7","5","10"],
+  ["📅","What day comes after Monday?","Tuesday","Sunday","Friday"],
+  ["📅","What month is Christmas in?","December","June","March"],
+  ["🌱","What does a plant need to grow?","Water and sun","Candy","Toys"],
+  ["🌰","A plant starts as a…","Seed","Rock","Leaf"],
+  ["🐻","Bears sleep all winter. That is called…","Hibernate","Migrate","Swim"],
+  ["🦆","Geese fly south for the winter. That is called…","Migrate","Hibernate","Hide"],
+  ["🔴🟢","Red, green, red, green, … what comes next?","Red","Blue","Yellow"],
+  ["⭐","Who brought God's message to Mary?","An angel","A shepherd","A king"],
+  ["🕯️","The time of getting ready for Jesus' birthday is called…","Advent","Summer","Easter"],
+  ["👶","The Holy Family is Jesus, Mary and…","Joseph","Peter","Noah"]],
+ tyson:[
+  ["🏛️","What does a government do?","Makes laws and provides services","Sells video games","Runs sports teams"],
+  ["🗳️","How do Canadians choose their government?","By voting in elections","By a coin flip","The oldest person decides"],
+  ["🍁","Who is the head of Canada's federal government?","The Prime Minister","The Mayor","The Principal"],
+  ["🏙️","Who leads a city council?","The Mayor","The Premier","The Prime Minister"],
+  ["🗺️","Who leads Ontario's provincial government?","The Premier","The Mayor","The Governor"],
+  ["🏫","Which level of government runs Ontario's schools?","Provincial","Municipal (city)","Federal"],
+  ["🚒","Which level of government runs local fire departments and garbage pickup?","Municipal (city)","Federal","Provincial"],
+  ["💵","Which level of government prints money and runs the army?","Federal","Provincial","Municipal (city)"],
+  ["🌲","Cutting down a forest to build homes is an example of…","Balancing human needs and the environment","A math problem","A virtue"],
+  ["♻️","Taking care of the environment for the future is called…","Stewardship","Persuasion","Multiplication"],
+  ["🗣️","Two groups disagree about building a new mine. They have different…","Perspectives","Fractions","Planets"],
+  ["✍️","A persuasive paragraph tries to…","Convince the reader","Tell a joke","List numbers"],
+  ["🧱","A strong persuasive paragraph starts with a…","Clear opinion (topic sentence)","Random fact","Question mark only"],
+  ["🔎","After giving your opinion, you back it up with…","Reasons and examples","Pictures of cats","Your name"],
+  ["🏁","How should a persuasive paragraph end?","Restate your opinion","Start a new topic","With 'The End'"],
+  ["📚","Reading a book together as a class and talking about it is a…","Novel study","Spelling test","Field trip"],
+  ["🧭","The inner voice that helps you know right from wrong is your…","Conscience","Calculator","Shadow"],
+  ["💛","December's virtue of the month is…","Hope","Empathy","Patience"],
+  ["🤝","Understanding how someone else feels is called…","Empathy","Hope","Stewardship"],
+  ["✖️","12 × 10 = ?","120","22","112"],
+  ["✖️","25 × 4 = ?","100","90","125"],
+  ["✖️","20 × 30 = ?","600","60","50"],
+  ["🔍","To check 23 × 14, you can split it into 23 × 10 + 23 × …","4","14","1"]]};
+
 /* Question generators: endless random variations on top of the hand-written banks */
 var QGEN=(function(){
   function pick(a){return a[Math.floor(Math.random()*a.length)];}
@@ -1250,6 +1374,35 @@ var QGEN=(function(){
   return {gen:gen};
 })();
 
+/* School Quest generators: endless practice for this month's skills */
+(function(){
+  function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  function uniq(ans,make){var o=[String(ans)],t=0;while(o.length<4&&t<60){t++;var v=String(make());if(o.indexOf(v)<0&&+v>=0)o.push(v);}return o;}
+  var DIG=[["🐟","fish","sh"],["🚢","ship","sh"],["🐚","shell","sh"],["🐑","sheep","sh"],["🐥","chick","ch"],["🪑","chair","ch"],["🍱","lunch","ch"],["🧀","cheese","ch"],
+    ["👍","thumb","th"],["🛁","bath","th"],["3️⃣","three","th"],["🦆","duck","ck"],["🧦","sock","ck"],["⏰","clock","ck"],["🚚","truck","ck"],["🧱","brick","ck"],
+    ["💍","ring","ng"],["🤴","king","ng"],["🪽","wing","ng"]];
+  var SND=["sh","ch","th","ck","ng"];
+  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var R1=[
+    function(){var d=pick(DIG),start=d[1].indexOf(d[2])===0;return [d[0],"What sound do you hear "+(start?"at the start of ":"at the end of ")+d[1]+"?",d[2]].concat(SND.filter(function(x){return x!==d[2];}).sort(function(){return Math.random()-.5;}).slice(0,2));},
+    function(){var a=R(1,9);return ["🔟",a+" + ? = 10",String(10-a)].concat(uniq(10-a,function(){return R(0,10);}).slice(1,3));},
+    function(){var a=R(1,10);return ["👯","Double "+a+" = ?",String(a*2)].concat(uniq(a*2,function(){return a*2+pick([-2,-1,1,2]);}).slice(1,3));},
+    function(){var a=R(1,10);return ["👯",a+" + "+a+" = ?",String(a*2)].concat(uniq(a*2,function(){return a*2+pick([-2,-1,1,2]);}).slice(1,3));},
+    function(){var a=R(1,15),z=Math.random()<.5;return ["0️⃣",a+(z?" + 0":" − 0")+" = ?",String(a)].concat(uniq(a,function(){return pick([0,a+1,a-1,10]);}).slice(1,3));},
+    function(){var a=R(4,15),b=R(1,3),up=Math.random()<.6,ans=up?a+b:a-b;return [up?"⏩":"⏪","Start at "+a+". Count "+(up?"on ":"back ")+b+". Where do you land?",String(ans)].concat(uniq(ans,function(){return ans+pick([-2,-1,1,2]);}).slice(1,3));},
+    function(){var i=R(0,6);return ["📅","What day comes after "+DAYS[i]+"?",DAYS[(i+1)%7]].concat(DAYS.filter(function(d,j){return j!==(i+1)%7&&j!==i;}).sort(function(){return Math.random()-.5;}).slice(0,2));},
+    function(){var p=pick([["🔴🔵🔴🔵🔴","🔵","🟢","🔴"],["⭐🌙⭐🌙⭐","🌙","⭐","☀️"],["🎄🎁🎁🎄🎁🎁🎄","🎁","🎄","⭐"],["🍪🥛🍪🥛🍪","🥛","🍪","🎅"]]);return [p[0],"What comes next in the pattern?",p[1],p[2],p[3]];}];
+  var R2=[
+    function(){var a=R(11,49),b=R(11,29),ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans+pick([-10,10,-a,a,-b,b,100,-100,1,-1]);}).slice(1,4));},
+    function(){var a=R(11,99),b=R(2,9),ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans+pick([-10,10,-b,b,-1,1]);}).slice(1,4));},
+    function(){var a=R(12,39),b=R(11,19),t=Math.floor(b/10)*10,o=b%10;return ["🧩","Split it: "+a+" × "+b+" = "+a+" × "+t+" + "+a+" × ?",String(o)].concat(uniq(o,function(){return R(1,9);}).slice(1,4));},
+    function(){var a=R(2,9)*10,b=R(2,9)*10,ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans*pick([10,.1])+0;}).concat([String(ans+100),String(ans-100)]).slice(1,4));},
+    function(){var a=R(21,79),b=R(21,49),ra=Math.round(a/10)*10,rb=Math.round(b/10)*10,ans=ra*rb;return ["🎯","Estimate: round to the nearest ten. About how much is "+a+" × "+b+"?",String(ans)].concat(uniq(ans,function(){return (ra+pick([-10,10]))*(rb+pick([-10,0,10]));}).slice(1,4));}];
+  var base=QGEN.gen;
+  QGEN.gen=function(kind,p){if(kind!=="school")return base(kind,p);return pick(p==="riyek"?R1:R2)();};
+})();
+
 var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8/4Q1n1/k5P1/8/3K4/8/8 w - - 0 1","e6g6",["e6a2","e6c4"]],["8/3k4/8/8/1r3RK1/8/8/8 w - - 0 1","f4b4",["f4e4","f4d4"]],["8/8/4K1k1/8/4b1p1/8/2B3P1/8 w - - 0 1","c2e4",["c2b3","c2a4"]],["8/p7/8/K7/8/8/8/1Rr1k3 w - - 0 1","b1c1",["b1b6","b1b2"]],["8/2k5/8/6n1/3P4/8/8/2B2K2 w - - 0 1","c1g5",["c1b2","c1d2"]],["8/8/6K1/3Q4/7P/k7/6n1/8 w - - 0 1","d5g2",["d5e4","d5f7"]],["8/7K/k6b/3P4/B7/8/8/8 w - - 0 1","h7h6",["a4b3","a4d1"]],["4K1k1/8/8/1P6/8/8/1b6/Q7 w - - 0 1","a1b2",["a1e1","a1a3"]],["1B5k/5K2/8/8/8/6n1/8/8 w - - 0 1","b8g3",["b8c7","b8d6"]],["8/8/8/8/2K5/8/3q2k1/4Q3 w - - 0 1","e1d2",["e1a1","e1g3"]],["3K4/8/8/2b5/B2P2k1/8/8/8 w - - 0 1","d4c5",["a4b5","a4e8"]],["8/8/5B2/3k4/3P3q/8/8/K7 w - - 0 1","f6h4",["f6e5","f6h8"]],["8/3k4/3P4/3p4/8/3K1R2/3b4/8 w - - 0 1","d3d2",["f3f7","f3g3"]],["8/3k4/8/6Q1/8/2p5/P4n2/6K1 w - - 0 1","g1f2",["g5d2","g5g7"]],["1n6/3N1k2/8/8/8/4p3/7K/8 w - - 0 1","d7b8",["d7f6","d7c5"]],["8/1k6/8/7Q/8/5n2/8/1K6 w - - 0 1","h5f3",["h5h8","h5g5"]],["8/8/K3B3/3q4/8/8/8/3k4 w - - 0 1","e6d5",["e6c8","e6f7"]],["1k6/8/8/r4p2/8/R7/2P1K3/8 w - - 0 1","a3a5",["a3a1","a3h3"]],["1n6/8/7k/8/8/1R6/1K6/8 w - - 0 1","b3b8",["b3h3","b3d3"]],["8/4qR2/8/2k5/8/3K3P/8/8 w - - 0 1","f7e7",["f7f6","f7h7"]],["8/7K/8/Pk6/6Q1/8/4r3/8 w - - 0 1","g4e2",["g4h5","g4b4"]],["7B/r7/1K6/3pP3/8/8/8/k7 w - - 0 1","b6a7",["h8f6","h8g7"]],["7k/8/8/2Q5/8/2n3K1/8/8 w - - 0 1","c5c3",["c5d5","c5d4"]],["8/8/6R1/6b1/4p3/8/k4K2/8 w - - 0 1","g6g5",["g6c6","g6f6"]],["3B4/8/4K3/1P6/7b/8/8/3k4 w - - 0 1","d8h4",["d8a5","d8g5"]],["6r1/8/6p1/7k/1K6/1B6/8/8 w - - 0 1","b3g8",["b3d5","b3a2"]],["Q2r4/4p3/1k6/8/8/4K3/8/8 w - - 0 1","a8d8",["a8a7","a8a1"]],["8/8/8/K7/7k/1r6/1PQ5/8 w - - 0 1","c2b3",["c2c5","c2h2"]],["8/8/8/K7/6k1/8/6P1/5r1R w - - 0 1","h1f1",["h1h6","h1g1"]],["5K2/8/2k5/8/5B2/7P/8/2r5 w - - 0 1","f4c1",["f4h2","f4d6"]],["8/8/k7/2P5/8/8/r7/1B4K1 w - - 0 1","b1a2",["b1c2","b1e4"]],["K7/8/8/3P4/2k5/3p3b/8/7R w - - 0 1","h1h3",["h1g1","h1a1"]],["1R3r2/8/2K1k3/8/8/8/8/8 w - - 0 1","b8f8",["b8d8","b8b3"]],["7k/2K5/3Rb3/8/8/3P4/8/8 w - - 0 1","d6e6",["d6d8","d6d4"]],["8/1K2k3/8/8/4B2P/8/8/7n w - - 0 1","e4h1",["e4d3","e4c6"]],["3n4/8/8/8/8/8/2PQ4/1k1K4 w - - 0 1","d2d8",["d2c1","d2f2"]],["8/7p/8/8/8/2N1n2k/4K3/8 w - - 0 1","e2e3",["c3b5","c3d1"]],["8/4n3/1P6/8/7B/4K3/8/6k1 w - - 0 1","h4e7",["h4g3","h4f2"]],["8/5p2/8/8/K7/4r3/1k1B4/8 w - - 0 1","d2e3",["d2b4","d2e1"]]],"t2":[["8/8/8/8/8/5K1k/8/2R5 w - - 0 1","c1h1",["f3e3","c1c4"]],["8/5K1k/8/8/8/8/Q7/8 w - - 0 1","a2h2",["a2b1","a2c2"]],["1Q6/8/8/8/8/6K1/8/7k w - - 0 1","b8b1",["b8a8","b8b7"]],["7k/8/7K/8/5R2/8/8/8 w - - 0 1","f4f8",["h6h5","f4f1"]],["8/8/6Q1/8/5K2/7k/8/8 w - - 0 1","g6g3",["g6d3","g6g4"]],["2k5/8/2K5/8/8/8/4Q3/8 w - - 0 1","e2e8",["e2a6","e2e6"]],["8/8/8/7Q/8/2K5/8/2k5 w - - 0 1","h5h1",["h5h6","h5g5"]],["4QK2/7k/8/8/8/8/8/8 w - - 0 1","e8h5",["e8e7","e8e4"]],["8/8/8/6Q1/8/3K4/8/4k3 w - - 0 1","g5g1",["g5e7","g5g3"]],["k7/8/1K6/8/8/6Q1/8/8 w - - 0 1","g3g8",["g3g2","g3a3"]],["8/8/3R4/8/8/6K1/8/7k w - - 0 1","d6d1",["d6h6","d6d4"]],["k7/5Q2/2K5/8/8/8/8/8 w - - 0 1","f7b7",["f7f8","f7e8"]],["8/8/8/4Q3/8/3K4/8/2k5 w - - 0 1","e5a1",["e5f4","e5c3"]],["6k1/Q7/5K2/8/8/8/8/8 w - - 0 1","a7g7",["a7f7","a7a8"]],["7k/8/6K1/8/5R2/8/8/8 w - - 0 1","f4f8",["f4h4","g6h6"]],["7k/3Q1K2/8/8/8/8/8/8 w - - 0 1","d7h3",["d7d4","d7d8"]],["5K1k/8/8/2R5/8/8/8/8 w - - 0 1","c5h5",["f8f7","c5c4"]],["8/8/8/8/k7/2K5/8/1Q6 w - - 0 1","b1b4",["b1b3","b1b5"]],["8/8/k1K5/8/8/6Q1/8/8 w - - 0 1","g3a3",["g3d3","c6d7"]],["8/8/8/8/R7/5K2/8/5k2 w - - 0 1","a4a1",["f3g3","a4g4"]],["8/8/8/8/1Q6/8/7k/5K2 w - - 0 1","b4h4",["b4f4","b4b2"]],["8/8/4R3/8/8/5K1k/8/8 w - - 0 1","e6h6",["f3e4","f3e3"]],["k7/2K5/6R1/8/8/8/8/8 w - - 0 1","g6a6",["g6g8","c7d8"]],["8/8/4QK1k/8/8/8/8/8 w - - 0 1","e6h3",["f6e7","f6e5"]],["8/1Q6/8/8/8/8/k7/2K5 w - - 0 1","b7b2",["b7f7","b7b3"]],["8/Q7/8/7k/5K2/8/8/8 w - - 0 1","a7h7",["a7f7","a7a5"]],["8/3R4/8/8/8/6K1/8/6k1 w - - 0 1","d7d1",["d7d5","d7d4"]],["8/8/Q7/8/8/8/5K1k/8 w - - 0 1","a6h6",["a6d6","a6a2"]],["8/8/8/8/8/8/Q7/5K1k w - - 0 1","a2g2",["a2d5","a2h2"]],["8/8/8/8/8/8/3Q1K1k/8 w - - 0 1","d2h6",["f2f3","d2d6"]],["1k6/8/Q1K5/8/8/8/8/8 w - - 0 1","a6b7",["a6c8","a6a8"]],["8/8/8/8/5K1k/8/8/2Q5 w - - 0 1","c1h1",["c1e1","c1c2"]],["3k4/8/3K4/6R1/8/8/8/8 w - - 0 1","g5g8",["g5h5","d6c5"]],["7k/5K2/4R3/8/8/8/8/8 w - - 0 1","e6h6",["e6e8","e6f6"]],["8/4Q3/8/8/8/5K1k/8/8 w - - 0 1","e7h7",["e7h4","e7d7"]],["k1K5/8/8/6Q1/8/8/8/8 w - - 0 1","g5a5",["g5d5","g5g2"]],["8/6R1/8/8/8/8/8/5K1k w - - 0 1","g7h7",["g7g1","g7g8"]],["8/4Q3/8/k7/2K5/8/8/8 w - - 0 1","e7a7",["e7b4","e7e5"]],["8/8/8/8/8/4Q3/k1K5/8 w - - 0 1","e3a7",["e3a3","e3e6"]],["7k/8/5RK1/8/8/8/8/8 w - - 0 1","f6f8",["g6f5","f6f7"]]],"t3":[["6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","g5f7",["g5e6","g5f3"]],["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","d1d8",["d1d2","d1a1"]],["r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4","h5f7",["h5e5","d2d3"]],["2R5/5Kpp/4P3/8/8/1p3Q2/5nP1/5k2 w - - 0 1","c8c1",["f3d3","f3d1"]],["4K3/8/7b/k2NP3/2Qp4/1P2p3/1P6/8 w - - 0 1","c4a4",["c4c5","c4c7"]],["2R5/8/1p4Q1/3p1P2/P4p2/2K4k/8/8 w - - 0 1","c8h8",["g6g4","g6h7"]],["8/4p1p1/K7/1P1P1k1P/3R4/8/3Q4/8 w - - 0 1","d2f4",["d2f2","d2d3"]],["8/4p3/1Q2R3/P7/4pp2/1K6/P7/k7 w - - 0 1","b6g1",["b6d4","e6c6"]],["8/1p1p4/B6p/2PKn3/3P4/8/1Q3P2/4k3 w - - 0 1","b2e2",["b2b1","b2c3"]],["8/8/1R6/p3p3/4n2k/7P/4Q2K/8 w - - 0 1","e2g4",["e2e4","e2h5"]],["8/1p6/1r5P/1p6/pQ6/3k4/7R/3K4 w - - 0 1","h2h3",["b4e4","b4d4"]],["8/p7/4p3/6Q1/5K2/3P3k/7P/8 w - - 0 1","g5g3",["g5g4","g5h5"]],["4k3/1Q6/3P1p2/2K1pN1p/4P3/8/P7/8 w - - 0 1","b7e7",["b7d7","b7b8"]],["2Q5/7p/7P/P7/2pp3k/P7/5KR1/8 w - - 0 1","c8g4",["c8h3","c8d8"]],["8/8/7P/3p1p2/3BP3/5p1K/6Q1/1k6 w - - 0 1","g2b2",["g2a2","g2g1"]],["5k2/2Q5/2K5/8/7R/Pp1p4/6P1/8 w - - 0 1","h4h8",["c7d6","h4f4"]],["8/8/8/4P3/p1K4p/3n3p/3R3Q/5k2 w - - 0 1","h2h1",["d2f2","d2d1"]],["8/6p1/3R1Pp1/8/1Q6/2P3k1/6P1/6K1 w - - 0 1","d6d3",["b4f4","b4h4"]],["k7/1pK5/6P1/5R2/2P2p2/8/8/8 w - - 0 1","f5a5",["f5f8","c4c5"]],["3k4/6Q1/2Pp4/8/6p1/8/1B6/4K3 w - - 0 1","g7d7",["g7c7","g7f8"]],["7k/3R4/8/8/3p4/6Pp/1Q6/2K5 w - - 0 1","b2b8",["d7d8","d7h7"]],["4k3/4pp2/8/1nQ5/8/1PP2p1K/8/8 w - - 0 1","c5c8",["c5c6","c5b5"]],["2r2k2/3Q4/7N/1pp3P1/8/4K3/8/8 w - - 0 1","d7f7",["d7f5","d7g7"]],["k7/p2K4/8/8/P2R4/1p6/4P3/2Q5 w - - 0 1","c1c8",["c1h1","c1c6"]],["4k3/8/4P3/1p1K1Q2/bB6/4p3/8/8 w - - 0 1","f5f8",["f5h5","f5f7"]],["7k/1Q6/8/3P4/1p6/1p6/2B5/2K5 w - - 0 1","b7h7",["b7g7","b7a8"]],["8/2p3p1/7P/1K1p4/1B3Qb1/8/8/3k4 w - - 0 1","f4d2",["f4f3","f4g4"]],["3k4/7R/8/KP6/p3p1R1/4p3/8/8 w - - 0 1","g4g8",["h7h8","h7d7"]],["5r2/4p3/8/2Kp4/R4pP1/4kP2/1R6/8 w - - 0 1","a4a3",["b2b3","a4e4"]],["8/8/kpPp4/6R1/2K3P1/8/3QP3/8 w - - 0 1","d2a2",["g5a5","g5g6"]],["8/3p4/KPP1R2p/8/6Q1/8/8/7k w - - 0 1","e6h6",["e6e1","g4h5"]],["6k1/R4ppp/P6Q/5K2/8/P7/8/8 w - - 0 1","a7a8",["h6g7","h6h7"]],["8/7k/p3P3/5pR1/3R4/6K1/8/8 w - - 0 1","d4h4",["g5g7","g5h5"]],["8/1Q4p1/3P2P1/kp3K2/8/2P3p1/1B6/8 w - - 0 1","b7a7",["b7c7","b7a8"]],["8/2pp4/K1n5/7k/8/4P3/1Q4R1/8 w - - 0 1","b2h8",["b2e5","g2g5"]],["8/8/6p1/K7/8/3Q1P1p/k1P2P2/2R5 w - - 0 1","d3b3",["c1a1","d3d5"]],["8/1Q6/5K2/1pB4k/3P2pp/8/8/8 w - - 0 1","b7h7",["b7f7","b7d5"]],["K7/p3r3/4P2P/8/4P3/4pQp1/6R1/7k w - - 0 1","f3f1",["g2h2","g2c2"]],["4k3/3p4/1P6/1p1P2K1/8/B7/5Q2/8 w - - 0 1","f2f8",["f2f7","f2e3"]],["k7/8/1P6/p5pr/2Q5/4P1P1/8/1K6 w - - 0 1","c4c8",["c4g8","b6b7"]],["8/7R/kpP2p2/6P1/4Q3/6b1/4P3/K7 w - - 0 1","e4a4",["e4d3","h7a7"]],["7k/4p3/rp4K1/p7/8/3R4/4P2P/8 w - - 0 1","d3d8",["d3h3","d3a3"]],["3k4/8/1pK2P2/2Q5/1p3p2/8/8/7N w - - 0 1","c5f8",["c5d4","c5e7"]]],"t4":[["1k6/7q/8/r4P2/3Np2P/1p1P4/R7/1K6 w - - 0 1","d4c6",["d4e2","d4f3"]],["8/8/kPN5/3PR2p/7P/K5p1/2q5/8 w - - 0 1","c6b4",["c6a7","c6a5"]],["1r4q1/8/1p4P1/8/4NPk1/1B6/2P5/1K6 w - - 0 1","e4f6",["e4c3","e4c5"]],["8/p1K4p/7B/5P2/PN6/8/8/r3k3 w - - 0 1","b4c2",["b4a6","b4d3"]],["8/3p1R2/1P6/5rN1/8/2r3k1/4K3/8 w - - 0 1","g5e4",["g5f3","g5h3"]],["7K/3r4/N1R5/8/2P1P3/1k3p2/8/1r6 w - - 0 1","a6c5",["c6b6","a6c7"]],["8/8/5r1k/p1RK4/8/1P2N3/3P4/8 w - - 0 1","e3g4",["e3c4","e3g2"]],["8/4R3/3Pp3/P5P1/q3k3/4p3/4N3/1K6 w - - 0 1","e2c3",["e2d4","e7e6"]],["6r1/1pp3R1/P4r2/2k3NK/8/P7/1P6/8 w - - 0 1","g5e4",["b2b4","g5e6"]],["8/1r4p1/4P1p1/8/1RK5/4q1k1/7N/8 w - - 0 1","h2f1",["h2g4","h2f3"]],["R1r3k1/8/2rp2p1/3N4/8/8/4P3/5K2 w - - 0 1","d5e7",["d5e3","d5b6"]],["4k3/8/3prPP1/4p2N/1K6/8/8/7B w - - 0 1","h5g7",["h5f4","h5g3"]],["8/7R/2P5/3kp3/6q1/5P2/8/2K2N2 w - - 0 1","f1e3",["f1d2","f1g3"]],["6K1/p5p1/6p1/P3B3/4P1r1/7P/2N5/3r1k2 w - - 0 1","c2e3",["c2a1","c2d4"]],["8/1pq3N1/5P2/1Pk5/7B/1p5P/3K4/8 w - - 0 1","g7e6",["g7f5","g7e8"]],["4K3/1p6/2k5/8/2N5/1r6/7P/2R3r1 w - - 0 1","c4a5",["c4d6","c4b6"]],["4B3/8/3p4/1p1K4/1NP5/2r5/8/2k5 w - - 0 1","b4a2",["b4a6","b4d3"]],["8/7p/2p5/5q2/8/1P2PR2/1Pk1N3/K7 w - - 0 1","e2d4",["e2g3","e2c1"]],["8/Bp6/6r1/8/4PpN1/3k4/8/K7 w - - 0 1","g4e5",["g4f6","g4h2"]],["8/2K2p2/3p1P2/5p2/1N3kP1/3Br2P/r7/8 w - - 0 1","b4d5",["b4c2","b4c6"]],["4K3/8/6p1/2R5/6r1/7P/6N1/5k2 w - - 0 1","g2e3",["c5f5","g2h4"]],["8/8/4k3/3N4/2P5/p3K3/6r1/6B1 w - - 0 1","d5f4",["d5c7","d5c3"]],["8/2p5/6p1/2B5/4P1q1/1Kp2P1N/1P6/4r2k w - - 0 1","h3f2",["h3f4","h3g5"]],["8/k3q3/2PN2Pp/5pr1/8/1K5p/8/6R1 w - - 0 1","d6c8",["g1a1","d6b5"]],["8/8/6N1/5r1p/3K2P1/6P1/4B1k1/1r6 w - - 0 1","g6h4",["e2f1","g6e5"]],["1R4N1/3q4/8/7k/7p/2K5/4P3/8 w - - 0 1","g8f6",["g8h6","b8b5"]],["4k3/3N3R/8/7r/2K4P/6p1/6P1/8 w - - 0 1","d7f6",["h7e7","d7e5"]],["8/8/k1N4p/4K3/2P5/1B3p2/2r5/8 w - - 0 1","c6b4",["c6d4","c6e7"]],["6k1/2R5/3P3r/3r1N2/8/p7/8/1K6 w - - 0 1","f5e7",["c7c8","f5e3"]],["K4R2/8/8/6N1/1p5q/4P3/1P5k/8 w - - 0 1","g5f3",["g5e4","g5h3"]]]};
 </script>
 <script>
@@ -1263,6 +1416,11 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     grace:"160",dressed:{date:"",tyson:false,riyek:false},wxCache:null,claimed:{tyson:[],riyek:[]},prizes:null,events:[],side:[],alarmOn:"on",alarmT:"08:00",lastAlarm:"",jj:"on",jjT:"",players:{tyson:{xp:0,best:0},riyek:{xp:0,best:0}},gameDay:{date:"",tyson:0,riyek:0},
     notes:[{id:1,text:"Tap a note to take it down",c:0,from:""}],counts:[],grocery:[],todo:[]};
   var S=load();
+  /* School calendar: replace last month's school items whenever SCHOOL.version changes */
+  if(typeof SCHOOL!=="undefined"&&S.schoolSeed!==SCHOOL.version){
+    S.events=(S.events||[]).filter(function(e){return e.src!=="school";});
+    SCHOOL.events.forEach(function(e,i){S.events.push({id:Date.now()+i,date:e[0],time:e[1],who:e[2],text:e[3],src:"school"});});
+    S.schoolSeed=SCHOOL.version;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function load(){
@@ -1545,7 +1703,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
   function mins(t){var a=(t||"0:0").split(":");return (+a[0])*60+(+a[1]);}
   function checkReminders(d){
     var dow=d.getDay(),now=d.getHours()*60+d.getMinutes(),k=todayIso();
-    if(S.alarmOn==="on"&&dow>=1&&dow<=5&&S.lastAlarm!==k&&now>=mins(S.alarmT)&&now<mins(S.alarmT)+3){S.lastAlarm=k;save();fireAlarm();}
+    if(S.alarmOn==="on"&&dow>=1&&dow<=5&&!schoolOff(k)&&S.lastAlarm!==k&&now>=mins(S.alarmT)&&now<mins(S.alarmT)+3){S.lastAlarm=k;save();fireAlarm();}
     var jj=S.jj==="on"&&(dow===2||dow===4)&&(!S.jjT||now<mins(S.jjT)+90);
     $("#jjBanner").hidden=!jj;
     if(jj)$("#jjSub").textContent=(S.jjT?"Class at "+fmtT(S.jjT)+". ":"")+"Pack your gi and water bottle!";
@@ -2041,9 +2199,9 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
   $("#chessBtn").addEventListener("click",chessStart);
 
   /* ---------- Geography & Space quizzes ---------- */
-  var QZ=null,QINF={geo:{title:"🌎 Geography Quest",label:"Geography",col:"#2BC24A"},space:{title:"🚀 Space Quest",label:"Space quiz",col:"#1B1F3B"}};
+  var QZ=null,QINF={geo:{title:"🌎 Geography Quest",label:"Geography",col:"#2BC24A"},space:{title:"🚀 Space Quest",label:"Space quiz",col:"#1B1F3B"},school:{title:"🏫 School Quest",label:"School Quest",col:"#C0392B"}};
   function quizStart(kind){$("#quizTitle").textContent=QINF[kind].title;openOv("ovQuiz");
-    var f=function(p){quizRound(kind,p);};f.info=function(p){return "New questions every round!";};
+    var f=function(p){quizRound(kind,p);};f.info=function(p){return kind==="school"?SCHOOL.month+" lessons":"New questions every round!";};
     pickPlayer($("#quizBody"),"Who's playing?","10 questions. Get them right for XP!",f);}
   function quizRound(kind,p){var bank=QUIZ[kind][p];S.quizSeen=S.quizSeen||{};var key=kind+p,seen=S.quizSeen[key]||[];
     var nBank=5+Math.floor(Math.random()*3); /* 5-7 from the big bank, the rest freshly generated */
@@ -2076,7 +2234,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     setTimeout(function(){g.i++;quizNext();},2300);}
   function quizEnd(){var g=QZ,body=$("#quizBody"),bonus=g.right===10?8:g.right>=8?4:0;body.textContent="";
     var c=el("div","mend");c.appendChild(el("div","mstar",g.right>=9?"🏆":g.right>=7?"⭐":"💪"));c.appendChild(el("h3",null,g.right+" out of 10!"));
-    c.appendChild(el("p","mlvl",g.right>=8?"You're a "+(g.kind==="geo"?"world explorer":"space expert")+"!":"Every round you learn more!"));
+    c.appendChild(el("p","mlvl",g.right>=8?"You're a "+(g.kind==="geo"?"world explorer":g.kind==="school"?"school superstar":"space expert")+"!":"Every round you learn more!"));
     var got=brainXP(g.p,g.xp+bonus,QINF[g.kind].label);c.appendChild(el("div","earn",got>0?"+"+got+" XP":"Brain XP maxed today"));
     var bt=el("div","gbtns"),a=el("button","go","Play again");a.addEventListener("click",function(){quizRound(g.kind,g.p);});
     var s2=el("button","quit","Switch player");s2.addEventListener("click",function(){quizStart(g.kind);});var d=el("button","quit","Done");d.addEventListener("click",function(){closeOv("ovQuiz");});
@@ -2084,6 +2242,20 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     if(g.p==="riyek")say("Great job Riyek! You got "+g.right+"!");}
   $("#geoBtn").addEventListener("click",function(){quizStart("geo");});
   $("#spaceBtn").addEventListener("click",function(){quizStart("space");});
+  $("#schoolBtn").addEventListener("click",function(){quizStart("school");});
+
+  /* ---------- School this month card ---------- */
+  function renderSchool(){
+    $("#schTitle").textContent="School: "+SCHOOL.month;$("#schSub").textContent="From the teachers · "+SCHOOL.updated;
+    var cols=$("#schCols");cols.textContent="";
+    ["tyson","riyek"].forEach(function(p){var k=SCHOOL.kids[p],c=el("div","scol "+p);c.appendChild(el("b",null,PC[p].name));c.appendChild(el("small",null,k.teacher));
+      var ul=el("ul");k.items.forEach(function(it){var li=el("li");li.appendChild(el("span","si",it[0]));var d=el("div");d.appendChild(el("b",null,it[1]));d.appendChild(document.createTextNode(it[2]));li.appendChild(d);ul.appendChild(li);});
+      c.appendChild(ul);cols.appendChild(c);});
+    var nx=$("#schNext");nx.textContent="";var tk=todayIso();
+    SCHOOL.events.filter(function(e){return e[0]>=tk;}).slice(0,5).forEach(function(e){var p=e[0].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
+      nx.appendChild(el("span",e[2],dt.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"})+": "+e[3]));});
+    $("#school").hidden=false;}
+  renderSchool();setInterval(renderSchool,3600000);
 
 
   /* ---------- Mom's Day ---------- */
