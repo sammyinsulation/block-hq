@@ -10,60 +10,60 @@
  ],
  "kids": {
   "tyson": {
-   "teacher": "Ms. Jackson \u00b7 Grade 4/5",
+   "teacher": "Ms. Jackson · Grade 4/5",
    "items": [
     [
-     "\u2716\ufe0f",
+     "✖️",
      "Math",
-     "Multiplication: 2-digit \u00d7 2-digit (and 1-digit \u00d7 2-digit). Test Friday Dec 4!"
+     "Multiplication: 2-digit × 2-digit (and 1-digit × 2-digit). Test Friday Dec 4!"
     ],
     [
-     "\ud83d\udcda",
+     "📚",
      "Language",
      "Novel study, comprehension questions, independent reading, persuasive paragraphs"
     ],
     [
-     "\ud83c\udfdb\ufe0f",
+     "🏛️",
      "Social Studies",
      "What government is and does; different views on environmental and social issues; balancing people's needs with caring for the environment"
     ],
     [
-     "\ud83d\ude4f",
+     "🙏",
      "Religion & Family Life",
      "Holiness and conscience; God's gift of self"
     ],
     [
-     "\ud83d\udc9b",
+     "💛",
      "Virtue of the month",
      "Hope"
     ]
    ]
   },
   "riyek": {
-   "teacher": "Mrs. Burnett-Cooke \u00b7 Grade 1",
+   "teacher": "Mrs. Burnett-Cooke · Grade 1",
    "items": [
     [
-     "\ud83d\udd24",
+     "🔤",
      "Phonics",
      "sh, th, ch sounds; -ck and -ng endings; ff, ll, ss, zz words; all, ull, oll words; blends like bl, st, spl, str"
     ],
     [
-     "\ud83d\udcd6",
+     "📖",
      "Reading & writing",
      "Magic words and high-frequency words, retelling Christmas stories, Christmas quick writes, neat upper and lower case printing"
     ],
     [
-     "\u2795",
+     "➕",
      "Math",
-     "+0 and \u22120, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"
+     "+0 and −0, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"
     ],
     [
-     "\ud83c\udf31",
+     "🌱",
      "Science",
      "Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"
     ],
     [
-     "\ud83d\ude4f",
+     "🙏",
      "Religion & Family Life",
      "Advent, the Holy Family, angels as God's messengers, a new baby brings love"
     ]
@@ -198,14 +198,14 @@
    "2026-12-18",
    "",
    "family",
-   "PJ Day \u00b7 last school day before break",
+   "PJ Day · last school day before break",
    ""
   ],
   [
    "2026-12-19",
    "",
    "family",
-   "Christmas break starts \ud83c\udf84",
+   "Christmas break starts 🎄",
    ""
   ],
   [
@@ -248,5 +248,16 @@
    "Help Tyson review multiplication before Friday's test"
   ]
  ],
- "app": "2026-11-30c"
+ "app": "2026-11-30c",
+ "seen": [
+  "2026-11-30 Burnett-Cooke: December Curriculum Update",
+  "2026-11-30 Jackson: Gift shop",
+  "2026-11-27 Burnett-Cooke: Angel Gift Donations",
+  "2026-11-27 OLOL Office: Weekly Update Nov 27",
+  "2026-11-27 Jackson: Week at a Glance Nov 30-Dec 4",
+  "2026-11-27 OLOL Office: School Climate Survey",
+  "2026-11-24 Burnett-Cooke: Math Celebration",
+  "2026-11-24 Burnett-Cooke: First Snow Day",
+  "2026-11-23 OLOL Office: Primary Christmas Concert Dec 3"
+ ]
 }
