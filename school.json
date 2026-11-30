@@ -1,0 +1,252 @@
+{
+ "version": "2026-12b",
+ "month": "December 2026",
+ "updated": "Nov 30, 2026",
+ "off": [
+  [
+   "2026-12-19",
+   "2027-01-03"
+  ]
+ ],
+ "kids": {
+  "tyson": {
+   "teacher": "Ms. Jackson \u00b7 Grade 4/5",
+   "items": [
+    [
+     "\u2716\ufe0f",
+     "Math",
+     "Multiplication: 2-digit \u00d7 2-digit (and 1-digit \u00d7 2-digit). Test Friday Dec 4!"
+    ],
+    [
+     "\ud83d\udcda",
+     "Language",
+     "Novel study, comprehension questions, independent reading, persuasive paragraphs"
+    ],
+    [
+     "\ud83c\udfdb\ufe0f",
+     "Social Studies",
+     "What government is and does; different views on environmental and social issues; balancing people's needs with caring for the environment"
+    ],
+    [
+     "\ud83d\ude4f",
+     "Religion & Family Life",
+     "Holiness and conscience; God's gift of self"
+    ],
+    [
+     "\ud83d\udc9b",
+     "Virtue of the month",
+     "Hope"
+    ]
+   ]
+  },
+  "riyek": {
+   "teacher": "Mrs. Burnett-Cooke \u00b7 Grade 1",
+   "items": [
+    [
+     "\ud83d\udd24",
+     "Phonics",
+     "sh, th, ch sounds; -ck and -ng endings; ff, ll, ss, zz words; all, ull, oll words; blends like bl, st, spl, str"
+    ],
+    [
+     "\ud83d\udcd6",
+     "Reading & writing",
+     "Magic words and high-frequency words, retelling Christmas stories, Christmas quick writes, neat upper and lower case printing"
+    ],
+    [
+     "\u2795",
+     "Math",
+     "+0 and \u22120, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"
+    ],
+    [
+     "\ud83c\udf31",
+     "Science",
+     "Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"
+    ],
+    [
+     "\ud83d\ude4f",
+     "Religion & Family Life",
+     "Advent, the Holy Family, angels as God's messengers, a new baby brings love"
+    ]
+   ]
+  }
+ },
+ "focus": {
+  "tyson": {
+   "mult": 4,
+   "write": 2.5,
+   "gov": 2.5,
+   "earth": 2,
+   "faith": 2,
+   "read": 1.5,
+   "mental": 1.2,
+   "word": 1,
+   "div": 0.4
+  },
+  "riyek": {
+   "sounds": 3,
+   "sight": 2.5,
+   "readw": 2.5,
+   "add": 2.5,
+   "pat": 2,
+   "cal": 2,
+   "code": 2,
+   "nat": 2,
+   "faith": 2,
+   "take": 1
+  }
+ },
+ "events": [
+  [
+   "2026-11-30",
+   "",
+   "family",
+   "Last day for Angel Tree gifts + gift shop drop-off",
+   "Send gifts in today"
+  ],
+  [
+   "2026-12-03",
+   "17:45",
+   "riyek",
+   "Christmas concert 6pm (arrive 5:45, wear Christmas colours)",
+   "Drive Riyek: drop off in the gym by 5:45 in Christmas colours"
+  ],
+  [
+   "2026-12-04",
+   "",
+   "tyson",
+   "Multiplication test",
+   ""
+  ],
+  [
+   "2026-12-04",
+   "",
+   "family",
+   "Gift shop: last drop-off day",
+   "Send any gift shop donations"
+  ],
+  [
+   "2026-12-07",
+   "",
+   "family",
+   "Christmas gift shop ($3 a ticket, 2 gifts max)",
+   "Buy tickets on SchoolCashOnline ($3 each, max 2 per child)"
+  ],
+  [
+   "2026-12-08",
+   "",
+   "family",
+   "Christmas gift shop ($3 a ticket, 2 gifts max)",
+   ""
+  ],
+  [
+   "2026-12-10",
+   "09:30",
+   "family",
+   "Advent Mass at school",
+   ""
+  ],
+  [
+   "2026-12-10",
+   "",
+   "riyek",
+   "Return blue Home Reading folder",
+   "Pack Riyek's blue Home Reading folder"
+  ],
+  [
+   "2026-12-11",
+   "",
+   "riyek",
+   "Library day",
+   ""
+  ],
+  [
+   "2026-12-14",
+   "",
+   "family",
+   "Christmas Hat Day",
+   ""
+  ],
+  [
+   "2026-12-14",
+   "",
+   "tyson",
+   "Field trip (details coming)",
+   "Watch for the field trip form or fee"
+  ],
+  [
+   "2026-12-15",
+   "",
+   "family",
+   "Candy Cane Day",
+   ""
+  ],
+  [
+   "2026-12-16",
+   "",
+   "family",
+   "Christmas Character Day + Christmas luncheon",
+   "Check the office info about the luncheon"
+  ],
+  [
+   "2026-12-17",
+   "",
+   "family",
+   "Christmas Sweater Day",
+   ""
+  ],
+  [
+   "2026-12-18",
+   "",
+   "family",
+   "PJ Day \u00b7 last school day before break",
+   ""
+  ],
+  [
+   "2026-12-19",
+   "",
+   "family",
+   "Christmas break starts \ud83c\udf84",
+   ""
+  ],
+  [
+   "2027-01-04",
+   "",
+   "family",
+   "Back to school",
+   ""
+  ]
+ ],
+ "parent": [
+  [
+   "2026-11-30",
+   "riyek",
+   "Christmas concert RSVP is due today (link in the concert letter)"
+  ],
+  [
+   "",
+   "riyek",
+   "Initial Riyek's planner every evening"
+  ],
+  [
+   "",
+   "tyson",
+   "Send a box of tissues to Ms. Jackson's class"
+  ],
+  [
+   "",
+   "family",
+   "Snow gear every day: boots, snow pants, hat, mitts. Spare socks and gloves in their bags"
+  ],
+  [
+   "",
+   "tyson",
+   "School Climate Survey (Gr 4-8): fill in the opt-out form only if you don't want Tyson to take part"
+  ],
+  [
+   "2026-12-04",
+   "tyson",
+   "Help Tyson review multiplication before Friday's test"
+  ]
+ ],
+ "app": "2026-11-30c"
+}

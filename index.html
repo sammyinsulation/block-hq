@@ -252,11 +252,15 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;z-inde
 .sqh{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink)}
 .sqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .sqtile{border:0;border-radius:8px;background:#fff;color:var(--ink);padding:14px 12px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 0 #9AA7C7;min-height:120px;touch-action:manipulation}
+.sqtile{position:relative}.sqnow{position:absolute;top:8px;right:8px;background:var(--red);color:#fff;font-weight:700;font-size:12px;padding:3px 7px;border-radius:4px}
 .sqtile.up{box-shadow:0 6px 0 #B89800,inset 0 0 0 3px var(--yellow)}
 .sqic{font-size:34px;line-height:1}.sqtile b{font-size:19px;line-height:1.15}.sqlv{font-weight:700;font-size:14px;color:#5B6488}
 .sqpips{display:flex;gap:4px;margin-top:auto}.sqpips i{flex:1;height:9px;border-radius:3px;background:#E3E8F5}.sqpips i.on{background:var(--green)}.sqpips i.now{background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
 .sqstreak{font-family:var(--display);font-size:22px;color:#fff;background:var(--orange);padding:4px 14px;border-radius:4px;box-shadow:0 4px 0 #A85A00}
 .sqcard{padding-top:22px}.sqcard.boss{box-shadow:0 8px 0 #4A2BA8,inset 0 0 0 4px var(--grape)}
+.sqfix{font-family:var(--display);color:#fff;background:var(--orange);display:inline-block;padding:4px 12px;border-radius:4px;margin-bottom:6px;font-size:17px}
+.sqsheet{display:flex;align-items:center;justify-content:center;gap:6px;margin:0 0 6px;font-weight:700;font-size:14px;color:#5B6488}
+.sqsheet i{width:16px;height:16px;border-radius:50%;background:#E3E8F5;box-shadow:inset 0 0 0 2px #C5CEE6}.sqsheet i.on{background:var(--green);box-shadow:none}
 .sqboss{font-family:var(--display);color:#fff;background:var(--grape);display:inline-block;padding:4px 12px;border-radius:4px;margin-bottom:6px;font-size:17px}
 .sqabove{font-weight:700;color:#7A5A00;background:#FFF3B0;display:inline-block;padding:4px 10px;border-radius:4px;margin:0 0 6px 6px;font-size:15px}
 .sqpic{font-size:clamp(40px,7vw,64px);line-height:1.2;letter-spacing:4px;word-break:break-word}
@@ -282,6 +286,11 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;z-inde
 @media (orientation:landscape){.sqopts.emo{grid-template-columns:repeat(3,1fr)}.sqopts.emo .qzo{min-height:92px}}
 @media (orientation:landscape) and (max-height:860px){.sqword{font-size:clamp(56px,10vh,96px)}.sqopts .qzo{min-height:66px;padding:12px}.sqk{min-height:56px}.sqdisp{min-height:58px}}
 /* School this month */
+.pbox{background:#FFE9E9;border-radius:6px;padding:12px 14px;margin-bottom:12px;box-shadow:inset 0 0 0 3px #FF3B3B}
+.pbox h3{margin:0 0 8px;font-family:var(--display);font-weight:400;font-size:22px;color:#A51F1F}
+.pitem{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed rgba(165,31,31,.3);font-size:16px;color:#1B1F3B}
+.pitem:first-of-type{border-top:0}.pitem b{font-size:14px;min-width:78px;color:#A51F1F}
+.pdone{border:0;border-radius:4px;width:44px;height:44px;background:#fff;font-size:22px;box-shadow:0 3px 0 #C99}
 .school .schd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .school h2{margin:0}.school .ssub{font-weight:700;color:var(--muted);font-size:14px}
 .scols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -723,6 +732,7 @@ dialog textarea{min-height:110px;resize:vertical;font-weight:700}
 
   <section class="school block panel" id="school" aria-label="School this month">
     <div class="schd"><h2><span class="ico">🏫</span><span id="schTitle">School this month</span></h2><span class="ssub" id="schSub"></span></div>
+    <div class="pbox" id="schParent" hidden></div>
     <div class="scols" id="schCols"></div>
     <div class="snext" id="schNext"></div>
   </section>
@@ -987,17 +997,23 @@ var CH=(function(){
     K:[-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-30,-40,-40,-50,-50,-40,-40,-30,-20,-30,-30,-40,-40,-30,-30,-20,-10,-20,-20,-20,-20,-20,-20,-10,20,20,0,0,0,0,20,20,20,30,10,0,0,10,30,20]};
   function evalW(b){var sc=0;for(var i=0;i<64;i++){var p=b[i];if(p===".")continue;var u=p.toUpperCase();if(p===u)sc+=VAL[u]+PST[u][i];else sc-=VAL[u]+PST[u][(7-(i>>3))*8+(i&7)];}return sc;}
   function order(s,ms){return ms.map(function(m){var v=s.b[m.t];var k=(v!=="."?10*VAL[v.toUpperCase()]-VAL[s.b[m.f].toUpperCase()]/10:0)+(m.pr?800:0);return [k,m];}).sort(function(a,b){return b[0]-a[0];}).map(function(x){return x[1];});}
-  var nodes=0;
+  var nodes=0,DEAD=0,QD=2;
   function quies(s,a,bt,d){nodes++;var stand=(s.t==="w"?1:-1)*evalW(s.b);if(stand>=bt)return bt;if(stand>a)a=stand;if(d<=0)return a;
     var ms=order(s,legal(s).filter(function(m){return s.b[m.t]!=="."||m.ep;}));
     for(var i=0;i<ms.length;i++){var v=-quies(make(s,ms[i]),-bt,-a,d-1);if(v>=bt)return bt;if(v>a)a=v;}return a;}
-  function search(s,d,a,bt,ply){nodes++;var ms=legal(s);if(!ms.length)return inCheck(s)?-100000+ply:0;
-    if(d===0)return quies(s,a,bt,2);ms=order(s,ms);
+  function search(s,d,a,bt,ply){nodes++;if(DEAD&&(nodes&511)===0&&Date.now()>DEAD)throw "time";var ms=legal(s);if(!ms.length)return inCheck(s)?-100000+ply:0;
+    if(d===0)return quies(s,a,bt,QD);ms=order(s,ms);
     for(var i=0;i<ms.length;i++){var v=-search(make(s,ms[i]),d-1,-bt,-a,ply+1);if(v>=bt)return bt;if(v>a)a=v;}return a;}
   function best(s,level){var ms=legal(s);if(!ms.length)return null;nodes=0;
     if(level==="easy"){ /* friendly: often random, sometimes grabs a capture */
       if(Math.random()<.45)return ms[Math.floor(Math.random()*ms.length)];
       var sc=ms.map(function(m){return [-search(make(s,m),0,-1e9,1e9,1)+Math.random()*120,m];});sc.sort(function(a,b){return b[0]-a[0];});return sc[0][1];}
+    if(level==="expert"){ /* iterative deepening to depth 4 within ~1.6s, deeper capture checks */
+      for(var x=ms.length-1;x>0;x--){var rx=Math.floor(Math.random()*(x+1)),tx=ms[x];ms[x]=ms[rx];ms[rx]=tx;}
+      var keep=order(s,ms)[0];QD=4;DEAD=Date.now()+1600;
+      try{for(var dd=1;dd<=4;dd++){var bm=null,al=-1e9,lst=order(s,ms);if(keep)lst=[keep].concat(lst.filter(function(m){return m!==keep;}));
+          for(var k=0;k<lst.length;k++){var vv=-search(make(s,lst[k]),dd-1,-1e9,-al,1);if(vv>al||!bm){al=vv;bm=lst[k];}}keep=bm;}}catch(e){}
+      DEAD=0;QD=2;return keep;}
     var d=level==="hard"?3:2,bestM=null,a=-1e9;
     for(var j=ms.length-1;j>0;j--){var r=Math.floor(Math.random()*(j+1)),tmp=ms[j];ms[j]=ms[r];ms[r]=tmp;} /* variety between equal moves */
     ms=order(s,ms);
@@ -1064,7 +1080,7 @@ var MATH=(function(){
 
 /* ---------- SCHOOL: what the boys are learning (from teacher emails). Update this block each month. ---------- */
 var SCHOOL={
- version:"2026-12a", month:"December 2026", updated:"Nov 30, 2026",
+ version:"2026-12b", month:"December 2026", updated:"Nov 30, 2026",
  /* school days off: the 8am school alarm stays quiet on these */
  off:[["2026-12-19","2027-01-03"]],
  kids:{
@@ -1080,24 +1096,36 @@ var SCHOOL={
    ["➕","Math","+0 and −0, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"],
    ["🌱","Science","Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"],
    ["🙏","Religion & Family Life","Advent, the Holy Family, angels as God's messengers, a new baby brings love"]]}},
+ /* study focus from the teacher emails: weight in Mixed Quest (2+ = "In class now" on the skill map) */
+ focus:{tyson:{mult:4,write:2.5,gov:2.5,earth:2,faith:2,read:1.5,mental:1.2,word:1,div:0.4},
+        riyek:{sounds:3,sight:2.5,readw:2.5,add:2.5,pat:2,cal:2,code:2,nat:2,faith:2,take:1}},
+ /* [date, time, who, text, what a parent needs to do ("" if nothing)] */
  events:[
-  ["2026-11-30","","family","Last day for Angel Tree gifts + gift shop drop-off"],
-  ["2026-12-03","17:45","riyek","Christmas concert 6pm (arrive 5:45, wear Christmas colours)"],
-  ["2026-12-04","","tyson","Multiplication test"],
-  ["2026-12-04","","family","Gift shop: last drop-off day"],
-  ["2026-12-07","","family","Christmas gift shop ($3 a ticket, 2 gifts max)"],
-  ["2026-12-08","","family","Christmas gift shop ($3 a ticket, 2 gifts max)"],
-  ["2026-12-10","09:30","family","Advent Mass at school"],
-  ["2026-12-10","","riyek","Return blue Home Reading folder"],
-  ["2026-12-11","","riyek","Library day"],
-  ["2026-12-14","","family","Christmas Hat Day"],
-  ["2026-12-14","","tyson","Field trip (details coming)"],
-  ["2026-12-15","","family","Candy Cane Day"],
-  ["2026-12-16","","family","Christmas Character Day + Christmas luncheon"],
-  ["2026-12-17","","family","Christmas Sweater Day"],
-  ["2026-12-18","","family","PJ Day · last school day before break"],
-  ["2026-12-19","","family","Christmas break starts 🎄"],
-  ["2027-01-04","","family","Back to school"]]
+  ["2026-11-30","","family","Last day for Angel Tree gifts + gift shop drop-off","Send gifts in today"],
+  ["2026-12-03","17:45","riyek","Christmas concert 6pm (arrive 5:45, wear Christmas colours)","Drive Riyek: drop off in the gym by 5:45 in Christmas colours"],
+  ["2026-12-04","","tyson","Multiplication test",""],
+  ["2026-12-04","","family","Gift shop: last drop-off day","Send any gift shop donations"],
+  ["2026-12-07","","family","Christmas gift shop ($3 a ticket, 2 gifts max)","Buy tickets on SchoolCashOnline ($3 each, max 2 per child)"],
+  ["2026-12-08","","family","Christmas gift shop ($3 a ticket, 2 gifts max)",""],
+  ["2026-12-10","09:30","family","Advent Mass at school",""],
+  ["2026-12-10","","riyek","Return blue Home Reading folder","Pack Riyek's blue Home Reading folder"],
+  ["2026-12-11","","riyek","Library day",""],
+  ["2026-12-14","","family","Christmas Hat Day",""],
+  ["2026-12-14","","tyson","Field trip (details coming)","Watch for the field trip form or fee"],
+  ["2026-12-15","","family","Candy Cane Day",""],
+  ["2026-12-16","","family","Christmas Character Day + Christmas luncheon","Check the office info about the luncheon"],
+  ["2026-12-17","","family","Christmas Sweater Day",""],
+  ["2026-12-18","","family","PJ Day · last school day before break",""],
+  ["2026-12-19","","family","Christmas break starts 🎄",""],
+  ["2027-01-04","","family","Back to school",""]],
+ /* standing parent to-dos: [due date or "", who, text]. Undated ones stay until a parent taps ✓ */
+ parent:[
+  ["2026-11-30","riyek","Christmas concert RSVP is due today (link in the concert letter)"],
+  ["","riyek","Initial Riyek's planner every evening"],
+  ["","tyson","Send a box of tissues to Ms. Jackson's class"],
+  ["","family","Snow gear every day: boots, snow pants, hat, mitts. Spare socks and gloves in their bags"],
+  ["","tyson","School Climate Survey (Gr 4-8): fill in the opt-out form only if you don't want Tyson to take part"],
+  ["2026-12-04","tyson","Help Tyson review multiplication before Friday's test"]]
 };
 function schoolOff(k){return SCHOOL.off.some(function(r){return k>=r[0]&&k<=r[1];});}
 
@@ -1377,10 +1405,11 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     notes:[{id:1,text:"Tap a note to take it down",c:0,from:""}],counts:[],grocery:[],todo:[]};
   var S=load();
   /* School calendar: replace last month's school items whenever SCHOOL.version changes */
-  if(typeof SCHOOL!=="undefined"&&S.schoolSeed!==SCHOOL.version){
+  function seedSchool(){
     S.events=(S.events||[]).filter(function(e){return e.src!=="school";});
-    SCHOOL.events.forEach(function(e,i){S.events.push({id:Date.now()+i,date:e[0],time:e[1],who:e[2],text:e[3],src:"school"});});
+    SCHOOL.events.forEach(function(e,i){S.events.push({id:Date.now()+i,date:e[0],time:e[1],who:e[2],text:(e[4]?"👪 ":"")+e[3],parent:e[4]||"",src:"school"});});
     S.schoolSeed=SCHOOL.version;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+  if(typeof SCHOOL!=="undefined"&&S.schoolSeed!==SCHOOL.version)seedSchool();
 
   function clone(o){return JSON.parse(JSON.stringify(o));}
   function load(){
@@ -1620,7 +1649,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
   }
   function openDayDlg(k,d){openDay=k;$("#dayTitle").textContent=DAYS[d.getDay()]+", "+MONTHS[d.getMonth()]+" "+d.getDate();
     $("#evText").value="";$("#evTime").value="";$("#evWho").value="family";renderDayList();$("#dayDlg").showModal();}
-  function renderDayList(){var ul=$("#dayList");ul.textContent="";var ev=evsOn(openDay);
+  function renderDayList(){var ul=$("#dayList");ul.textContent="";var ev=evsOn(openDay).map(function(e){return e.parent?Object.assign({},e,{text:e.text+" — Parent: "+e.parent}):e;});
     if(!ev.length)ul.appendChild(el("li","none","Nothing yet."));
     ev.forEach(function(e){var li=el("li");li.appendChild(el("span","dot "+e.who));li.appendChild(el("span","t",fmtT(e.time)||"All day"));
       li.appendChild(document.createTextNode(e.text));var x=el("button","x","Remove");
@@ -2094,18 +2123,21 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
 
   /* ---------- Full chess game ---------- */
   var CG=null;
-  var WINXP={easy:15,medium:30,hard:50};
+  var WINXP={easy:15,medium:30,hard:50,expert:80};
   function chessStart(){openOv("ovChess");chessStop();var body=$("#chessBody");body.textContent="";var c=el("div","pickp");
     c.appendChild(el("h3",null,"Chess"));c.appendChild(el("p",null,"Play the computer, or play each other."));
-    var form={mode:"cpu",p:"tyson",col:"w",lvl:"easy",white:"tyson"};
+    S.chessLvl=S.chessLvl||{tyson:"hard",riyek:"easy"};
+    var form={mode:"cpu",p:"tyson",col:"w",lvl:S.chessLvl.tyson||"hard",white:"tyson"};
     function seg(label,key,opts){var w=el("div","seg");w.appendChild(el("span","segl",label));var r=el("div","segr");
-      opts.forEach(function(o){var b=el("button","segb"+(form[key]===o[0]?" on":""),o[1]);b.addEventListener("click",function(){form[key]=o[0];chessStartForm();});r.appendChild(b);});w.appendChild(r);return w;}
+      opts.forEach(function(o){var b=el("button","segb"+(form[key]===o[0]?" on":""),o[1]);b.addEventListener("click",function(){form[key]=o[0];if(key==="p")form.lvl=S.chessLvl[o[0]]||"easy";chessStartForm();});r.appendChild(b);});w.appendChild(r);return w;}
     function chessStartForm(){c.textContent="";c.appendChild(el("h3",null,"Chess"));
       c.appendChild(seg("Game","mode",[["cpu","🤖 vs Computer"],["pvp","⚔️ Tyson vs Riyek"]]));
       if(form.mode==="cpu"){c.appendChild(seg("Player","p",[["tyson","Tyson"],["riyek","Riyek"]]));c.appendChild(seg("Play as","col",[["w","White (goes first)"],["b","Black"]]));
-        c.appendChild(seg("Computer","lvl",[["easy","😊 Easy (+15)"],["medium","😐 Medium (+30)"],["hard","😈 Hard (+50)"]]));}
+        var lv=[["easy","😊 Easy (+15)"],["medium","😐 Medium (+30)"],["hard","😈 Hard (+50)"]];if(form.p==="tyson")lv.push(["expert","🔥 Expert (+80)"]);
+        if(form.p!=="tyson"&&form.lvl==="expert")form.lvl="hard";
+        c.appendChild(seg("Computer","lvl",lv));}
       else c.appendChild(seg("White","white",[["tyson","Tyson is White"],["riyek","Riyek is White"]]));
-      var go=el("button","go big","Start game ▶");go.addEventListener("click",function(){unlock();chessNew(form);});var gb=el("div","gbtns");gb.appendChild(go);c.appendChild(gb);}
+      var go=el("button","go big","Start game ▶");go.addEventListener("click",function(){unlock();if(form.mode==="cpu"){S.chessLvl[form.p]=form.lvl;save();}chessNew(form);});var gb=el("div","gbtns");gb.appendChild(go);c.appendChild(gb);}
     chessStartForm();body.appendChild(c);}
   function chessNew(f){var st=CH.fromFEN("rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1");
     CG={f:f,st:st,hist:[],stack:[],sel:-1,last:null,over:false,thinking:false,hint:null};
@@ -2616,7 +2648,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       {id:"nat",ic:"🌱",n:"Plants & animals",g:[1,1,2,2,3],start:1,gen:natQ},
       {id:"faith",ic:"🙏",n:"Advent & Jesus",g:[1,1],start:1,gen:faithR}]}};
     /* extra weight in Mixed Quest for what's coming up at school */
-    var FOCUS={tyson:{mult:2.5,div:1.2,write:1.3,gov:1.3},riyek:{sounds:1.6,readw:1.5,sight:1.3,add:1.4}};
+    function FOC(p){return (SCHOOL.focus&&SCHOOL.focus[p])||{};}
     var MATHS={tyson:["mult","mental","div","word"],riyek:["add","take","pat"]};
     function skill(p,id){return SK[p].list.filter(function(s){return s.id===id;})[0];}
 
@@ -2625,6 +2657,10 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       SK[p].list.forEach(function(s){if(!o.sk[s.id])o.sk[s.id]={lv:s.start,st:0,ms:0,n:0,ok:0,top:s.start};});
       if(o.day.date!==todayIso())o.day={date:todayIso(),sec:0,chest:0,half:0};return o;}
     function lvOf(p,id){return st(p).sk[id].lv;}
+    /* Kumon-style: each level is a "sheet" of 5 that must be all correct AND on time (standard completion time) to move on */
+    var SHEET=5;
+    function tgt(p,q){var t=q.num?(p==="riyek"?30:(q.lv>=5?60:45)):(p==="riyek"?15:20);
+      var words=(q.q+" "+(q.opts&&!q.emo?q.opts.join(" "):"")).split(/\s+/).length;t+=Math.max(0,words-12)*(p==="riyek"?0.6:0.45);return Math.round(Math.min(90,t));}
     function gLab(s,lv){var g=s.g[lv-1];return "Gr "+g;}
     function above(p,s,lv){return s.g[lv-1]>SK[p].grade;}
 
@@ -2642,12 +2678,13 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       var top=el("div","sqhome");var hd=el("div","sqhd");hd.appendChild(el("span","mwho "+p,PC[p].name));hd.appendChild(el("span","sqsub","Lightning best: ⚡ "+(o.bolt||0)));top.appendChild(hd);
       top.appendChild(studyBar(p));
       var big=el("div","sqbig");
-      var mx=el("button","sqgo mix","▶ Mixed Quest");mx.appendChild(el("small",null,"10 questions from everything you're learning, with a boss at the end"));mx.addEventListener("click",function(){unlock();round(p,null);});
+      var mx=el("button","sqgo mix","▶ Mixed Quest");mx.appendChild(el("small",null,"10 questions plus fix-its. Get 5 right and on time to master a level"));mx.addEventListener("click",function(){unlock();round(p,null);});
       var lt=el("button","sqgo bolt","⚡ Lightning Round");lt.appendChild(el("small",null,"60 seconds of math. How many can you get?"));lt.addEventListener("click",function(){unlock();bolt(p);});
       big.appendChild(mx);big.appendChild(lt);top.appendChild(big);
       top.appendChild(el("h3","sqh","Pick a skill to level up"));
       var gr=el("div","sqgrid");
-      SK[p].list.forEach(function(s){var k=o.sk[s.id],t=el("button","sqtile"+(above(p,s,k.lv)?" up":""));
+      var fo=FOC(p);SK[p].list.slice().sort(function(a2,b2){return (fo[b2.id]||1)-(fo[a2.id]||1);}).forEach(function(s){var k=o.sk[s.id],t=el("button","sqtile"+(above(p,s,k.lv)?" up":"")+((fo[s.id]||1)>=2?" now":""));
+        if((fo[s.id]||1)>=2)t.appendChild(el("span","sqnow","📌 In class now"));
         t.appendChild(el("span","sqic",s.ic));t.appendChild(el("b",null,s.n));
         var lv=el("span","sqlv","Lv "+k.lv+"/"+s.g.length+" · "+gLab(s,k.lv)+(above(p,s,k.lv)?" 🚀":""));t.appendChild(lv);
         var pb=el("span","sqpips");for(var i=1;i<=s.g.length;i++)pb.appendChild(el("i",i<k.lv?"on":i===k.lv?"now":""));t.appendChild(pb);
@@ -2656,7 +2693,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       var bt=el("div","gbtns"),sw=el("button","quit","Switch player");sw.addEventListener("click",open);var dn=el("button","quit","Done");dn.addEventListener("click",function(){closeOv("ovSQ");});
       bt.appendChild(sw);bt.appendChild(dn);top.appendChild(bt);b.appendChild(top);}
 
-    function chooseSkill(p){var o=st(p),list=SK[p].list,f=FOCUS[p]||{},tot=0,w=list.map(function(s){var k=o.sk[s.id],x=(f[s.id]||1)*(1+((s.g.length-k.lv)/s.g.length)*1.5+(k.ms?1:0));
+    function chooseSkill(p){var o=st(p),list=SK[p].list,f=FOC(p),tot=0,w=list.map(function(s){var k=o.sk[s.id],x=(f[s.id]||1)*(1+((s.g.length-k.lv)/s.g.length)*1.5+(k.ms?1:0));
         if(o.recent.slice(-2).indexOf(s.id)>-1)x*=.25;tot+=x;return x;});
       var r=Math.random()*tot;for(var i=0;i<list.length;i++){r-=w[i];if(r<=0)return list[i].id;}return list[0].id;}
     function makeQ(p,sid,lvAdj){var s=skill(p,sid),o=st(p),lv=Math.min(s.g.length,Math.max(1,o.sk[sid].lv+(lvAdj||0))),q,t=0;
@@ -2666,7 +2703,8 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       if(q.opts&&!q.keep)q.opts=shuf(q.opts);q.sid=sid;q.lv=lv;return q;}
 
     function round(p,sid){G={p:p,mode:sid?"skill":"mix",sid:sid,i:0,n:10,right:0,xp:0,res:[],ups:[],streak:0,best:0};next();}
-    function next(){var g=G;if(!g)return;if(g.i>=g.n)return end();
+    function next(){var g=G;if(!g)return;
+      if(g.i>=g.n){if(g.fix&&g.fix.length){var fq=g.fix.shift();fq.fixing=true;fq.boss=false;if(fq.opts&&!fq.keep)fq.opts=shuf(fq.opts);g.q=fq;g.tries=0;g.lock=false;render();return;}return end();}
       var sid=g.sid||chooseSkill(g.p),boss=g.i===g.n-1;st(g.p).recent.push(sid);if(st(g.p).recent.length>6)st(g.p).recent.shift();
       g.q=makeQ(g.p,sid,boss?1:0);g.q.boss=boss;g.tries=0;g.lock=false;render();}
     function render(){var g=G,q=g.q,p=g.p,s=skill(p,q.sid),b=box();b.textContent="";kbd=null;
@@ -2678,6 +2716,9 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       var card=el("div","mcard sqcard"+(q.boss?" boss":""));
       if(q.boss)card.appendChild(el("div","sqboss","👾 BOSS QUESTION · harder · triple XP"));
       if(above(p,s,q.lv))card.appendChild(el("div","sqabove","🚀 "+gLab(s,q.lv)+" level: above your grade!"));
+      if(q.fixing)card.appendChild(el("div","sqfix","✏️ Fix it! Try this one again"));
+      if(g.mode!=="bolt"&&!q.fixing&&!q.boss){var k0=st(p).sk[q.sid],sh=el("div","sqsheet");sh.appendChild(el("span",null,"Sheet"));
+        for(var z=0;z<SHEET;z++)sh.appendChild(el("i",z<(k0.h||[]).length?"on":""));sh.appendChild(el("span",null,"⏱ "+tgt(p,q)+"s"));card.appendChild(sh);}
       if(q.e)card.appendChild(el("div","qzemo",q.e));
       if(q.pic)card.appendChild(el("div","sqpic",q.pic));
       if(q.big)card.appendChild(el("div","sqword",q.big));
@@ -2689,7 +2730,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       if(q.num&&g.mode!=="bolt")keypad(q,b);
       else{if(q.num){q.opts=shuf(mcN(+q.a,[+q.a+10,+q.a-1,+q.a+1]));}
         var ch=el("div","qzopts sqopts"+(q.emo?" emo":"")+(q.opts.length===2?" two":""));q.opts.forEach(function(o){var bt=el("button","qzo",o);bt.addEventListener("click",function(){answer(o,bt);});ch.appendChild(bt);});b.appendChild(ch);}
-      b.scrollTop=0;}
+      g.t0=Date.now();b.scrollTop=0;}
     function keypad(q,b){var wrap=el("div","sqpad"),disp=el("div","sqdisp","");wrap.appendChild(disp);var val="";
       function upd(){disp.textContent=val||" ";}
       var keys=["7","8","9","4","5","6","1","2","3",q.a.indexOf(".")>-1?".":"","0","⌫"],kg=el("div","sqkeys");
@@ -2700,18 +2741,23 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     function same(a,b2){if(a===b2)return true;var x=parseFloat(String(a).replace("−","-").replace(/,/g,"")),y=parseFloat(String(b2).replace("−","-").replace(/,/g,""));return !isNaN(x)&&!isNaN(y)&&/^[−\-\d.,]+$/.test(String(a))&&/^[−\-\d.,]+$/.test(String(b2))&&Math.abs(x-y)<1e-9;}
     function answer(o,btn){var g=G,q=g.q,p=g.p,k=st(p).sk[q.sid],s=skill(p,q.sid);if(g.lock)return;lastTouch=Date.now();
       if(same(o,q.a)){g.lock=true;var first=g.tries===0,pts=first?(q.boss?6:2):1;g.xp+=pts;if(first){g.right++;g.streak++;g.best=Math.max(g.best,g.streak);}g.res[g.i]=first;if(btn)btn.classList.add("right");
-        k.n++;if(first&&g.mode!=="bolt"){k.ok++;k.st++;k.ms=0;}
-        var msg=cheer()+"  +"+pts+" XP";
-        var need=above(p,s,k.lv)?4:3;if(first&&g.mode!=="bolt"&&q.lv>=k.lv&&k.st>=need&&k.lv<s.g.length){k.lv++;k.st=0;k.top=Math.max(k.top||0,k.lv);g.ups.push(s.ic+" "+s.n+" → Lv "+k.lv);msg="⬆️ LEVEL UP! "+s.n+" Lv "+k.lv+(above(p,s,k.lv)?" 🚀":"");toast(msg,PC[p].c);}
+        var secs=(Date.now()-(g.t0||Date.now()))/1000,T=tgt(p,q),fast=secs<=T;if(q.fixing)pts=1;
+        var msg=cheer()+"  +"+pts+" XP"+(first&&g.mode!=="bolt"?(fast?"  ⚡ "+Math.round(secs)+"s":"  🐢 "+Math.round(secs)+"s (goal "+T+"s)"):"");
+        if(g.mode!=="bolt"&&!q.fixing){k.n++;if(first){k.ok++;k.ms=0;}
+          if(q.lv===k.lv){k.h=k.h||[];if(first)k.h.push(secs/T);else k.h=[];
+            var hs=k.h.slice(-SHEET),avg=hs.reduce(function(a2,b2){return a2+b2;},0)/(hs.length||1);
+            if(hs.length>=SHEET&&avg<=1){if(k.lv<s.g.length){k.lv++;k.h=[];k.top=Math.max(k.top||0,k.lv);g.ups.push(s.ic+" "+s.n+" → Lv "+k.lv);msg="⬆️ MASTERED! "+s.n+" Lv "+k.lv+(above(p,s,k.lv)?" 🚀":"");toast(msg,PC[p].c);}}
+            else if(hs.length>=SHEET&&avg>1){k.h=hs.slice(1);msg+="  Accurate! Now a little faster to master it";}}}
         if(first&&g.streak>0&&g.streak%5===0){g.xp+=3;msg+="  🔥 Streak bonus +3";}
         save();g.fb.className="mfb good";g.fb.textContent=msg;if(AC){try{tone("sine",660,990,0,.12,.2);tone("sine",990,1320,.12,.15,.2);}catch(e){}}
         if(g.mode==="bolt"){g.i++;setTimeout(function(){if(G===g)bnext();},350);return;}
         setTimeout(function(){if(G===g){g.i++;next();}},q.tip&&q.lv>=4?1500:1000);return;}
       g.tries++;if(btn){btn.disabled=true;btn.classList.add("wrong");}if(AC){try{tone("square",220,150,0,.2,.1);}catch(e){}}
       if(g.mode==="bolt"){g.streak=0;g.fb.className="mfb bad";g.fb.textContent="It's "+q.a;g.lock=true;setTimeout(function(){if(G===g){g.i++;bnext();}},900);return;}
+      if(!q.fixing&&q.lv===k.lv)k.h=[];
       if(g.tries<2&&(p==="riyek"||(q.opts&&q.opts.length>2)||q.num)){g.fb.className="mfb try";g.fb.textContent=q.num?"Not quite. Check your work and try again!":"Almost! Try again 😊";if(p==="riyek")say("Almost! Try again.");return;}
-      g.lock=true;g.res[g.i]=false;g.streak=0;k.n++;k.st=0;k.ms++;
-      if(k.ms>=2&&k.lv>1){k.lv--;k.ms=0;}save();
+      g.lock=true;g.res[g.i]=false;g.streak=0;
+      if(!q.fixing){k.n++;k.h=[];k.ms++;if(k.ms>=2&&k.lv>1){k.lv--;k.ms=0;k.h=[];}g.fix=g.fix||[];g.fix.push(q);}save();
       g.fb.className="mfb bad";g.fb.textContent="The answer is: "+q.a;
       $$("#sqBody .qzo").forEach(function(x){if(x.textContent===q.a)x.classList.add("right");});
       var tip=el("div","sqtip");tip.appendChild(el("b",null,"💡 How it works"));tip.appendChild(el("p",null,q.tip||(/…|___/.test(q.q)?q.q.replace(/…|___/,q.a):q.q+" → "+q.a)));
@@ -2722,8 +2768,8 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     function end(){var g=G,p=g.p,b=box();b.textContent="";var bonus=g.right===g.n?10:g.right>=8?5:0;
       var c=el("div","mend");c.appendChild(el("div","mstar",g.right>=9?"🏆":g.right>=7?"⭐":"💪"));c.appendChild(el("h3",null,g.right+" out of "+g.n+" first try!"));
       if(g.best>=3)c.appendChild(el("p","mlvl","Best streak: 🔥 "+g.best));
-      if(g.ups.length){var u=el("div","squps");u.appendChild(el("b",null,"Level ups this round"));g.ups.forEach(function(x){u.appendChild(el("span",null,"⬆️ "+x));});c.appendChild(u);}
-      else c.appendChild(el("p","mlvl",g.right>=7?"So close to levelling up. Keep going!":"Every round makes your brain stronger!"));
+      if(g.ups.length){var u=el("div","squps");u.appendChild(el("b",null,"Mastered this round"));g.ups.forEach(function(x){u.appendChild(el("span",null,"⬆️ "+x));});c.appendChild(u);}
+      else c.appendChild(el("p","mlvl",g.right>=7?"Keep going: 5 in a row, right and on time, masters a level!":"Every sheet makes your brain stronger!"));
       var got=brainXP(p,g.xp+bonus,"School Quest");c.appendChild(el("div","earn",got>0?"+"+got+" XP":"Brain XP maxed today, but your levels still count!"));
       c.appendChild(studyBar(p));
       var bt=el("div","gbtns"),a=el("button","go","Keep going ➜");a.addEventListener("click",function(){round(p,g.sid);});
@@ -2756,17 +2802,40 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
 
 
   /* ---------- School this month card ---------- */
+  function fmtD(iso){var p=iso.split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]),n=Math.round((dt-new Date(new Date().toDateString()))/86400000);
+    return n===0?"Today":n===1?"Tomorrow":dt.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"});}
+  function parentItems(){var tk=todayIso(),lim=new Date();lim.setDate(lim.getDate()+14);var lk=iso(lim.getFullYear(),lim.getMonth(),lim.getDate()),out=[];S.parentDone=S.parentDone||{};
+    SCHOOL.events.forEach(function(e){if(e[4]&&e[0]>=tk&&e[0]<=lk)out.push({d:e[0],who:e[2],t:e[4],k:"e|"+e[0]+"|"+e[4]});});
+    (SCHOOL.parent||[]).forEach(function(x){if(x[0]&&(x[0]<tk||x[0]>lk))return;out.push({d:x[0],who:x[1],t:x[2],k:"p|"+x[0]+"|"+x[2]});});
+    return out.filter(function(o){return !S.parentDone[o.k];}).sort(function(a,b){return (a.d||"9")<(b.d||"9")?-1:1;});}
   function renderSchool(){
     $("#schTitle").textContent="School: "+SCHOOL.month;$("#schSub").textContent="From the teachers · "+SCHOOL.updated;
+    var pb=$("#schParent");pb.textContent="";var items=parentItems();
+    if(items.length){pb.appendChild(el("h3",null,"👪 Needs a parent ("+items.length+")"));
+      items.forEach(function(o){var r=el("div","pitem "+o.who);r.appendChild(el("b",null,o.d?fmtD(o.d):"To do"));
+        r.appendChild(el("span",null,(o.who!=="family"&&o.t.indexOf(PC[o.who].name)<0?PC[o.who].name+": ":"")+o.t));
+        var x=el("button","pdone","✓");x.setAttribute("aria-label","Done");x.addEventListener("click",function(){S.parentDone[o.k]=1;save();renderSchool();});r.appendChild(x);pb.appendChild(r);});}
+    pb.hidden=!items.length;
     var cols=$("#schCols");cols.textContent="";
     ["tyson","riyek"].forEach(function(p){var k=SCHOOL.kids[p],c=el("div","scol "+p);c.appendChild(el("b",null,PC[p].name));c.appendChild(el("small",null,k.teacher));
       var ul=el("ul");k.items.forEach(function(it){var li=el("li");li.appendChild(el("span","si",it[0]));var d=el("div");d.appendChild(el("b",null,it[1]));d.appendChild(document.createTextNode(it[2]));li.appendChild(d);ul.appendChild(li);});
       c.appendChild(ul);cols.appendChild(c);});
     var nx=$("#schNext");nx.textContent="";var tk=todayIso();
-    SCHOOL.events.filter(function(e){return e[0]>=tk;}).slice(0,5).forEach(function(e){var p=e[0].split("-"),dt=new Date(+p[0],+p[1]-1,+p[2]);
-      nx.appendChild(el("span",e[2],dt.toLocaleDateString("en-CA",{weekday:"short",month:"short",day:"numeric"})+": "+e[3]));});
+    SCHOOL.events.filter(function(e){return e[0]>=tk;}).slice(0,5).forEach(function(e){nx.appendChild(el("span",e[2],fmtD(e[0])+": "+(e[4]?"👪 ":"")+e[3]));});
     $("#school").hidden=false;}
   renderSchool();setInterval(renderSchool,3600000);
+
+  /* ---------- Live school updates: school.json is checked every 10 minutes ---------- */
+  var APP_BUILD="2026-11-30c";
+  function pullSchool(){if(!window.fetch||location.protocol==="file:")return;
+    fetch("school.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.version)return;
+      var busy=$$(".ov:not([hidden])").length||document.querySelector("dialog[open]");
+      if(d.app&&d.app!==APP_BUILD&&!busy){var last=0;try{last=+sessionStorage.getItem("bhqReload")||0;}catch(e){}
+        if(Date.now()-last>1800000){try{sessionStorage.setItem("bhqReload",String(Date.now()));}catch(e){}location.reload();return;}}
+      ["version","month","updated","off","kids","events","parent","focus"].forEach(function(k){if(d[k])SCHOOL[k]=d[k];});
+      if(S.schoolSeed!==SCHOOL.version){seedSchool();renderCal();}
+      renderSchool();}).catch(function(){});}
+  pullSchool();setInterval(pullSchool,600000);document.addEventListener("visibilitychange",function(){if(!document.hidden)pullSchool();});
 
 
   /* ---------- Mom's Day ---------- */
