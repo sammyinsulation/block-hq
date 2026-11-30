@@ -233,6 +233,54 @@ body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:90px;z-inde
 .g5{background:#14A3A3;--ge:#0B6E6E} .g6{background:#E8478B;--ge:#9E2459}
 .g7{background:#C0392B;--ge:#7A1E14;grid-column:1/-1;min-height:96px;flex-direction:row;align-items:center;gap:14px}
 .g7 .gic{font-size:44px;margin:0}.g7 .gtx{display:flex;flex-direction:column;gap:2px}
+
+/* ---------- School Quest (sized for fridge + iPad) ---------- */
+#ovSQ .ovbody{padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));-webkit-overflow-scrolling:touch}
+.sqhome{width:min(980px,100%);display:flex;flex-direction:column;gap:14px}
+.sqhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sqhd .mwho{font-size:22px;padding:6px 14px}.sqsub{font-weight:700;color:var(--ink);background:#fff;padding:6px 12px;border-radius:4px;box-shadow:0 4px 0 #9AA7C7}
+.sqtime{background:#fff;border-radius:6px;padding:12px 14px;box-shadow:0 6px 0 #9AA7C7;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;font-weight:700;color:var(--ink)}
+.sqbar{height:20px;background:#E3E8F5;border-radius:10px;overflow:hidden}.sqbar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--yellow));transition:width .4s}
+.mend .sqtime{margin-top:16px;text-align:left}
+.sqbig{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sqgo{border:0;border-radius:8px;padding:18px 16px;color:#fff;font-family:var(--display);font-size:clamp(22px,3.2vw,30px);text-align:left;display:flex;flex-direction:column;gap:4px;min-height:96px;touch-action:manipulation}
+.sqgo small{font-family:var(--body);font-weight:700;font-size:15px;opacity:.95}
+.sqgo.mix{background:var(--green);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 7px 0 #178A31}
+.sqgo.bolt{background:var(--grape);box-shadow:inset 0 -8px 0 rgba(0,0,0,.18),0 7px 0 #4A2BA8}
+.sqgo.small{min-height:0;padding:14px 22px;font-size:22px;align-self:center;text-align:center;margin-top:10px}
+.sqgo:active,.sqtile:active,.sqk:active{transform:translateY(4px)}
+.sqh{margin:6px 0 0;font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink)}
+.sqgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sqtile{border:0;border-radius:8px;background:#fff;color:var(--ink);padding:14px 12px 12px;text-align:left;display:flex;flex-direction:column;gap:4px;box-shadow:0 6px 0 #9AA7C7;min-height:120px;touch-action:manipulation}
+.sqtile.up{box-shadow:0 6px 0 #B89800,inset 0 0 0 3px var(--yellow)}
+.sqic{font-size:34px;line-height:1}.sqtile b{font-size:19px;line-height:1.15}.sqlv{font-weight:700;font-size:14px;color:#5B6488}
+.sqpips{display:flex;gap:4px;margin-top:auto}.sqpips i{flex:1;height:9px;border-radius:3px;background:#E3E8F5}.sqpips i.on{background:var(--green)}.sqpips i.now{background:var(--yellow);box-shadow:0 0 0 2px var(--ink)}
+.sqstreak{font-family:var(--display);font-size:22px;color:#fff;background:var(--orange);padding:4px 14px;border-radius:4px;box-shadow:0 4px 0 #A85A00}
+.sqcard{padding-top:22px}.sqcard.boss{box-shadow:0 8px 0 #4A2BA8,inset 0 0 0 4px var(--grape)}
+.sqboss{font-family:var(--display);color:#fff;background:var(--grape);display:inline-block;padding:4px 12px;border-radius:4px;margin-bottom:6px;font-size:17px}
+.sqabove{font-weight:700;color:#7A5A00;background:#FFF3B0;display:inline-block;padding:4px 10px;border-radius:4px;margin:0 0 6px 6px;font-size:15px}
+.sqpic{font-size:clamp(40px,7vw,64px);line-height:1.2;letter-spacing:4px;word-break:break-word}
+.sqword{font-family:"Comic Sans MS","Chalkboard SE","Segoe Print",var(--body);font-weight:700;font-size:clamp(64px,13vw,120px);line-height:1.05;color:var(--ink);letter-spacing:4px}
+.sqgridq{display:grid;gap:6px;width:min(340px,80%,34vh);margin:6px auto}.sqgridq span{aspect-ratio:1;display:grid;place-items:center;background:#EEF2FA;border-radius:6px;font-size:clamp(28px,5vw,42px)}.sqgridq span.bot{background:#FFE58A;box-shadow:inset 0 0 0 3px var(--ink)}
+.sqq{font-size:clamp(24px,3.8vw,36px)!important}
+.sqopts .qzo{touch-action:manipulation;line-height:1.2;min-height:78px}
+.sqopts.emo .qzo{font-size:clamp(48px,8vw,70px);min-height:110px}
+.sqopts.two{grid-template-columns:1fr 1fr}
+.sqpad{width:min(460px,100%);display:flex;flex-direction:column;gap:10px}
+.sqdisp{background:#fff;border-radius:6px;min-height:72px;display:grid;place-items:center;font-family:var(--display);font-size:44px;color:var(--ink);box-shadow:inset 0 0 0 4px var(--blue),0 6px 0 #9AA7C7}
+.sqkeys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sqk{border:0;border-radius:6px;background:#fff;color:var(--ink);font-family:var(--display);font-size:32px;min-height:70px;box-shadow:0 6px 0 #9AA7C7;touch-action:manipulation}
+.sqk.off{visibility:hidden}.sqk.ok{grid-column:1/-1;background:var(--green);color:#fff;box-shadow:0 6px 0 #178A31;font-size:28px}
+.sqtip{width:min(820px,100%);background:#FFFBE6;border-radius:6px;padding:16px 18px;box-shadow:0 6px 0 #E0C766;color:var(--ink);text-align:center}
+.sqtip b{font-family:var(--display);font-weight:400;font-size:22px;color:#7A5A00}.sqtip p{font-size:clamp(19px,2.6vw,24px);font-weight:700;margin:8px 0 0;line-height:1.35}
+.sqtoast{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:130;color:#fff;font-family:var(--display);font-size:clamp(24px,4vw,40px);padding:14px 26px;border-radius:8px;box-shadow:0 8px 0 rgba(0,0,0,.3);text-shadow:2px 2px 0 rgba(0,0,0,.3);pointer-events:none;text-align:center;max-width:92vw;animation:sqpop .3s ease-out}
+@keyframes sqpop{from{transform:translateX(-50%) scale(.6);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.squps{display:flex;flex-direction:column;gap:6px;margin:12px 0;font-weight:700;font-size:18px}.squps b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--green)}
+.sqclock{font-family:var(--display);font-size:22px;background:#fff;padding:4px 12px;border-radius:4px;box-shadow:0 4px 0 #9AA7C7}
+@media (max-width:900px){.sqgrid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.sqbig{grid-template-columns:1fr}.sqtime{grid-template-columns:1fr}.sqgrid{grid-template-columns:1fr 1fr}.sqtile{min-height:104px}}
+@media (orientation:landscape){.sqopts.emo{grid-template-columns:repeat(3,1fr)}.sqopts.emo .qzo{min-height:92px}}
+@media (orientation:landscape) and (max-height:860px){.sqword{font-size:clamp(56px,10vh,96px)}.sqopts .qzo{min-height:66px;padding:12px}.sqk{min-height:56px}.sqdisp{min-height:58px}}
 /* School this month */
 .school .schd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:10px}
 .school h2{margin:0}.school .ssub{font-weight:700;color:var(--muted);font-size:14px}
@@ -670,7 +718,7 @@ dialog textarea{min-height:110px;resize:vertical;font-weight:700}
     <button class="gtile press g4" id="chessBtn"><span class="gic">♞</span><b>Chess</b><small>vs computer or each other</small></button>
     <button class="gtile press g5" id="geoBtn"><span class="gic">🌎</span><b>Geography Quest</b><small>Explore the world</small></button>
     <button class="gtile press g6" id="spaceBtn"><span class="gic">🚀</span><b>Space Quest</b><small>Planets &amp; stars</small></button>
-    <button class="gtile press g7" id="schoolBtn"><span class="gic">🏫</span><span class="gtx"><b>School Quest</b><small>Practise what you're learning at school this month</small></span></button>
+    <button class="gtile press g7" id="schoolBtn"><span class="gic">🏫</span><span class="gtx"><b>School Quest</b><small>Study what you're learning at school. Gets harder as you get better!</small></span></button>
   </section>
 
   <section class="school block panel" id="school" aria-label="School this month">
@@ -781,6 +829,7 @@ dialog textarea{min-height:110px;resize:vertical;font-weight:700}
 <div class="ov" id="ovPuz" hidden><div class="ovbar"><h2>🧩 Chess Puzzles</h2><button class="ovx" data-ovclose aria-label="Close">✕</button></div><div class="ovbody" id="puzBody"></div></div>
 <div class="ov" id="ovChess" hidden><div class="ovbar"><h2>♞ Chess</h2><button class="ovx" data-ovclose aria-label="Close">✕</button></div><div class="ovbody" id="chessBody"></div></div>
 
+<div class="ov" id="ovSQ" hidden><div class="ovbar"><h2 id="sqTitle">🏫 School Quest</h2><button class="ovx" data-ovclose aria-label="Close">✕</button></div><div class="ovbody" id="sqBody"></div></div>
 <div class="ov" id="ovQuiz" hidden><div class="ovbar"><h2 id="quizTitle">Quiz</h2><button class="ovx" data-ovclose aria-label="Close">✕</button></div><div class="ovbody" id="quizBody"></div></div>
 <div class="burst" id="burst"></div>
 <div class="alarm" id="alarm" hidden>
@@ -1247,66 +1296,6 @@ QUIZ.geo.tyson=QUIZ.geo.tyson.concat([
  ["🌉","Which river runs through London, Ontario?","Thames River","Ottawa River","St. Lawrence River","Grand River"]]);
 
 
-/* School Quest: built from the teachers' December 2026 updates */
-QUIZ.school={
- riyek:[
-  ["🐟","What sound do you hear at the end of fish?","sh","ch","th"],
-  ["🚢","What sound starts the word ship?","sh","ch","th"],
-  ["🧀","What sound starts the word cheese?","ch","sh","th"],
-  ["👍","What sound starts the word thumb?","th","sh","ch"],
-  ["🛁","What sound is at the end of bath?","th","sh","ck"],
-  ["🦆","What sound is at the end of duck?","ck","ng","sh"],
-  ["💍","What sound is at the end of ring?","ng","ck","th"],
-  ["🧱","Brick ends with…","ck","ch","ng"],
-  ["🔔","Bell ends with two of which letter?","l","s","f"],
-  ["⚽","Which word ends with ll, like ball?","tall","cat","sun"],
-  ["🧩","Which one is a magic word you know by heart?","said","zog","plim"],
-  ["❤️","Which word means the same as 'big love'?","love","fog","mud"],
-  ["🔟","Which two numbers make 10?","6 and 4","5 and 4","3 and 3"],
-  ["🔟","Which two numbers make 10?","7 and 3","7 and 2","6 and 6"],
-  ["👯","Double 5 is…","10","8","12"],
-  ["👯","Double 6 is…","12","10","14"],
-  ["0️⃣","7 + 0 = ?","7","0","8"],
-  ["0️⃣","9 − 0 = ?","9","0","8"],
-  ["🐦","The bird flies up in the sky, over the tree. The bird is ___ the tree.","above","below","underneath"],
-  ["🐛","The bug hides under the rock. The bug is ___ the rock.","underneath","on top of","above"],
-  ["🎁","The present sits on the table. It is ___ the table.","on top of","underneath","behind"],
-  ["📅","How many days are in a week?","7","5","10"],
-  ["📅","What day comes after Monday?","Tuesday","Sunday","Friday"],
-  ["📅","What month is Christmas in?","December","June","March"],
-  ["🌱","What does a plant need to grow?","Water and sun","Candy","Toys"],
-  ["🌰","A plant starts as a…","Seed","Rock","Leaf"],
-  ["🐻","Bears sleep all winter. That is called…","Hibernate","Migrate","Swim"],
-  ["🦆","Geese fly south for the winter. That is called…","Migrate","Hibernate","Hide"],
-  ["🔴🟢","Red, green, red, green, … what comes next?","Red","Blue","Yellow"],
-  ["⭐","Who brought God's message to Mary?","An angel","A shepherd","A king"],
-  ["🕯️","The time of getting ready for Jesus' birthday is called…","Advent","Summer","Easter"],
-  ["👶","The Holy Family is Jesus, Mary and…","Joseph","Peter","Noah"]],
- tyson:[
-  ["🏛️","What does a government do?","Makes laws and provides services","Sells video games","Runs sports teams"],
-  ["🗳️","How do Canadians choose their government?","By voting in elections","By a coin flip","The oldest person decides"],
-  ["🍁","Who is the head of Canada's federal government?","The Prime Minister","The Mayor","The Principal"],
-  ["🏙️","Who leads a city council?","The Mayor","The Premier","The Prime Minister"],
-  ["🗺️","Who leads Ontario's provincial government?","The Premier","The Mayor","The Governor"],
-  ["🏫","Which level of government runs Ontario's schools?","Provincial","Municipal (city)","Federal"],
-  ["🚒","Which level of government runs local fire departments and garbage pickup?","Municipal (city)","Federal","Provincial"],
-  ["💵","Which level of government prints money and runs the army?","Federal","Provincial","Municipal (city)"],
-  ["🌲","Cutting down a forest to build homes is an example of…","Balancing human needs and the environment","A math problem","A virtue"],
-  ["♻️","Taking care of the environment for the future is called…","Stewardship","Persuasion","Multiplication"],
-  ["🗣️","Two groups disagree about building a new mine. They have different…","Perspectives","Fractions","Planets"],
-  ["✍️","A persuasive paragraph tries to…","Convince the reader","Tell a joke","List numbers"],
-  ["🧱","A strong persuasive paragraph starts with a…","Clear opinion (topic sentence)","Random fact","Question mark only"],
-  ["🔎","After giving your opinion, you back it up with…","Reasons and examples","Pictures of cats","Your name"],
-  ["🏁","How should a persuasive paragraph end?","Restate your opinion","Start a new topic","With 'The End'"],
-  ["📚","Reading a book together as a class and talking about it is a…","Novel study","Spelling test","Field trip"],
-  ["🧭","The inner voice that helps you know right from wrong is your…","Conscience","Calculator","Shadow"],
-  ["💛","December's virtue of the month is…","Hope","Empathy","Patience"],
-  ["🤝","Understanding how someone else feels is called…","Empathy","Hope","Stewardship"],
-  ["✖️","12 × 10 = ?","120","22","112"],
-  ["✖️","25 × 4 = ?","100","90","125"],
-  ["✖️","20 × 30 = ?","600","60","50"],
-  ["🔍","To check 23 × 14, you can split it into 23 × 10 + 23 × …","4","14","1"]]};
-
 /* Question generators: endless random variations on top of the hand-written banks */
 var QGEN=(function(){
   function pick(a){return a[Math.floor(Math.random()*a.length)];}
@@ -1372,35 +1361,6 @@ var QGEN=(function(){
       function(){var q=pick([["☀️","When the Sun is up, is it day or night?","Day","Night"],["🌙","When we see the Moon and stars, is it usually day or night?","Night","Day"],["🛏️","Do we sleep in the day or at night?","At night","In the day"]]);return q;}]}};
   function gen(kind,p){var f=pick(G[kind][p]);return f();}
   return {gen:gen};
-})();
-
-/* School Quest generators: endless practice for this month's skills */
-(function(){
-  function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
-  function pick(a){return a[Math.floor(Math.random()*a.length)];}
-  function uniq(ans,make){var o=[String(ans)],t=0;while(o.length<4&&t<60){t++;var v=String(make());if(o.indexOf(v)<0&&+v>=0)o.push(v);}return o;}
-  var DIG=[["🐟","fish","sh"],["🚢","ship","sh"],["🐚","shell","sh"],["🐑","sheep","sh"],["🐥","chick","ch"],["🪑","chair","ch"],["🍱","lunch","ch"],["🧀","cheese","ch"],
-    ["👍","thumb","th"],["🛁","bath","th"],["3️⃣","three","th"],["🦆","duck","ck"],["🧦","sock","ck"],["⏰","clock","ck"],["🚚","truck","ck"],["🧱","brick","ck"],
-    ["💍","ring","ng"],["🤴","king","ng"],["🪽","wing","ng"]];
-  var SND=["sh","ch","th","ck","ng"];
-  var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
-  var R1=[
-    function(){var d=pick(DIG),start=d[1].indexOf(d[2])===0;return [d[0],"What sound do you hear "+(start?"at the start of ":"at the end of ")+d[1]+"?",d[2]].concat(SND.filter(function(x){return x!==d[2];}).sort(function(){return Math.random()-.5;}).slice(0,2));},
-    function(){var a=R(1,9);return ["🔟",a+" + ? = 10",String(10-a)].concat(uniq(10-a,function(){return R(0,10);}).slice(1,3));},
-    function(){var a=R(1,10);return ["👯","Double "+a+" = ?",String(a*2)].concat(uniq(a*2,function(){return a*2+pick([-2,-1,1,2]);}).slice(1,3));},
-    function(){var a=R(1,10);return ["👯",a+" + "+a+" = ?",String(a*2)].concat(uniq(a*2,function(){return a*2+pick([-2,-1,1,2]);}).slice(1,3));},
-    function(){var a=R(1,15),z=Math.random()<.5;return ["0️⃣",a+(z?" + 0":" − 0")+" = ?",String(a)].concat(uniq(a,function(){return pick([0,a+1,a-1,10]);}).slice(1,3));},
-    function(){var a=R(4,15),b=R(1,3),up=Math.random()<.6,ans=up?a+b:a-b;return [up?"⏩":"⏪","Start at "+a+". Count "+(up?"on ":"back ")+b+". Where do you land?",String(ans)].concat(uniq(ans,function(){return ans+pick([-2,-1,1,2]);}).slice(1,3));},
-    function(){var i=R(0,6);return ["📅","What day comes after "+DAYS[i]+"?",DAYS[(i+1)%7]].concat(DAYS.filter(function(d,j){return j!==(i+1)%7&&j!==i;}).sort(function(){return Math.random()-.5;}).slice(0,2));},
-    function(){var p=pick([["🔴🔵🔴🔵🔴","🔵","🟢","🔴"],["⭐🌙⭐🌙⭐","🌙","⭐","☀️"],["🎄🎁🎁🎄🎁🎁🎄","🎁","🎄","⭐"],["🍪🥛🍪🥛🍪","🥛","🍪","🎅"]]);return [p[0],"What comes next in the pattern?",p[1],p[2],p[3]];}];
-  var R2=[
-    function(){var a=R(11,49),b=R(11,29),ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans+pick([-10,10,-a,a,-b,b,100,-100,1,-1]);}).slice(1,4));},
-    function(){var a=R(11,99),b=R(2,9),ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans+pick([-10,10,-b,b,-1,1]);}).slice(1,4));},
-    function(){var a=R(12,39),b=R(11,19),t=Math.floor(b/10)*10,o=b%10;return ["🧩","Split it: "+a+" × "+b+" = "+a+" × "+t+" + "+a+" × ?",String(o)].concat(uniq(o,function(){return R(1,9);}).slice(1,4));},
-    function(){var a=R(2,9)*10,b=R(2,9)*10,ans=a*b;return ["✖️",a+" × "+b+" = ?",String(ans)].concat(uniq(ans,function(){return ans*pick([10,.1])+0;}).concat([String(ans+100),String(ans-100)]).slice(1,4));},
-    function(){var a=R(21,79),b=R(21,49),ra=Math.round(a/10)*10,rb=Math.round(b/10)*10,ans=ra*rb;return ["🎯","Estimate: round to the nearest ten. About how much is "+a+" × "+b+"?",String(ans)].concat(uniq(ans,function(){return (ra+pick([-10,10]))*(rb+pick([-10,0,10]));}).slice(1,4));}];
-  var base=QGEN.gen;
-  QGEN.gen=function(kind,p){if(kind!=="school")return base(kind,p);return pick(p==="riyek"?R1:R2)();};
 })();
 
 var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8/4Q1n1/k5P1/8/3K4/8/8 w - - 0 1","e6g6",["e6a2","e6c4"]],["8/3k4/8/8/1r3RK1/8/8/8 w - - 0 1","f4b4",["f4e4","f4d4"]],["8/8/4K1k1/8/4b1p1/8/2B3P1/8 w - - 0 1","c2e4",["c2b3","c2a4"]],["8/p7/8/K7/8/8/8/1Rr1k3 w - - 0 1","b1c1",["b1b6","b1b2"]],["8/2k5/8/6n1/3P4/8/8/2B2K2 w - - 0 1","c1g5",["c1b2","c1d2"]],["8/8/6K1/3Q4/7P/k7/6n1/8 w - - 0 1","d5g2",["d5e4","d5f7"]],["8/7K/k6b/3P4/B7/8/8/8 w - - 0 1","h7h6",["a4b3","a4d1"]],["4K1k1/8/8/1P6/8/8/1b6/Q7 w - - 0 1","a1b2",["a1e1","a1a3"]],["1B5k/5K2/8/8/8/6n1/8/8 w - - 0 1","b8g3",["b8c7","b8d6"]],["8/8/8/8/2K5/8/3q2k1/4Q3 w - - 0 1","e1d2",["e1a1","e1g3"]],["3K4/8/8/2b5/B2P2k1/8/8/8 w - - 0 1","d4c5",["a4b5","a4e8"]],["8/8/5B2/3k4/3P3q/8/8/K7 w - - 0 1","f6h4",["f6e5","f6h8"]],["8/3k4/3P4/3p4/8/3K1R2/3b4/8 w - - 0 1","d3d2",["f3f7","f3g3"]],["8/3k4/8/6Q1/8/2p5/P4n2/6K1 w - - 0 1","g1f2",["g5d2","g5g7"]],["1n6/3N1k2/8/8/8/4p3/7K/8 w - - 0 1","d7b8",["d7f6","d7c5"]],["8/1k6/8/7Q/8/5n2/8/1K6 w - - 0 1","h5f3",["h5h8","h5g5"]],["8/8/K3B3/3q4/8/8/8/3k4 w - - 0 1","e6d5",["e6c8","e6f7"]],["1k6/8/8/r4p2/8/R7/2P1K3/8 w - - 0 1","a3a5",["a3a1","a3h3"]],["1n6/8/7k/8/8/1R6/1K6/8 w - - 0 1","b3b8",["b3h3","b3d3"]],["8/4qR2/8/2k5/8/3K3P/8/8 w - - 0 1","f7e7",["f7f6","f7h7"]],["8/7K/8/Pk6/6Q1/8/4r3/8 w - - 0 1","g4e2",["g4h5","g4b4"]],["7B/r7/1K6/3pP3/8/8/8/k7 w - - 0 1","b6a7",["h8f6","h8g7"]],["7k/8/8/2Q5/8/2n3K1/8/8 w - - 0 1","c5c3",["c5d5","c5d4"]],["8/8/6R1/6b1/4p3/8/k4K2/8 w - - 0 1","g6g5",["g6c6","g6f6"]],["3B4/8/4K3/1P6/7b/8/8/3k4 w - - 0 1","d8h4",["d8a5","d8g5"]],["6r1/8/6p1/7k/1K6/1B6/8/8 w - - 0 1","b3g8",["b3d5","b3a2"]],["Q2r4/4p3/1k6/8/8/4K3/8/8 w - - 0 1","a8d8",["a8a7","a8a1"]],["8/8/8/K7/7k/1r6/1PQ5/8 w - - 0 1","c2b3",["c2c5","c2h2"]],["8/8/8/K7/6k1/8/6P1/5r1R w - - 0 1","h1f1",["h1h6","h1g1"]],["5K2/8/2k5/8/5B2/7P/8/2r5 w - - 0 1","f4c1",["f4h2","f4d6"]],["8/8/k7/2P5/8/8/r7/1B4K1 w - - 0 1","b1a2",["b1c2","b1e4"]],["K7/8/8/3P4/2k5/3p3b/8/7R w - - 0 1","h1h3",["h1g1","h1a1"]],["1R3r2/8/2K1k3/8/8/8/8/8 w - - 0 1","b8f8",["b8d8","b8b3"]],["7k/2K5/3Rb3/8/8/3P4/8/8 w - - 0 1","d6e6",["d6d8","d6d4"]],["8/1K2k3/8/8/4B2P/8/8/7n w - - 0 1","e4h1",["e4d3","e4c6"]],["3n4/8/8/8/8/8/2PQ4/1k1K4 w - - 0 1","d2d8",["d2c1","d2f2"]],["8/7p/8/8/8/2N1n2k/4K3/8 w - - 0 1","e2e3",["c3b5","c3d1"]],["8/4n3/1P6/8/7B/4K3/8/6k1 w - - 0 1","h4e7",["h4g3","h4f2"]],["8/5p2/8/8/K7/4r3/1k1B4/8 w - - 0 1","d2e3",["d2b4","d2e1"]]],"t2":[["8/8/8/8/8/5K1k/8/2R5 w - - 0 1","c1h1",["f3e3","c1c4"]],["8/5K1k/8/8/8/8/Q7/8 w - - 0 1","a2h2",["a2b1","a2c2"]],["1Q6/8/8/8/8/6K1/8/7k w - - 0 1","b8b1",["b8a8","b8b7"]],["7k/8/7K/8/5R2/8/8/8 w - - 0 1","f4f8",["h6h5","f4f1"]],["8/8/6Q1/8/5K2/7k/8/8 w - - 0 1","g6g3",["g6d3","g6g4"]],["2k5/8/2K5/8/8/8/4Q3/8 w - - 0 1","e2e8",["e2a6","e2e6"]],["8/8/8/7Q/8/2K5/8/2k5 w - - 0 1","h5h1",["h5h6","h5g5"]],["4QK2/7k/8/8/8/8/8/8 w - - 0 1","e8h5",["e8e7","e8e4"]],["8/8/8/6Q1/8/3K4/8/4k3 w - - 0 1","g5g1",["g5e7","g5g3"]],["k7/8/1K6/8/8/6Q1/8/8 w - - 0 1","g3g8",["g3g2","g3a3"]],["8/8/3R4/8/8/6K1/8/7k w - - 0 1","d6d1",["d6h6","d6d4"]],["k7/5Q2/2K5/8/8/8/8/8 w - - 0 1","f7b7",["f7f8","f7e8"]],["8/8/8/4Q3/8/3K4/8/2k5 w - - 0 1","e5a1",["e5f4","e5c3"]],["6k1/Q7/5K2/8/8/8/8/8 w - - 0 1","a7g7",["a7f7","a7a8"]],["7k/8/6K1/8/5R2/8/8/8 w - - 0 1","f4f8",["f4h4","g6h6"]],["7k/3Q1K2/8/8/8/8/8/8 w - - 0 1","d7h3",["d7d4","d7d8"]],["5K1k/8/8/2R5/8/8/8/8 w - - 0 1","c5h5",["f8f7","c5c4"]],["8/8/8/8/k7/2K5/8/1Q6 w - - 0 1","b1b4",["b1b3","b1b5"]],["8/8/k1K5/8/8/6Q1/8/8 w - - 0 1","g3a3",["g3d3","c6d7"]],["8/8/8/8/R7/5K2/8/5k2 w - - 0 1","a4a1",["f3g3","a4g4"]],["8/8/8/8/1Q6/8/7k/5K2 w - - 0 1","b4h4",["b4f4","b4b2"]],["8/8/4R3/8/8/5K1k/8/8 w - - 0 1","e6h6",["f3e4","f3e3"]],["k7/2K5/6R1/8/8/8/8/8 w - - 0 1","g6a6",["g6g8","c7d8"]],["8/8/4QK1k/8/8/8/8/8 w - - 0 1","e6h3",["f6e7","f6e5"]],["8/1Q6/8/8/8/8/k7/2K5 w - - 0 1","b7b2",["b7f7","b7b3"]],["8/Q7/8/7k/5K2/8/8/8 w - - 0 1","a7h7",["a7f7","a7a5"]],["8/3R4/8/8/8/6K1/8/6k1 w - - 0 1","d7d1",["d7d5","d7d4"]],["8/8/Q7/8/8/8/5K1k/8 w - - 0 1","a6h6",["a6d6","a6a2"]],["8/8/8/8/8/8/Q7/5K1k w - - 0 1","a2g2",["a2d5","a2h2"]],["8/8/8/8/8/8/3Q1K1k/8 w - - 0 1","d2h6",["f2f3","d2d6"]],["1k6/8/Q1K5/8/8/8/8/8 w - - 0 1","a6b7",["a6c8","a6a8"]],["8/8/8/8/5K1k/8/8/2Q5 w - - 0 1","c1h1",["c1e1","c1c2"]],["3k4/8/3K4/6R1/8/8/8/8 w - - 0 1","g5g8",["g5h5","d6c5"]],["7k/5K2/4R3/8/8/8/8/8 w - - 0 1","e6h6",["e6e8","e6f6"]],["8/4Q3/8/8/8/5K1k/8/8 w - - 0 1","e7h7",["e7h4","e7d7"]],["k1K5/8/8/6Q1/8/8/8/8 w - - 0 1","g5a5",["g5d5","g5g2"]],["8/6R1/8/8/8/8/8/5K1k w - - 0 1","g7h7",["g7g1","g7g8"]],["8/4Q3/8/k7/2K5/8/8/8 w - - 0 1","e7a7",["e7b4","e7e5"]],["8/8/8/8/8/4Q3/k1K5/8 w - - 0 1","e3a7",["e3a3","e3e6"]],["7k/8/5RK1/8/8/8/8/8 w - - 0 1","f6f8",["g6f5","f6f7"]]],"t3":[["6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1","g5f7",["g5e6","g5f3"]],["6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1","d1d8",["d1d2","d1a1"]],["r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4","h5f7",["h5e5","d2d3"]],["2R5/5Kpp/4P3/8/8/1p3Q2/5nP1/5k2 w - - 0 1","c8c1",["f3d3","f3d1"]],["4K3/8/7b/k2NP3/2Qp4/1P2p3/1P6/8 w - - 0 1","c4a4",["c4c5","c4c7"]],["2R5/8/1p4Q1/3p1P2/P4p2/2K4k/8/8 w - - 0 1","c8h8",["g6g4","g6h7"]],["8/4p1p1/K7/1P1P1k1P/3R4/8/3Q4/8 w - - 0 1","d2f4",["d2f2","d2d3"]],["8/4p3/1Q2R3/P7/4pp2/1K6/P7/k7 w - - 0 1","b6g1",["b6d4","e6c6"]],["8/1p1p4/B6p/2PKn3/3P4/8/1Q3P2/4k3 w - - 0 1","b2e2",["b2b1","b2c3"]],["8/8/1R6/p3p3/4n2k/7P/4Q2K/8 w - - 0 1","e2g4",["e2e4","e2h5"]],["8/1p6/1r5P/1p6/pQ6/3k4/7R/3K4 w - - 0 1","h2h3",["b4e4","b4d4"]],["8/p7/4p3/6Q1/5K2/3P3k/7P/8 w - - 0 1","g5g3",["g5g4","g5h5"]],["4k3/1Q6/3P1p2/2K1pN1p/4P3/8/P7/8 w - - 0 1","b7e7",["b7d7","b7b8"]],["2Q5/7p/7P/P7/2pp3k/P7/5KR1/8 w - - 0 1","c8g4",["c8h3","c8d8"]],["8/8/7P/3p1p2/3BP3/5p1K/6Q1/1k6 w - - 0 1","g2b2",["g2a2","g2g1"]],["5k2/2Q5/2K5/8/7R/Pp1p4/6P1/8 w - - 0 1","h4h8",["c7d6","h4f4"]],["8/8/8/4P3/p1K4p/3n3p/3R3Q/5k2 w - - 0 1","h2h1",["d2f2","d2d1"]],["8/6p1/3R1Pp1/8/1Q6/2P3k1/6P1/6K1 w - - 0 1","d6d3",["b4f4","b4h4"]],["k7/1pK5/6P1/5R2/2P2p2/8/8/8 w - - 0 1","f5a5",["f5f8","c4c5"]],["3k4/6Q1/2Pp4/8/6p1/8/1B6/4K3 w - - 0 1","g7d7",["g7c7","g7f8"]],["7k/3R4/8/8/3p4/6Pp/1Q6/2K5 w - - 0 1","b2b8",["d7d8","d7h7"]],["4k3/4pp2/8/1nQ5/8/1PP2p1K/8/8 w - - 0 1","c5c8",["c5c6","c5b5"]],["2r2k2/3Q4/7N/1pp3P1/8/4K3/8/8 w - - 0 1","d7f7",["d7f5","d7g7"]],["k7/p2K4/8/8/P2R4/1p6/4P3/2Q5 w - - 0 1","c1c8",["c1h1","c1c6"]],["4k3/8/4P3/1p1K1Q2/bB6/4p3/8/8 w - - 0 1","f5f8",["f5h5","f5f7"]],["7k/1Q6/8/3P4/1p6/1p6/2B5/2K5 w - - 0 1","b7h7",["b7g7","b7a8"]],["8/2p3p1/7P/1K1p4/1B3Qb1/8/8/3k4 w - - 0 1","f4d2",["f4f3","f4g4"]],["3k4/7R/8/KP6/p3p1R1/4p3/8/8 w - - 0 1","g4g8",["h7h8","h7d7"]],["5r2/4p3/8/2Kp4/R4pP1/4kP2/1R6/8 w - - 0 1","a4a3",["b2b3","a4e4"]],["8/8/kpPp4/6R1/2K3P1/8/3QP3/8 w - - 0 1","d2a2",["g5a5","g5g6"]],["8/3p4/KPP1R2p/8/6Q1/8/8/7k w - - 0 1","e6h6",["e6e1","g4h5"]],["6k1/R4ppp/P6Q/5K2/8/P7/8/8 w - - 0 1","a7a8",["h6g7","h6h7"]],["8/7k/p3P3/5pR1/3R4/6K1/8/8 w - - 0 1","d4h4",["g5g7","g5h5"]],["8/1Q4p1/3P2P1/kp3K2/8/2P3p1/1B6/8 w - - 0 1","b7a7",["b7c7","b7a8"]],["8/2pp4/K1n5/7k/8/4P3/1Q4R1/8 w - - 0 1","b2h8",["b2e5","g2g5"]],["8/8/6p1/K7/8/3Q1P1p/k1P2P2/2R5 w - - 0 1","d3b3",["c1a1","d3d5"]],["8/1Q6/5K2/1pB4k/3P2pp/8/8/8 w - - 0 1","b7h7",["b7f7","b7d5"]],["K7/p3r3/4P2P/8/4P3/4pQp1/6R1/7k w - - 0 1","f3f1",["g2h2","g2c2"]],["4k3/3p4/1P6/1p1P2K1/8/B7/5Q2/8 w - - 0 1","f2f8",["f2f7","f2e3"]],["k7/8/1P6/p5pr/2Q5/4P1P1/8/1K6 w - - 0 1","c4c8",["c4g8","b6b7"]],["8/7R/kpP2p2/6P1/4Q3/6b1/4P3/K7 w - - 0 1","e4a4",["e4d3","h7a7"]],["7k/4p3/rp4K1/p7/8/3R4/4P2P/8 w - - 0 1","d3d8",["d3h3","d3a3"]],["3k4/8/1pK2P2/2Q5/1p3p2/8/8/7N w - - 0 1","c5f8",["c5d4","c5e7"]]],"t4":[["1k6/7q/8/r4P2/3Np2P/1p1P4/R7/1K6 w - - 0 1","d4c6",["d4e2","d4f3"]],["8/8/kPN5/3PR2p/7P/K5p1/2q5/8 w - - 0 1","c6b4",["c6a7","c6a5"]],["1r4q1/8/1p4P1/8/4NPk1/1B6/2P5/1K6 w - - 0 1","e4f6",["e4c3","e4c5"]],["8/p1K4p/7B/5P2/PN6/8/8/r3k3 w - - 0 1","b4c2",["b4a6","b4d3"]],["8/3p1R2/1P6/5rN1/8/2r3k1/4K3/8 w - - 0 1","g5e4",["g5f3","g5h3"]],["7K/3r4/N1R5/8/2P1P3/1k3p2/8/1r6 w - - 0 1","a6c5",["c6b6","a6c7"]],["8/8/5r1k/p1RK4/8/1P2N3/3P4/8 w - - 0 1","e3g4",["e3c4","e3g2"]],["8/4R3/3Pp3/P5P1/q3k3/4p3/4N3/1K6 w - - 0 1","e2c3",["e2d4","e7e6"]],["6r1/1pp3R1/P4r2/2k3NK/8/P7/1P6/8 w - - 0 1","g5e4",["b2b4","g5e6"]],["8/1r4p1/4P1p1/8/1RK5/4q1k1/7N/8 w - - 0 1","h2f1",["h2g4","h2f3"]],["R1r3k1/8/2rp2p1/3N4/8/8/4P3/5K2 w - - 0 1","d5e7",["d5e3","d5b6"]],["4k3/8/3prPP1/4p2N/1K6/8/8/7B w - - 0 1","h5g7",["h5f4","h5g3"]],["8/7R/2P5/3kp3/6q1/5P2/8/2K2N2 w - - 0 1","f1e3",["f1d2","f1g3"]],["6K1/p5p1/6p1/P3B3/4P1r1/7P/2N5/3r1k2 w - - 0 1","c2e3",["c2a1","c2d4"]],["8/1pq3N1/5P2/1Pk5/7B/1p5P/3K4/8 w - - 0 1","g7e6",["g7f5","g7e8"]],["4K3/1p6/2k5/8/2N5/1r6/7P/2R3r1 w - - 0 1","c4a5",["c4d6","c4b6"]],["4B3/8/3p4/1p1K4/1NP5/2r5/8/2k5 w - - 0 1","b4a2",["b4a6","b4d3"]],["8/7p/2p5/5q2/8/1P2PR2/1Pk1N3/K7 w - - 0 1","e2d4",["e2g3","e2c1"]],["8/Bp6/6r1/8/4PpN1/3k4/8/K7 w - - 0 1","g4e5",["g4f6","g4h2"]],["8/2K2p2/3p1P2/5p2/1N3kP1/3Br2P/r7/8 w - - 0 1","b4d5",["b4c2","b4c6"]],["4K3/8/6p1/2R5/6r1/7P/6N1/5k2 w - - 0 1","g2e3",["c5f5","g2h4"]],["8/8/4k3/3N4/2P5/p3K3/6r1/6B1 w - - 0 1","d5f4",["d5c7","d5c3"]],["8/2p5/6p1/2B5/4P1q1/1Kp2P1N/1P6/4r2k w - - 0 1","h3f2",["h3f4","h3g5"]],["8/k3q3/2PN2Pp/5pr1/8/1K5p/8/6R1 w - - 0 1","d6c8",["g1a1","d6b5"]],["8/8/6N1/5r1p/3K2P1/6P1/4B1k1/1r6 w - - 0 1","g6h4",["e2f1","g6e5"]],["1R4N1/3q4/8/7k/7p/2K5/4P3/8 w - - 0 1","g8f6",["g8h6","b8b5"]],["4k3/3N3R/8/7r/2K4P/6p1/6P1/8 w - - 0 1","d7f6",["h7e7","d7e5"]],["8/8/k1N4p/4K3/2P5/1B3p2/2r5/8 w - - 0 1","c6b4",["c6d4","c6e7"]],["6k1/2R5/3P3r/3r1N2/8/p7/8/1K6 w - - 0 1","f5e7",["c7c8","f5e3"]],["K4R2/8/8/6N1/1p5q/4P3/1P5k/8 w - - 0 1","g5f3",["g5e4","g5h3"]]]};
@@ -2242,7 +2202,558 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
     if(g.p==="riyek")say("Great job Riyek! You got "+g.right+"!");}
   $("#geoBtn").addEventListener("click",function(){quizStart("geo");});
   $("#spaceBtn").addEventListener("click",function(){quizStart("space");});
-  $("#schoolBtn").addEventListener("click",function(){quizStart("school");});
+  /* ================= SCHOOL QUEST: adaptive study game =================
+     Every skill has levels. 3 first-try answers in a row = level up; 2 misses = step back.
+     Levels run from the boy's current school work up past grade level. Progress saves per device. */
+  var SQX=(function(){
+    function R(a,b){return a+Math.floor(Math.random()*(b-a+1));}
+    function pick(a){return a[Math.floor(Math.random()*a.length)];}
+    function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t;}return a;}
+    function F(n){return MATH.fmt(n);}
+    function dec(n){var v=Math.round(n*1000)/1000;return String(v);}
+    function neg(n){return n<0?"−"+Math.abs(n):String(n);}
+    function cap(s){return s.charAt(0).toUpperCase()+s.slice(1);}
+    /* multiple choice from a number + likely mistakes */
+    function mcN(ans,wr,n){n=n||4;var o=[String(ans)];(wr||[]).forEach(function(w){w=String(w);if(o.length<n&&o.indexOf(w)<0&&w!=="NaN"&&w!=="Infinity"&&!(+w<0))o.push(w);});
+      var t=0;while(o.length<n&&t<80){t++;var v=String(ans+pick([-10,-2,-1,1,2,10,100,-100]));if(o.indexOf(v)<0&&+v>=0)o.push(v);}return o;}
+    /* bank item: [emoji, question, right, [wrongs], tip] */
+    function B(x){return {e:x[0],q:x[1],a:x[2],opts:[x[2]].concat(x[3]),tip:x[4]||""};}
+    function bank(levels){return function(L){return B(pick(levels[Math.min(L,levels.length)-1]));};}
+    function split(n){var s=String(n),p=[];for(var i=0;i<s.length;i++){var d=+s[i]*Math.pow(10,s.length-1-i);if(d)p.push(d);}return p;}
+    function areaTip(a,b){var p=split(b);if(p.length<2)return a+" × "+b+" = "+F(a*b);
+      return F(a)+" × "+F(b)+" = "+p.map(function(x){return F(a)+"×"+F(x);}).join(" + ")+" = "+p.map(function(x){return F(a*x);}).join(" + ")+" = "+F(a*b);}
+
+    /* ======================= TYSON (Grade 5) ======================= */
+    function multQ(L){var a,b,ans,num=false;
+      if(L===1){a=R(12,99);b=R(3,9);}
+      else if(L===2){a=R(12,99);b=R(2,9)*10;}
+      else if(L===3){a=R(12,49);b=R(12,29);}
+      else if(L===4){a=R(23,99);b=R(13,99);num=true;}
+      else if(L===5){a=R(101,999);b=R(12,99);num=true;}
+      else if(L===6){var x=R(12,99);b=R(3,9);ans=x*b/10;
+        return {e:"✖️",q:dec(x/10)+" × "+b+" = ?",a:dec(ans),opts:[dec(ans),dec(ans*10),dec(ans/10),dec((x*b+b)/10)],tip:"Multiply like whole numbers: "+x+" × "+b+" = "+x*b+". Then put back 1 decimal place → "+dec(ans)};}
+      else{if(Math.random()<.5){a=R(101,999);b=R(101,499);num=true;}
+        else{var x1=R(11,99),y1=R(11,99);ans=x1*y1/100;
+          return {e:"✖️",q:dec(x1/10)+" × "+dec(y1/10)+" = ?",a:dec(ans),opts:[dec(ans),dec(ans*10),dec(ans/10),dec(ans+1)],tip:x1+" × "+y1+" = "+F(x1*y1)+". 1 + 1 = 2 decimal places → "+dec(ans)};}}
+      ans=a*b;var forgot=a*(b%10)+a*(Math.floor(b/10)%10)+a*Math.floor(b/100);
+      var q={e:"✖️",q:F(a)+" × "+F(b)+" = ?",a:String(ans),tip:areaTip(a,b)};
+      if(num)q.num=true;else q.opts=mcN(ans,[forgot,ans+10,ans-a,ans+a,ans-10]);return q;}
+
+    function mentalQ(L){var a,b,c,d,ans,t;
+      if(L===1){a=R(12,99);var m=pick([10,100,1000]);ans=a*m;return {e:"⚡",q:a+" × "+F(m)+" = ?",a:String(ans),opts:mcN(ans,[ans*10,ans/10,a+m]),tip:"× "+F(m)+" adds "+(String(m).length-1)+" zero"+(m>10?"s":"")+" to the end: "+a+" → "+F(ans)};}
+      if(L===2){a=R(12,49);b=R(11,19)+(Math.random()<.5?0:R(1,7)*10);var tn=Math.floor(b/10)*10,o=b%10||1;if(b%10===0)b+=o;
+        return {e:"🧩",q:"Split it: "+a+" × "+b+" = "+a+" × "+tn+" + "+a+" × ?",a:String(b-tn),opts:mcN(b-tn,[tn,b,b-tn+1]),tip:b+" = "+tn+" + "+(b-tn)+", so multiply "+a+" by each part and add"};}
+      if(L===3){t=R(0,2);
+        if(t===0){a=R(2,24)*4;ans=a*25;return {e:"🪙",q:a+" × 25 = ?",a:String(ans),opts:mcN(ans,[a*20,ans+25,ans/2]),tip:"× 25 is the same as × 100 ÷ 4: "+a+" × 100 = "+F(a*100)+", ÷ 4 = "+F(ans)};}
+        if(t===1){a=R(12,98);ans=a*99;return {e:"🎯",q:a+" × 99 = ?",a:String(ans),opts:mcN(ans,[a*100,ans+a*2,ans-1]),tip:"× 99 = × 100 − 1 group: "+F(a*100)+" − "+a+" = "+F(ans)};}
+        a=R(6,48)*2;ans=a*50;return {e:"🪙",q:a+" × 50 = ?",a:String(ans),opts:mcN(ans,[a*5,ans*2,ans+50]),tip:"× 50 is × 100 then halve: "+F(a*100)+" ÷ 2 = "+F(ans)};}
+      if(L===4){t=R(0,2);
+        if(t===0){var N=pick([24,36,48,56,60,72,84,90,96]),fs=[],nf=[];for(var i=3;i<N;i++){if(N%i===0)fs.push(i);else if(i<20)nf.push(i);}var f=pick(fs);
+          return {e:"🔢",q:"Which number is a factor of "+N+"?",a:String(f),opts:[String(f)].concat(shuf(nf).slice(0,3).map(String)),tip:N+" ÷ "+f+" = "+N/f+" with nothing left over, so "+f+" is a factor"};}
+        if(t===1){var P=pick([29,31,37,41,43,47,53,59,61,67,71,73]),C=shuf([33,39,49,51,57,63,69,77,81,87,91]).slice(0,3);
+          return {e:"🔍",q:"Which number is prime?",a:String(P),opts:[String(P)].concat(C.map(String)),tip:P+" can only be divided evenly by 1 and itself. Watch out: 51 = 3×17, 91 = 7×13, 57 = 3×19"};}
+        var k=R(6,13),mlt=k*R(4,12);return {e:"🔁",q:"Which number is a multiple of "+k+"?",a:String(mlt),opts:mcN(mlt,[mlt+1,mlt+k-1,mlt-2,mlt+3]),tip:k+" × "+mlt/k+" = "+mlt};}
+      if(L===5){t=R(0,2);a=R(2,9);b=R(2,9);c=R(2,9);
+        if(t===0){ans=a+b*c;return {e:"🧮",q:a+" + "+b+" × "+c+" = ?",a:String(ans),opts:mcN(ans,[(a+b)*c,ans+1,a*b+c]),tip:"Multiply before you add: "+b+" × "+c+" = "+b*c+", then + "+a+" = "+ans};}
+        if(t===1){ans=(a+b)*c;return {e:"🧮",q:"("+a+" + "+b+") × "+c+" = ?",a:String(ans),opts:mcN(ans,[a+b*c,ans+c,ans-1]),tip:"Brackets first: "+a+" + "+b+" = "+(a+b)+", then × "+c+" = "+ans};}
+        d=R(2,5);var e2=d*R(2,6);ans=a*b-e2/d;if(ans<0)return mentalQ(5);return {e:"🧮",q:a+" × "+b+" − "+e2+" ÷ "+d+" = ?",a:String(ans),opts:mcN(ans,[(a*b-e2)/d,ans+d,a*b-e2]),tip:"× and ÷ first: "+a*b+" − "+e2/d+" = "+ans};}
+      if(L===6){t=R(0,2);
+        if(t===0){a=R(2,9);b=R(2,6);c=R(2,5);var sq=a*a;ans=sq+b*c;return {e:"²",q:a+"² + "+b+" × "+c+" = ?",a:String(ans),opts:mcN(ans,[a*2+b*c,(sq+b)*c,ans+a]),tip:a+"² means "+a+" × "+a+" = "+sq+". Then "+b+" × "+c+" = "+b*c+". Total "+ans};}
+        var pr=pick([[12,18,6,36],[24,36,12,72],[8,12,4,24],[15,20,5,60],[16,24,8,48],[18,27,9,54],[14,21,7,42],[10,25,5,50]]);
+        if(t===1)return {e:"🤝",q:"Greatest common factor (GCF) of "+pr[0]+" and "+pr[1]+"?",a:String(pr[2]),opts:mcN(pr[2],[pr[2]/2,pr[2]*2,pr[3],3]),tip:"The biggest number that divides both: "+pr[0]+" ÷ "+pr[2]+" = "+pr[0]/pr[2]+", "+pr[1]+" ÷ "+pr[2]+" = "+pr[1]/pr[2]};
+        return {e:"🔗",q:"Lowest common multiple (LCM) of "+pr[0]+" and "+pr[1]+"?",a:String(pr[3]),opts:mcN(pr[3],[pr[0]*pr[1],pr[2],pr[3]*2]),tip:"The smallest number both go into: "+pr[3]+" ÷ "+pr[0]+" = "+pr[3]/pr[0]+", "+pr[3]+" ÷ "+pr[1]+" = "+pr[3]/pr[1]};}
+      t=R(0,2);a=R(2,15);b=R(2,15);
+      if(t===0){ans=-a+b;return {e:"🌡️",q:"−"+a+" + "+b+" = ?",a:neg(ans),opts:shuf([neg(ans),neg(-ans),neg(a+b),neg(-(a+b))]).filter(function(v,i,s){return s.indexOf(v)===i;}),tip:"Start at −"+a+" on a number line and move "+b+" to the right → "+neg(ans)};}
+      if(t===1){if(a>=b){var tmp=a;a=b;b=tmp+1;}ans=a-b;return {e:"🌡️",q:a+" − "+b+" = ?",a:neg(ans),opts:shuf([neg(ans),neg(-ans),neg(a+b),"0"]).filter(function(v,i,s){return s.indexOf(v)===i;}),tip:"Taking away more than you have goes below zero: "+a+" − "+b+" = "+neg(ans)};}
+      a=R(2,9);b=R(2,9);ans=-a*b;return {e:"🌡️",q:"−"+a+" × "+b+" = ?",a:neg(ans),opts:[neg(ans),neg(-ans),neg(-a-b),neg(a+b)].filter(function(v,i,s){return s.indexOf(v)===i;}),tip:"Negative × positive = negative: "+a+" × "+b+" = "+a*b+", so the answer is "+neg(ans)};}
+
+    function divQ(L){var a,b,c,ans;
+      if(L===1){b=R(2,9);c=R(2,12);a=b*c;return {e:"➗",q:a+" ÷ "+b+" = ?",a:String(c),opts:mcN(c,[c+1,c-1,b]),tip:"Think: "+b+" × ? = "+a+". "+b+" × "+c+" = "+a};}
+      if(L===2){b=R(2,9);c=R(11,Math.floor(99/b));a=b*c;return {e:"➗",q:a+" ÷ "+b+" = ?",a:String(c),opts:mcN(c,[c+1,c-10,c+10]),tip:"Check by multiplying: "+c+" × "+b+" = "+a};}
+      if(L===3){b=R(3,9);c=R(Math.ceil(100/b),Math.floor(999/b));a=b*c;return {e:"➗",q:a+" ÷ "+b+" = ?",a:String(c),opts:mcN(c,[c+10,c-1,c+b]),tip:"Divide one place at a time, then check: "+c+" × "+b+" = "+a};}
+      if(L===4){b=R(3,9);c=R(12,99);var r=R(1,b-1);a=b*c+r;var A=c+" R "+r;
+        return {e:"➗",q:a+" ÷ "+b+" = ?",a:A,opts:[A,c+" R "+(r+1>=b?r-1:r+1),(c+1)+" R "+r,(c-1)+" R "+(r+b>a?r:r)].filter(function(v,i,s){return s.indexOf(v)===i;}),tip:b+" × "+c+" = "+b*c+", and "+a+" − "+b*c+" = "+r+" left over"};}
+      if(L===5){b=R(12,39);c=R(8,30);a=b*c;return {e:"➗",q:a+" ÷ "+b+" = ?",a:String(c),num:true,tip:"Estimate first: "+b+" is about "+Math.round(b/10)*10+". Check: "+c+" × "+b+" = "+a};}
+      if(L===6){b=pick([4,5,8]);do{a=R(5,60);}while(a%b===0);ans=a/b;return {e:"➗",q:a+" ÷ "+b+" = ?",a:dec(ans),opts:[dec(ans),String(Math.floor(ans))+" R "+(a%b),dec(ans+.5),dec(Math.floor(ans)+.1)].filter(function(v,i,s){return s.indexOf(v)===i;}),tip:"Keep dividing past the decimal point: "+a+" ÷ "+b+" = "+dec(ans)};}
+      b=R(12,48);c=R(42,199);a=b*c;return {e:"➗",q:F(a)+" ÷ "+b+" = ?",a:String(c),num:true,tip:"Check: "+c+" × "+b+" = "+F(a)};}
+
+    var NAMESX=["Tyson","Riyek","Mom","Dad","Zeus the dog","Coach","Grandma"];
+    function wordQ(L){var a,b,c,d,ans,n=pick(NAMESX),t;
+      if(L===1){a=R(12,48);b=R(3,9);ans=a*b;t=pick(["A pack has "+a+" hockey cards. "+n+" buys "+b+" packs. How many cards?","A Minecraft chest holds "+a+" blocks. How many blocks fit in "+b+" chests?","Each bus has "+a+" seats. How many seats are on "+b+" buses?"]);
+        return {e:"📝",q:t,a:String(ans),opts:mcN(ans,[a+b,ans+a,ans-b]),tip:b+" groups of "+a+": "+a+" × "+b+" = "+ans};}
+      if(L===2){b=R(3,9);c=R(12,30);a=b*c;t=pick(["There are "+a+" kids going on a trip. Each van holds "+b+". How many full vans?",a+" stickers are shared equally by "+b+" friends. How many does each friend get?","Dad has "+a+" feet of pipe cover to put on "+b+" pipes, the same on each. How many feet per pipe?"]);
+        return {e:"📝",q:t,a:String(c),opts:mcN(c,[a-b,c+1,c*2]),tip:"Sharing equally means divide: "+a+" ÷ "+b+" = "+c};}
+      if(L===3){a=R(12,25);b=R(12,30);c=R(10,a*b-50);ans=a*b-c;
+        return {e:"📝",q:"The gym has "+a+" rows with "+b+" chairs each. "+c+" chairs are empty. How many people are sitting?",a:String(ans),num:true,tip:"Step 1: "+a+" × "+b+" = "+a*b+" chairs. Step 2: "+a*b+" − "+c+" = "+ans};}
+      if(L===4){a=R(6,19);b=R(12,48);var cost=a*b,pay=Math.ceil((cost+1)/100)*100;ans=pay-cost;
+        return {e:"💵",q:"Dad buys "+a+" rolls of insulation at $"+b+" each. He pays with $"+pay+". How much change?",a:String(ans),num:true,tip:"Cost: "+a+" × $"+b+" = $"+cost+". Change: $"+pay+" − $"+cost+" = $"+ans};}
+      if(L===5){b=pick([6,7,8,9,12]);do{a=R(40,150);}while(a%b===0);var full=Math.floor(a/b);ans=full+1;
+        return {e:"🚐",q:a+" kids need rides. Each van holds "+b+". How many vans are needed so everyone gets a seat?",a:String(ans),opts:[String(ans),String(full),full+" R "+(a%b),String(ans+1)],tip:a+" ÷ "+b+" = "+full+" R "+(a%b)+". The "+(a%b)+" leftover kids still need a van, so "+ans};}
+      if(L===6){var fr=pick([[3,4],[2,5],[3,5],[5,8],[2,3],[3,8]]);var N=fr[1]*R(12,60);ans=N/fr[1]*fr[0];
+        return {e:"🍕",q:n+" has "+N+" XP and spends "+fr[0]+"/"+fr[1]+" of it on a skin. How much XP did "+(n==="Mom"||n==="Grandma"?"she":"they")+" spend?",a:String(ans),opts:mcN(ans,[N-ans,N/fr[1],ans+fr[1]]),tip:"1/"+fr[1]+" of "+N+" = "+N/fr[1]+". So "+fr[0]+"/"+fr[1]+" = "+N/fr[1]+" × "+fr[0]+" = "+ans};}
+      var price=R(4,30)*5,pct=pick([10,20,25,50]);ans=price-price*pct/100;
+      return {e:"🏷️",q:"A $"+price+" game is "+pct+"% off. What is the sale price?",a:dec(ans),opts:[dec(ans),dec(price*pct/100),dec(price-pct),dec(ans+5)].filter(function(v,i,s){return s.indexOf(v)===i;}),tip:pct+"% of $"+price+" = $"+dec(price*pct/100)+". $"+price+" − $"+dec(price*pct/100)+" = $"+dec(ans)};}
+
+    var LVLGOV={fed:["the army","passports","money (coins and bills)","Canada Post mail","national parks","immigration","the RCMP"],
+      prov:["schools","hospitals","driver's licences","highways like the 401","provincial parks","OHIP health cards"],
+      mun:["garbage pickup","local parks","libraries","city buses","snow plowing on your street","fire departments","tap water"]};
+    var GOVN={fed:"Federal",prov:"Provincial",mun:"Municipal (city)"};
+    var civicsBank=bank([
+     [["🏛️","What is a government?","The group that makes rules and decisions for a country, province or city",["A sports team","A store","A club for kids"]],
+      ["🗳️","How do Canadians choose their government?","By voting in elections",["By a coin flip","The oldest person decides","By a race"]],
+      ["🍁","Canada's capital city is…","Ottawa",["Toronto","Vancouver","Montreal"]],
+      ["🏙️","Ontario's capital city is…","Toronto",["Ottawa","London","Hamilton"]],
+      ["⚖️","Rules that a government makes are called…","Laws",["Recipes","Chores","Wishes"]],
+      ["💵","Governments mostly pay for services with…","Taxes",["Lottery tickets","Bake sales","Allowance"]],
+      ["🎂","How old do you have to be to vote in Canada?","18",["12","16","21"]],
+      ["🧑‍🤝‍🧑","A person who belongs to a country, with rights and responsibilities, is a…","Citizen",["Tourist","Mayor","Judge"]]],
+     [["🍁","Who leads Canada's federal government?","The Prime Minister",["The Premier","The Mayor","The Principal"]],
+      ["🗺️","Who leads Ontario's provincial government?","The Premier",["The Prime Minister","The Mayor","The Governor"]],
+      ["🏙️","Who leads a city or town council?","The Mayor",["The Premier","The Prime Minister","The Sheriff"]],
+      ["🏛️","Canada has how many levels of government?","3",["2","4","10"]],
+      ["🗳️","People elected to a city council are called…","Councillors",["Senators","Premiers","Ministers of fun"]]],
+     [["🏛️","Canada's federal laws are made in…","Parliament",["City Hall","The Supreme Court","Queen's Park"]],
+      ["📜","A proposed law that is being debated is called a…","Bill",["Receipt","Ticket","Charter"]],
+      ["🗳️","Members of Parliament (MPs) are elected to the…","House of Commons",["Senate","Supreme Court","City council"]],
+      ["🎓","Canadian senators get their job by being…","Appointed",["Elected","Born into it","Picked by lottery"]],
+      ["🏛️","Ontario's laws are made at the Legislative Assembly, nicknamed…","Queen's Park",["Parliament Hill","Rideau Hall","City Hall"]],
+      ["🙋","The person you elect to represent your area at Queen's Park is an…","MPP",["MP","Senator","Mayor"]],
+      ["🗺️","An area that elects one Member of Parliament is called a…","Riding",["Province","Ward","Township"]],
+      ["✍️","Before a federal bill becomes law, the Governor General gives it…","Royal Assent",["A grade","A veto","A trophy"]]],
+     [["📜","The Canadian Charter of Rights and Freedoms became part of the Constitution in…","1982",["1867","1945","2001"]],
+      ["🗣️","Which is a freedom protected by the Charter?","Freedom of expression",["Freedom from homework","Free video games","Driving at age 10"]],
+      ["✅","Which is a RESPONSIBILITY of a Canadian citizen?","Obeying the law",["Owning a car","Watching hockey","Living in Ontario"]],
+      ["👑","Canada's head of state is…","The King",["The Prime Minister","The Premier","The Chief Justice"]],
+      ["🏰","Who represents the King across Canada?","The Governor General",["The Lieutenant Governor","The Mayor","The Speaker"]],
+      ["🏛️","Who represents the King in Ontario?","The Lieutenant Governor",["The Governor General","The Premier","The Mayor"]],
+      ["🗺️","Canada has 10 provinces and how many territories?","3",["2","4","5"]],
+      ["🗳️","When no party wins more than half the seats, it's called a…","Minority government",["Majority government","Dictatorship","Monarchy"]]],
+     [["🤝","Agreements between First Nations and the Crown are called…","Treaties",["Bills","Receipts","Tariffs"]],
+      ["🪶","Many First Nations make local decisions through an elected…","Band council",["Senate","School board","Jury"]],
+      ["🗳️","'Democracy' means government by…","The people",["One king","The army","Robots"]],
+      ["⚖️","The highest court in Canada is…","The Supreme Court of Canada",["Ontario Court","Parliament","City Hall"]],
+      ["👩‍⚖️","How many judges sit on the Supreme Court of Canada?","9",["3","12","50"]],
+      ["🇨🇦","Canada's two official languages are…","English and French",["English and Spanish","French and Cree","English only"]],
+      ["🧾","The sales tax you pay on most things in Ontario is called…","HST",["GPS","RRSP","TFSA"]],
+      ["⚖️","Why do governments have to make trade-offs?","There's only so much money for many needs",["They like saying no","Taxes are optional","Laws don't matter"]]]]);
+    function civicsQ(L){if(L===2&&Math.random()<.6){var k=pick(["fed","prov","mun"]),item=pick(LVLGOV[k]);
+        return {e:"🏛️",q:"Which level of government is in charge of "+item+"?",a:GOVN[k],opts:[GOVN.fed,GOVN.prov,GOVN.mun],keep:true,tip:cap(item)+": "+GOVN[k].toLowerCase()+" government."};}
+      return civicsBank(L);}
+
+    var RENEW=[["☀️","Sunlight","renewable"],["💨","Wind","renewable"],["🌊","Moving water","renewable"],["🌳","Trees (if replanted)","renewable"],["🛢️","Oil","non-renewable"],["⚫","Coal","non-renewable"],["🔥","Natural gas","non-renewable"],["💎","Gold","non-renewable"]];
+    var earthBank=bank([
+     [["🌳","A material from nature that people use is a…","Natural resource",["Recipe","Factory","Law"]],
+      ["♻️","The 3 Rs are Reduce, Reuse and…","Recycle",["Remove","Repeat","Relax"]],
+      ["🥇","Which of the 3 Rs helps the planet MOST?","Reduce",["Recycle","Reuse","They're all the same"]]],
+     [["👀","Seeing an issue from different sides means thinking about different…","Perspectives",["Fractions","Planets","Colours"]],
+      ["🙋","A person or group affected by a decision is a…","Stakeholder",["Steak lover","Senator","Referee"]],
+      ["⛏️","A company wants to open a mine. A reason FOR it:","It creates jobs",["It's noisy","It could pollute a river","It cuts down trees"]],
+      ["⛏️","A company wants to open a mine. A reason AGAINST it:","It could pollute a river",["It creates jobs","It brings money to town","People need metals"]],
+      ["🏘️","Which is a SOCIAL issue?","Not enough affordable homes",["A thunderstorm","A volcano","A rainbow"]],
+      ["🌲","A town wants to cut a forest for houses. Who would most likely DISAGREE?","People who hike and protect wildlife there",["Families who need homes","Builders","The lumber company"]]],
+     [["🌱","Planting new trees after cutting some is an example of…","Stewardship",["Pollution","Extinction","Littering"]],
+      ["⚖️","Which choice BALANCES people's needs and nature?","Build the homes but protect the wetland beside them",["Pave the wetland","Build nothing ever","Build anywhere, any way"]],
+      ["🦆","Wetlands are important because they…","Clean water and give animals homes",["Make it rain","Grow pizza","Stop snow"]],
+      ["🏞️","One way governments protect nature is by…","Creating parks and protected areas",["Banning trees","Selling lakes","Closing schools"]],
+      ["🚌","Which helps the environment AND saves people money?","Taking the bus or carpooling",["Driving alone everywhere","Leaving lights on","Idling the car"]]],
+     [["♾️","Meeting our needs today without hurting future generations is called…","Sustainability",["Popularity","Democracy","Erosion"]],
+      ["🌡️","Gases that trap heat and warm the planet are called…","Greenhouse gases",["Laughing gases","Noble gases","Party gases"]],
+      ["💨","Which makes electricity with the LEAST greenhouse gas?","Wind",["Coal","Oil","Natural gas"]],
+      ["👣","The amount of land and resources one person uses is their ecological…","Footprint",["Fingerprint","Shadow","Passport"]],
+      ["⚛️","Most of Ontario's electricity comes from…","Nuclear power",["Coal","Solar panels","Oil"]],
+      ["🦋","Which Ontario animal is a species at risk?","Monarch butterfly",["Raccoon","Grey squirrel","Canada goose"]]]]);
+    function earthQ(L){if(L===1&&Math.random()<.6){var r=pick(RENEW);return {e:r[0],q:r[1]+" is…",a:cap(r[2]),opts:["Renewable","Non-renewable"],keep:true,tip:r[2]==="renewable"?"It can be replaced naturally, so it won't run out":"It took millions of years to form, so once it's used up it's gone"};}
+      return earthBank(L);}
+
+    var FACTS=["Dogs have four legs.","Ottawa is Canada's capital.","Water freezes at 0°C.","There are 7 days in a week.","Hockey is played on ice.","The sun is a star."];
+    var OPIN=["Dogs are the best pets.","Winter is the most fun season.","Pizza is better than tacos.","Math is the coolest subject.","Recess should be longer.","Minecraft is the best game ever."];
+    var writeBank=bank([
+     [["🗣️","An opinion is…","What someone thinks or feels",["Something that can be proven","A number","A dictionary word"]]],
+     [["✍️","Best opening sentence for a paragraph saying recess should be longer:","Recess should be longer because kids need time to move and recharge.",["Recess is a thing at school.","I like turtles.","Some people have recess."]],
+      ["✍️","Best opening sentence for 'Every class should have a pet':","Every class should have a pet because it teaches responsibility.",["Pets are animals.","My cousin has a cat.","What is a pet?"]],
+      ["✍️","Best opening sentence for 'Kids should get an allowance':","Kids should get an allowance so they learn to manage money.",["Money is green.","I want a bike.","Allowance starts with A."]],
+      ["🧱","A persuasive paragraph should END by…","Restating your opinion in a strong way",["Starting a new topic","Writing 'The End'","Asking for snacks"]]],
+     [["➕","Which word ADDS another reason?","Furthermore",["However","Instead","Although"]],
+      ["➕","Which transition shows your MOST important reason?","Most importantly",["First of all","For example","Meanwhile"]],
+      ["💪","Strongest reason that kids should have less homework:","Studies show too much homework can cause stress and less sleep.",["Homework is boring.","My friend hates it.","Because I said so."]],
+      ["💪","Strongest reason the school should plant a garden:","Students learn science while growing healthy food for the community.",["Gardens are green.","Dirt is fun.","Everyone likes flowers, probably."]],
+      ["📌","'For example' tells the reader you are about to give…","Evidence for your reason",["A joke","A new opinion","The ending"]]],
+     [["↩️","A counterargument is…","The other side's point of view",["Your strongest reason","A math problem","The title"]],
+      ["🛡️","Which sentence answers the other side best?","Some say pets are messy; however, a cleaning chart solves that.",["Pets are messy. The end.","I don't care what others say.","Messy is bad."]],
+      ["🛡️","Why include a counterargument?","It shows you thought about both sides, which is more convincing",["It makes it longer","Teachers like long work","It's a rule for spelling"]]],
+     [["❓","'Wouldn't you want a safer playground?' is a…","Rhetorical question",["Statistic","Fact","Simile"]],
+      ["📊","'9 out of 10 kids said they focus better after recess' uses…","Statistics",["Rhetorical question","Repetition","Rhyme"]],
+      ["🧑‍🔬","'Doctors say kids need 60 minutes of activity a day' uses…","Expert opinion",["Exaggeration","A rhyme","A question"]],
+      ["😢","'Lonely shelter puppies wait every night for a home' uses…","Emotional language",["Statistics","A command","A list"]],
+      ["🔁","'We need it. We deserve it. We can do it.' uses…","Repetition",["Statistics","A counterargument","A simile"]]],
+     [["🐑","'Everyone has the new phone, so you should buy it too' is…","Bandwagon (a weak argument)",["Strong evidence","An expert opinion","A fact"]],
+      ["🎈","'This is the greatest cereal in the history of the universe!' is…","Exaggeration",["A statistic","A fact","A counterargument"]],
+      ["🔎","Which source is MOST reliable for facts about bats?","A wildlife scientist's website",["A random comment online","An ad for bat toys","A cartoon"]],
+      ["🎯","A writer who only shows one side and hides the other is showing…","Bias",["Balance","Evidence","Grammar"]]]]);
+    function writeQ(L){if(L===1&&Math.random()<.8){var f=Math.random()<.5,s=pick(f?FACTS:OPIN);return {e:f?"📏":"💭",q:"Fact or opinion?\n\""+s+"\"",a:f?"Fact":"Opinion",opts:["Fact","Opinion"],keep:true,tip:f?"It can be proven true.":"It's what someone thinks. Not everyone would agree."};}
+      return writeBank(L);}
+
+    var SYN=[["happy","glad"],["big","huge"],["fast","quick"],["begin","start"],["shout","yell"],["tiny","small"],["smart","clever"],["scared","afraid"],["angry","mad"],["look","glance"],["brave","courageous"],["tired","exhausted"]];
+    var ANT=[["hot","cold"],["early","late"],["brave","scared"],["loud","quiet"],["full","empty"],["ancient","modern"],["generous","selfish"],["victory","defeat"],["expand","shrink"],["rough","smooth"]];
+    var readBank=bank([[],[],
+      [["🌙","'The moon was a silver coin in the sky' is a…","Metaphor",["Simile","Personification","Rhyme"]],
+       ["🐆","'She ran as fast as a cheetah' is a…","Simile",["Metaphor","Personification","Fact"]],
+       ["🍃","'The wind whispered through the trees' is…","Personification",["Simile","Metaphor","Onomatopoeia"]],
+       ["💥","'BOOM! CRASH! SIZZLE!' are examples of…","Onomatopoeia",["Similes","Metaphors","Opinions"]],
+       ["❄️","'The snow was as soft as a pillow' is a…","Simile",["Metaphor","Personification","Question"]],
+       ["⏰","'My alarm clock yelled at me' is…","Personification",["Simile","Metaphor","Statistic"]]],
+      [["↩️","'Rewrite' means…","Write again",["Write badly","Not write","Write before"]],
+       ["🚫","'Unfair' means…","Not fair",["Very fair","Fair again","Before fair"]],
+       ["⏳","'Preview' means…","See before",["See again","Not see","See wrongly"]],
+       ["🙅","'Careless' means…","Without care",["Full of care","Care again","Before care"]],
+       ["🌟","'Hopeful' means…","Full of hope",["Without hope","Hope again","Not hope"]],
+       ["❌","'Misspell' means…","Spell wrongly",["Spell again","Spell before","Spell well"]],
+       ["👎","'Disagree' means…","Not agree",["Agree a lot","Agree again","Agree first"]]],
+      [["🕵️","\"Maya grabbed her umbrella and boots before heading out.\" What is the weather probably like?","Rainy",["Sunny and hot","Snowing in July","Windy only"]],
+       ["🕵️","\"Jake's stomach growled as he stared at the clock. Only five minutes until lunch.\" How does Jake feel?","Hungry",["Sleepy","Scared","Bored of food"]],
+       ["🕵️","\"Lena hugged the trophy and couldn't stop smiling.\" What happened?","She won something",["She lost a game","She got in trouble","She is sick"]],
+       ["🕵️","\"Dad sighed when he saw the muddy paw prints across the clean floor.\" Who made the prints?","The dog",["Dad","A ghost","The mailman"]],
+       ["🕵️","\"The leaves crunched under Sam's feet, and he zipped his jacket higher.\" What season is it?","Fall",["Summer","Spring","It's indoors"]]],
+      [["📖","'Reluctant' means…","Not wanting to do something",["Very excited","Very fast","Lucky"]],
+       ["📖","'Abundant' means…","More than enough",["Not enough","Broken","Hidden"]],
+       ["📖","'Evidence' means…","Facts that prove something",["A guess","A story","A rumour"]],
+       ["📖","'Consequence' means…","A result of an action",["A reward only","A question","A beginning"]],
+       ["📖","'Persuade' means…","Convince someone",["Ignore someone","Copy someone","Chase someone"]],
+       ["📖","'Conclude' means…","Bring to an end, or decide after thinking",["Start","Forget","Confuse"]]]]);
+    function readQ(L){if(L===1){var s=pick(SYN),w=shuf(SYN.filter(function(x){return x!==s;})).slice(0,3).map(function(x){return x[1];});return {e:"🔁",q:"Which word means about the SAME as '"+s[0]+"'?",a:s[1],opts:[s[1]].concat(w),tip:"'"+s[0]+"' and '"+s[1]+"' are synonyms (same meaning)."};}
+      if(L===2){var a2=pick(ANT),w2=shuf(ANT.filter(function(x){return x!==a2;})).slice(0,3).map(function(x){return x[1];});return {e:"↔️",q:"Which word is the OPPOSITE of '"+a2[0]+"'?",a:a2[1],opts:[a2[1]].concat(w2),tip:"'"+a2[0]+"' and '"+a2[1]+"' are antonyms (opposites)."};}
+      return readBank(L);}
+
+    var faithT=bank([
+     [["🕯️","How many candles are on an Advent wreath?","4",["2","7","12"]],
+      ["💜","Advent is a time of getting ready for…","Jesus' birth at Christmas",["Easter","Summer holidays","Halloween"]],
+      ["💛","December's virtue of the month is…","Hope",["Empathy","Patience","Courage"]],
+      ["🤝","Understanding how someone else feels is called…","Empathy",["Hope","Stewardship","Pride"]],
+      ["🌸","Which Advent candle colour is used on the 3rd Sunday (joy)?","Pink (rose)",["Green","Blue","Red"]]],
+     [["📜","How many commandments did God give Moses?","10",["7","12","3"]],
+      ["⛰️","Moses received the Ten Commandments on Mount…","Sinai",["Everest","Olympus","Zion"]],
+      ["✅","Which is one of the Ten Commandments?","You shall not steal",["You shall eat your vegetables","You shall win every game","You shall play outside"]],
+      ["👨‍👩‍👦","'Honour your father and mother' means…","Respect and listen to your parents",["Give them trophies","Ignore them","Only obey on weekends"]],
+      ["🗣️","'You shall not bear false witness' means…","Don't lie about others",["Don't be a witness","Don't watch TV","Don't whisper"]],
+      ["🛐","The first commandments are about loving God; the rest are mostly about loving…","Other people",["Money","Video games","Yourself only"]]],
+     [["🧭","Your conscience helps you…","Know right from wrong",["Do math faster","Run faster","Sleep better"]],
+      ["❤️","Jesus summed up the commandments: love God and love your…","Neighbour",["Phone","Enemy's toys","Pets only"]],
+      ["🪞","'Examining your conscience' means…","Thinking honestly about your choices",["Checking your teeth","Looking in a mirror","Doing homework"]],
+      ["✨","Being 'holy' means…","Living close to God and being good",["Having holes","Being perfect at sports","Being famous"]],
+      ["🎁","'God's gift of self' means God made each of us…","Special, with gifts to share",["All the same","For video games","Without feelings"]]],
+     [["⛰️","Jesus taught the Beatitudes during the…","Sermon on the Mount",["Last Supper","Flood","Exodus"]],
+      ["🙏","'Blessed are the peacemakers, for they will be called…'","Children of God",["Champions","Kings","Rich"]],
+      ["🧺","The parable of the Good Samaritan teaches us to…","Help anyone in need",["Only help friends","Stay home","Win races"]]]]);
+
+    /* ======================= RIYEK (Grade 1) ======================= */
+    function gap(w,p){var i=w.indexOf(p);return w.slice(0,i)+p.split("").map(function(){return "_";}).join(" ")+w.slice(i+p.length);}
+    var DIG=[["🐟","fish","sh"],["🚢","ship","sh"],["🐚","shell","sh"],["🐑","sheep","sh"],["🐥","chick","ch"],["🪑","chair","ch"],["🧀","cheese","ch"],["🍱","lunch","ch"],["👍","thumb","th"],["🛁","bath","th"],["3️⃣","three","th"],["🦷","tooth","th"]];
+    var END=[["🦆","duck","ck"],["🧦","sock","ck"],["⏰","clock","ck"],["🚚","truck","ck"],["🧱","brick","ck"],["💍","ring","ng"],["🤴","king","ng"],["🪽","wing","ng"],["🎤","sing","ng"],["🐝","buzz","zz"],["🔔","bell","ll"],["⚽","ball","ll"],["🌱","grass","ss"],["⛰️","cliff","ff"],["🪆","doll","ll"]];
+    var BL=[["🐸","frog","fr"],["🚩","flag","fl"],["🦀","crab","cr"],["🥁","drum","dr"],["⭐","star","st"],["👏","clap","cl"],["🌱","plant","pl"],["🖌️","brush","br"],["🍇","grapes","gr"],["🌳","tree","tr"],["🥄","spoon","sp"],["🦢","swan","sw"],["🐌","snail","sn"],["😊","smile","sm"],["🛴","scooter","sc"],["👑","crown","cr"],["🛝","slide","sl"],["⚫","black","bl"]];
+    var BL3=[["💦","splash","spl"],["🌸","spring","spr"],["🧵","string","str"],["🥤","straw","str"],["🧽","scrub","scr"],["🔩","screw","scr"],["🛣️","street","str"],["🌿","sprout","spr"],["😱","scream","scr"],["🥄","splat","spl"]];
+    var MAGE=[["🎂","cake"],["🚲","bike"],["🪁","kite"],["🦴","bone"],["🌹","rose"],["🧊","cube"],["✈️","plane"],["🐍","snake"],["5️⃣","five"],["🛝","slide"],["🏠","home"],["🌍","globe"],["😊","smile"],["🎲","game"],["🐋","whale"]];
+    var VT=[["🐐","goat","oa"],["⛵","boat","oa"],["🧼","soap","oa"],["🌧️","rain","ai"],["🚆","train","ai"],["🐌","snail","ai"],["🎨","paint","ai"],["🌳","tree","ee"],["🐝","bee","ee"],["🐑","sheep","ee"],["🦶","feet","ee"],["🍃","leaf","ea"],["🦭","seal","ea"],["🍑","peach","ea"],["❄️","snow","ow"]];
+    var RC=[["🚗","car","ar"],["⭐","star","ar"],["🦈","shark","ar"],["🌽","corn","or"],["🍴","fork","or"],["🐴","horse","or"],["🐦","bird","ir"],["👧","girl","ir"],["🐢","turtle","ur"],["💡","light","igh"],["🌙","night","igh"],["🦵","thigh","igh"]];
+    function others(list,right,n,key){return shuf(list.map(function(x){return x[key];}).filter(function(v,i,s){return v!==right&&s.indexOf(v)===i;})).slice(0,n);}
+    function soundsQ(L){var d,start;
+      if(L===1){d=pick(DIG);start=d[1].indexOf(d[2])===0;return {e:d[0],q:"What sound do you hear at the "+(start?"START":"END")+" of "+d[1]+"?",a:d[2],opts:["sh","ch","th"],tip:d[1]+" "+(start?"starts":"ends")+" with "+d[2]};}
+      if(L===2){d=pick(END);return {e:d[0],q:d[1]+": "+gap(d[1],d[2])+"\nWhich letters finish it?",say:"Which letters finish the word "+d[1]+"?",a:d[2],opts:[d[2]].concat(others(END,d[2],2,2)),tip:d[1]+" ends with "+d[2]};}
+      if(L===3){d=pick(BL);return {e:d[0],q:"What blend starts "+d[1]+"?",a:d[2],opts:[d[2]].concat(others(BL,d[2],2,2)),tip:d[1]+" starts with "+d[2].split("").join(" + ")};}
+      if(L===4){d=pick(BL3);return {e:d[0],q:"What tricky blend starts "+d[1]+"?",a:d[2],opts:["spl","spr","str","scr"],tip:d[1]+": "+d[2].split("").join(" - ")+" … "+d[1]};}
+      if(L===5){d=pick(MAGE);var w=d[1],base=w.slice(0,-1),c=base.slice(-1);
+        return {e:d[0],q:"Which word says "+w+"?",say:"Which spelling says "+w+"?",a:w,opts:[w,base,base+c,w.replace(/[aeiou]/,"e"===w.match(/[aeiou]/)[0]?"i":"e")].filter(function(v,i,s){return s.indexOf(v)===i&&(i===0||v!==w);}),tip:"Magic e at the end makes the vowel say its name: "+base+" → "+w};}
+      if(L===6){d=pick(VT);return {e:d[0],q:d[1]+": "+gap(d[1],d[2]),say:"Which letters are missing in "+d[1]+"?",a:d[2],opts:[d[2]].concat(others(VT,d[2],2,2)),tip:"When two vowels go walking, the first one does the talking: "+d[2]+" in "+d[1]};}
+      d=pick(RC);return {e:d[0],q:d[1]+": "+gap(d[1],d[2]),say:"Which letters are missing in "+d[1]+"?",a:d[2],opts:[d[2]].concat(others(RC,d[2],2,2)),tip:d[2]==="igh"?"i-g-h says 'eye' like in "+d[1]:"Bossy r changes the vowel: "+d[2]+" in "+d[1]};}
+
+    var RD=[[["🐱","cat"],["🐶","dog"],["☀️","sun"],["🐷","pig"],["🛏️","bed"],["🚌","bus"],["🎩","hat"],["🦊","fox"],["🐛","bug"],["🐔","hen"],["📦","box"],["🗺️","map"]],
+      [["🐟","fish"],["🚢","ship"],["🐚","shell"],["🐥","chick"],["🦆","duck"],["🧦","sock"],["💍","ring"],["🤴","king"],["🛁","bath"],["🪽","wing"],["🔔","bell"],["⏰","clock"]],
+      [["🐸","frog"],["🚩","flag"],["🦀","crab"],["🥁","drum"],["⭐","star"],["🌱","plant"],["🚚","truck"],["🦢","swan"],["🖌️","brush"],["👏","clap"],["🍇","grapes"],["🥄","spoon"]],
+      [["🎂","cake"],["🚲","bike"],["🪁","kite"],["🦴","bone"],["🌹","rose"],["🧊","cube"],["✈️","plane"],["🐍","snake"],["🏠","home"],["🐋","whale"],["🛝","slide"],["🌍","globe"]],
+      [["🌧️","rain"],["🚆","train"],["⛵","boat"],["🐐","goat"],["🌳","tree"],["🐝","bee"],["🐑","sheep"],["🍃","leaf"],["🦭","seal"],["❄️","snow"],["🧼","soap"],["🍑","peach"]],
+      [["🌈","rainbow"],["🌻","sunflower"],["🥞","pancake"],["⛄","snowman"],["🍿","popcorn"],["🧁","cupcake"],["🤖","robot"],["🚀","rocket"],["🎃","pumpkin"],["🐢","turtle"],["🦋","butterfly"],["🍉","watermelon"]]];
+    var SENT=[["The fish can ___ in the pond.","swim",["bake","read"]],["I put on my mitts because it is ___.","cold",["hot","red"]],["The dog wags its ___.","tail",["cake","rain"]],["We sing at the Christmas ___.","concert",["bathtub","garage"]],["The bird sat in its ___.","nest",["sock","bus"]],["Mom read me a ___ at bedtime.","book",["shoe","fork"]],["The snowman will ___ in the sun.","melt",["jump","sing"]],["I brush my ___ every night.","teeth",["bike","cloud"]],["The plant needs ___ to grow.","water",["toys","socks"]],["The bear will sleep all ___.","winter",["Tuesday","lunch"]]];
+    function readR(L){if(L>=7){var s=pick(SENT);return {e:"📖",q:s[0],say:"Read the sentence. Which word fits?",noSay:true,a:s[1],opts:[s[1]].concat(s[2]),tip:"\""+s[0].replace("___",s[1])+"\""};}
+      var lv=RD[Math.min(L,RD.length)-1],d=pick(lv),w=shuf(lv.filter(function(x){return x!==d;})).slice(0,2);
+      return {e:"",big:d[1],q:"Read the word. Tap the picture!",say:"Read the word. Tap the picture!",noWord:true,a:d[0],opts:[d[0]].concat(w.map(function(x){return x[0];})),emo:true,tip:"That word says "+d[1]+"."};}
+
+    var SIGHT=[["it","is","at","in","an","go","am","to","can","you","the","he","see","she","and","was","do","said"],
+      ["mom","dad","up","not","got","big","had","but","him","his","has","off","help","went","for","just","me","we","my","why","of","love","from","come","some","like","came","here","make","made"],
+      ["because","there","their","could","would","where","were","what","when","again","every","friend","people","very","many","once","does","goes","before","around","always","about","after","which"]];
+    var TRICK={said:["sed","siad","sayd"],was:["wuz","waz","saw"],the:["teh","thu","da"],you:["yuo","yu","yoo"],do:["du","doo","od"],to:["too","ot","tu"],she:["shee","sh","seh"],of:["uv","ov","fo"],love:["luv","lov","loev"],come:["cum","kom","coem"],some:["sum","som","soem"],from:["frum","form","frm"],because:["becuz","becase","becaus"],there:["thare","ther","thier"],their:["thier","ther","there"],could:["cud","coud","culd"],would:["wud","woud","wuld"],friend:["frend","freind","frien"],people:["peeple","pepole","peopel"],very:["vary","verry","vere"],once:["wuns","onse","wonce"],does:["duz","dose","dos"],again:["agen","agian","agin"],every:["evry","evrey","everey"],were:["wer","wher","whre"],what:["wat","whut","waht"],where:["wear","were","whare"],why:["wy","whi","yhw"],here:["hear","her","heer"]};
+    function miss(w){if(TRICK[w])return TRICK[w].slice();var o=[],v="aeiou";
+      if(w.length>2)o.push(w[1]+w[0]+w.slice(2));
+      o.push(w.slice(0,-1)+(v.indexOf(w.slice(-1))>-1?"":w.slice(-1)+w.slice(-1)));
+      var m=w.match(/[aeiou]/);if(m)o.push(w.replace(m[0],v[(v.indexOf(m[0])+1)%5]));
+      if(w.length>3)o.push(w.slice(0,2)+w.slice(3));
+      return o.filter(function(x,i,s){return x&&x!==w&&s.indexOf(x)===i;});}
+    function sightQ(L){var w=pick(SIGHT[Math.min(L,3)-1]),m=shuf(miss(w)).slice(0,L>=2?3:2);
+      return {e:"🔊",q:"Listen, then tap the word you hear!",say:"Find the word: "+w,a:w,opts:[w].concat(m),noWord:true,tip:"The word was "+w+": "+w.split("").join(" - ")};}
+
+    function pics(n,em){return new Array(n+1).join(em);}
+    var EM=["🍎","⭐","🐶","🍪","⚽","🦖","🍓","🎄"];
+    function addQ(L){var a,b,ans,q,tip;
+      if(L===1){a=R(1,15);b=R(0,3);ans=a+b;tip=b===0?"Adding 0 doesn't change the number!":"Start at "+a+" and count on "+b+": "+Array.from({length:b},function(_,i){return a+i+1;}).join(", ");q=a+" + "+b+" = ?";}
+      else if(L===2){if(Math.random()<.5){a=R(1,9);return {e:"🔟",q:a+" + ? = 10",a:String(10-a),opts:mcN(10-a,[10-a+1,10-a-1,a],3),tip:a+" and "+(10-a)+" make 10"};}
+        a=R(1,9);var pr=[a+" and "+(10-a)];var w=[];while(w.length<2){var x=R(1,9),y=R(1,9);if(x+y!==10&&w.indexOf(x+" and "+y)<0)w.push(x+" and "+y);}
+        return {e:"🔟",q:"Which two numbers make 10?",a:pr[0],opts:pr.concat(w),tip:a+" + "+(10-a)+" = 10"};}
+      else if(L===3){a=R(1,10);b=a;ans=a+b;tip="Doubles! "+a+" + "+a+" = "+ans;q=a+" + "+a+" = ?";}
+      else if(L===4){a=R(2,9);b=a+1;if(Math.random()<.5){var t=a;a=b;b=t;}ans=a+b;var s=Math.min(a,b);tip="Near double: "+s+" + "+s+" = "+s*2+", one more is "+ans;q=a+" + "+b+" = ?";}
+      else if(L===5){a=R(6,9);b=R(11-a,9);ans=a+b;tip="Make 10 first: "+a+" + "+(10-a)+" = 10, then add "+(b-(10-a))+" more → "+ans;q=a+" + "+b+" = ?";}
+      else if(L===6){a=R(21,89);b=R(2,9);ans=a+b;tip="Add the ones: "+a%10+" + "+b+" = "+(a%10+b)+". Then "+Math.floor(a/10)*10+" + "+(a%10+b)+" = "+ans;q=a+" + "+b+" = ?";}
+      else if(L===7){a=R(1,6)*10+R(0,4);b=R(1,3)*10+R(0,5);ans=a+b;return {e:"➕",q:a+" + "+b+" = ?",a:String(ans),num:true,tip:"Tens: "+Math.floor(a/10)*10+" + "+Math.floor(b/10)*10+" = "+(Math.floor(a/10)+Math.floor(b/10))*10+". Ones: "+a%10+" + "+b%10+" = "+(a%10+b%10)+". Together: "+ans};}
+      else if(L===8){do{a=R(15,69);b=R(15,29);}while(a%10+b%10<10);ans=a+b;return {e:"➕",q:a+" + "+b+" = ?",a:String(ans),num:true,tip:"Ones: "+a%10+" + "+b%10+" = "+(a%10+b%10)+" (that's 1 ten and "+(a%10+b%10-10)+"). Tens: "+Math.floor(a/10)+" + "+Math.floor(b/10)+" + 1 = "+(Math.floor(a/10)+Math.floor(b/10)+1)+" tens → "+ans};}
+      else{a=R(101,499);b=R(21,399);ans=a+b;return {e:"➕",q:a+" + "+b+" = ?",a:String(ans),num:true,tip:"Hundreds, tens, then ones: "+ans};}
+      var o={e:"➕",q:q,a:String(ans),opts:mcN(ans,[ans+1,ans-1,ans+2],3),tip:tip};
+      if(L===1&&a<=6){var em=pick(EM);o.pic=pics(a,em)+" + "+(b?pics(b,em):"0");}
+      return o;}
+    function takeQ(L){var a,b,ans,tip;
+      if(L===1){a=R(3,15);b=R(0,3);ans=a-b;tip=b===0?"Taking away 0 leaves the same number!":"Start at "+a+" and count back "+b+": "+Array.from({length:b},function(_,i){return a-i-1;}).join(", ");}
+      else if(L===2){a=10;b=R(1,9);ans=10-b;tip="10 take away "+b+" is "+ans+", because "+ans+" + "+b+" = 10";}
+      else if(L===3){a=R(3,9);b=R(2,9);var s=a+b;return {e:"👨‍👩‍👦",q:a+" + "+b+" = "+s+", so "+s+" − "+b+" = ?",a:String(a),opts:mcN(a,[b,s,a+1],3),tip:"Fact family! The numbers "+a+", "+b+" and "+s+" go together"};}
+      else if(L===4){a=R(11,20);b=R(2,9);ans=a-b;tip="Count back to 10 first, then the rest: "+a+" − "+(a-10)+" = 10, 10 − "+(b-(a-10))+" = "+ans;if(b<=a-10)tip="Ones first: "+a%10+" − "+b+" = "+(a%10-b)+", so "+ans;}
+      else if(L===5){a=R(21,99);b=R(2,9);ans=a-b;tip=a+" − "+b+" = "+ans+". Check: "+ans+" + "+b+" = "+a;}
+      else if(L===6){a=R(4,9)*10+R(5,9);b=R(1,3)*10+R(0,4);ans=a-b;return {e:"➖",q:a+" − "+b+" = ?",a:String(ans),num:true,tip:"Tens: "+Math.floor(a/10)+" − "+Math.floor(b/10)+" = "+(Math.floor(a/10)-Math.floor(b/10))+" tens. Ones: "+a%10+" − "+b%10+" = "+(a%10-b%10)+". → "+ans};}
+      else{do{a=R(41,99);b=R(12,39);}while(a%10>=b%10);ans=a-b;return {e:"➖",q:a+" − "+b+" = ?",a:String(ans),num:true,tip:"Not enough ones! Trade a ten for 10 ones, then subtract. Check: "+ans+" + "+b+" = "+a};}
+      var o={e:"➖",q:a+" − "+b+" = ?",a:String(ans),opts:mcN(ans,[ans+1,ans-1,a+b],3),tip:tip};
+      if(L===1&&a<=8){var em=pick(EM);o.pic=pics(a-b,em)+(b?" "+pics(b,"❌"):"");}
+      return o;}
+
+    var PAT=[["🔴","🔵"],["⭐","🌙"],["🐶","🐱"],["🍎","🍌"],["🎄","🎁"],["⛄","❄️"]];
+    function patQ(L){var a,s,st,seq,ans,i;
+      if(L<=2){var p=pick(PAT),c=pick(PAT.filter(function(x){return x!==p;}))[0],unit=L===1?[p[0],p[1]]:pick([[p[0],p[0],p[1]],[p[0],p[1],p[1]],[p[0],p[1],c]]),n=unit.length*2+R(0,unit.length-1),row=[];
+        for(i=0;i<n;i++)row.push(unit[i%unit.length]);ans=unit[n%unit.length];
+        return {e:"",pic:row.join(" ")+" ❓",q:"What comes next?",a:ans,opts:[p[0],p[1],c].filter(function(v,j,s2){return s2.indexOf(v)===j;}),emo:true,tip:"The pattern repeats: "+unit.join(" ")};}
+      if(L===3){st=pick([2,5,10]);a=st*R(1,8);seq=[a,a+st,a+2*st,a+3*st];ans=a+4*st;return {e:"🔢",q:seq.join(", ")+", ?",say:"What number comes next?",a:String(ans),opts:mcN(ans,[ans+1,ans-st+1,ans+st],3),tip:"Count by "+st+"s: each number is "+st+" more"};}
+      if(L===4){st=pick([2,5,10]);a=st*R(1,10);seq=[a,a+st,a+2*st,a+3*st,a+4*st];i=R(1,3);ans=seq[i];seq[i]="?";return {e:"🔢",q:seq.join(", "),say:"Which number is missing?",a:String(ans),opts:mcN(ans,[ans+1,ans-1,ans+st],3),tip:"Count by "+st+"s"};}
+      if(L===5){st=pick([2,5,10]);a=st*R(6,15);seq=[a,a-st,a-2*st,a-3*st];ans=a-4*st;return {e:"⏪",q:seq.join(", ")+", ?",say:"Counting backwards. What comes next?",a:String(ans),opts:mcN(ans,[ans+st,ans-1,ans+1],3),tip:"Count back by "+st+"s"};}
+      if(L===6){st=pick([3,4,6,25,100]);a=R(1,20);seq=[a,a+st,a+2*st,a+3*st];ans=a+4*st;return {e:"📈",q:seq.join(", ")+", ?",say:"What comes next?",a:String(ans),opts:mcN(ans,[ans+1,ans-st,ans+st],3),tip:"The rule is: add "+st+" each time"};}
+      var ty=R(0,2);if(ty===0){st=R(2,9);a=R(1,20);seq=[a,a+st,a+2*st,a+3*st];ans="Add "+st;}else if(ty===1){a=R(1,4);seq=[a,a*2,a*4,a*8];ans="Double it";}else{st=R(2,9);a=R(40,60);seq=[a,a-st,a-2*st,a-3*st];ans="Take away "+st;}
+      return {e:"🕵️",q:"What's the rule?\n"+seq.join(", "),say:"What is the rule of this pattern?",a:ans,opts:[ans].concat(shuf(["Add "+R(2,9),"Double it","Take away "+R(2,9),"Add 10"].filter(function(x){return x!==ans;})).slice(0,2)),tip:"Look at how each number changes to get the next one"};}
+
+    var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],MONS=["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var CLK=["🕐","🕑","🕒","🕓","🕔","🕕","🕖","🕗","🕘","🕙","🕚","🕛"],CLKH=["🕜","🕝","🕞","🕟","🕠","🕡","🕢","🕣","🕤","🕥","🕦","🕧"];
+    function calQ(L){var i,j,ans;
+      if(L===1){i=R(0,6);var af=Math.random()<.6;ans=af?DAYS[(i+1)%7]:DAYS[(i+6)%7];return {e:"📅",q:"What day comes "+(af?"AFTER ":"BEFORE ")+DAYS[i]+"?",a:ans,opts:[ans].concat(shuf(DAYS.filter(function(d){return d!==ans&&d!==DAYS[i];})).slice(0,2)),tip:"Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, Saturday"};}
+      if(L===2){i=R(0,11);ans=MONS[(i+1)%12];return {e:"🗓️",q:"What month comes after "+MONS[i]+"?",a:ans,opts:[ans].concat(shuf(MONS.filter(function(d){return d!==ans&&d!==MONS[i];})).slice(0,2)),tip:"…"+MONS[i]+", "+ans+", "+MONS[(i+2)%12]+"…"};}
+      if(L===3){i=R(0,6);var y=Math.random()<.5;ans=y?DAYS[(i+6)%7]:DAYS[(i+1)%7];return {e:y?"⏮️":"⏭️",q:"If today is "+DAYS[i]+", what day "+(y?"was YESTERDAY":"is TOMORROW")+"?",a:ans,opts:[ans].concat(shuf(DAYS.filter(function(d){return d!==ans&&d!==DAYS[i];})).slice(0,2)),tip:(y?"The day before ":"The day after ")+DAYS[i]+" is "+ans};}
+      if(L===4){i=R(0,4);j=R(i+1,6);ans=j-i;return {e:"⏳",q:"Today is "+DAYS[i]+". How many days until "+DAYS[j]+"?",a:String(ans),opts:mcN(ans,[ans+1,ans-1],3),tip:"Count the days: "+DAYS.slice(i+1,j+1).join(", ")+" = "+ans};}
+      if(L===5){i=R(0,11);ans=(i+1)+" o'clock";return {e:"",pic:CLK[i],q:"What time is it?",a:ans,opts:[ans,((i+6)%12+1)+" o'clock","half past "+(i+1)],tip:"The short hand points to "+(i+1)+" and the long hand points to 12"};}
+      if(L===6){i=R(0,11);ans="half past "+(i+1);return {e:"",pic:CLKH[i],q:"What time is it?",a:ans,opts:[ans,(i+1)+" o'clock","half past "+((i+1)%12+1)],tip:"The long hand is on the 6, so it's half past. The short hand is just past "+(i+1)};}
+      return B(pick([["📅","How many days are in 2 weeks?","14",["7","10","12"],"7 + 7 = 14"],["🗓️","How many months are in a year?","12",["10","7","24"]],["🎄","How many days are in December?","31",["30","28","7"]],["❄️","What season starts in December?","Winter",["Summer","Spring","Fall"]],["🎬","A movie starts at 2 o'clock and lasts 2 hours. When does it end?","4 o'clock",["2 o'clock","3 o'clock","5 o'clock"],"2 o'clock + 2 hours = 4 o'clock"],["⏰","How many minutes are in one hour?","60",["30","100","12"]],["📆","Christmas is December 25. If today is December 20, how many days until Christmas?","5",["4","6","25"],"21, 22, 23, 24, 25 = 5 days"]]));}
+
+    var POS=bank([[["🐦","The bird flies high over the tree. The bird is ___ the tree.","above",["below","beside"]],
+      ["🐛","The bug hides under the rock. The bug is ___ the rock.","underneath",["on top of","above"]],
+      ["🎁","The present sits on the table. It is ___ the table.","on top of",["underneath","behind"]],
+      ["🚗","The car is parked next to the house. It is ___ the house.","beside",["above","under"]],
+      ["🧍","Mom stands at the front of the line. You are behind her. Mom is ___ you.","in front of",["behind","under"]],
+      ["🐱","The cat hides at the back of the couch. The cat is ___ the couch.","behind",["in front of","on top of"]]]]);
+    var ITEMS=["🍎","⭐","🐶","🎁","🍪","⚽","🐸","🎈","🍩","🦕","🚗","🌵","🧸","🍌","🐝","🐢","🍉","🚀"];
+    var DIR={"➡️":[0,1],"⬅️":[0,-1],"⬆️":[-1,0],"⬇️":[1,0]},DN={"➡️":"right","⬅️":"left","⬆️":"up","⬇️":"down"};
+    function codeQ(L){if(L===1)return POS(1);
+      if(L===2){var row=shuf(ITEMS).slice(0,5),i=R(0,3),r=Math.random()<.5;if(!r)i+=1;var t=row[i],ans=row[r?i+1:i-1];
+        return {e:"",pic:row.join(" "),q:"What is just to the "+(r?"RIGHT":"LEFT")+" of "+t+"?",say:"What is just to the "+(r?"right":"left")+" of the "+t+"?",a:ans,opts:[ans].concat(shuf(row.filter(function(x){return x!==ans&&x!==t;})).slice(0,2)),emo:true,tip:"Right is this way ➡️ and left is this way ⬅️"};}
+      var n=L===3?3:4,steps=L===3?R(1,2):L===4?3:R(4,5),grid=[],it=shuf(ITEMS),k=0,rr,cc,pr,pc,moves,tries=0;
+      for(rr=0;rr<n;rr++){grid.push([]);for(cc=0;cc<n;cc++)grid[rr].push(it[k++%it.length]);}
+      do{tries++;pr=R(0,n-1);pc=R(0,n-1);moves=[];var y=pr,x=pc,ok=true,keys=L===3?[pick(Object.keys(DIR))]:Object.keys(DIR);
+        var OPP={"➡️":"⬅️","⬅️":"➡️","⬆️":"⬇️","⬇️":"⬆️"};for(var s=0;s<steps;s++){var d=L===3?keys[0]:pick(keys.filter(function(z){return !moves.length||z!==OPP[moves[moves.length-1]];})),ny=y+DIR[d][0],nx=x+DIR[d][1];if(ny<0||nx<0||ny>=n||nx>=n){ok=false;break;}y=ny;x=nx;moves.push(d);}
+      }while((!ok||(y===pr&&x===pc))&&tries<200);
+      var land=grid[y][x];grid[pr][pc]="🤖";
+      if(L>=5&&Math.random()<.5){var right=moves.join(""),wr=[shuf(moves).join(""),moves.map(function(m){return {"➡️":"⬅️","⬅️":"➡️","⬆️":"⬇️","⬇️":"⬆️"}[m];}).join(""),moves.slice(0,-1).join("")].filter(function(v,i,s2){return v!==right&&v&&s2.indexOf(v)===i;});
+        return {e:"",grid:grid,q:"Which code takes 🤖 to the "+land+"?",say:"Which code takes the robot to the "+land+"?",a:right,opts:[right].concat(wr).slice(0,3),emo:true,tip:"Follow each arrow one square at a time"};}
+      var wrong=shuf([].concat.apply([],grid).filter(function(v){return v!==land&&v!=="🤖";})).slice(0,2);
+      return {e:"",grid:grid,q:"🤖 moves "+moves.join(" ")+"\nWhere does it land?",say:"The robot moves "+moves.map(function(m){return DN[m];}).join(", ")+". Where does it land?",a:land,opts:[land].concat(wrong),emo:true,tip:"Move one square for each arrow: "+moves.map(function(m){return DN[m];}).join(", ")};}
+
+    var WINTER=[["🦢","Geese","fly south (migrate)"],["🦋","Monarch butterflies","fly south (migrate)"],["🐻","Black bears","sleep all winter (hibernate)"],["🦔","Groundhogs","sleep all winter (hibernate)"],["🐿️","Squirrels","store food and stay active"],["🦌","Deer","grow thicker fur and stay"],["🐇","Snowshoe hares","turn white to hide in snow"],["🦇","Bats","sleep all winter (hibernate)"]];
+    var natBank=bank([
+     [["🌱","What does a plant need to grow?","Water, sunlight and air",["Candy and toys","Only darkness","Ice cream"]],
+      ["🌰","A plant starts as a…","Seed",["Rock","Leaf","Flower"]],
+      ["🌿","What comes right after a seed in a plant's life cycle?","Sprout",["Fruit","Flower","Tree stump"]],
+      ["🌸","Plants make seeds in their…","Flowers",["Roots","Bark","Dirt"]],
+      ["🍂","In fall, many trees…","Lose their leaves",["Grow new flowers","Turn blue","Walk away"]]],
+     [],
+     [["🌳","Which part of the plant drinks water from the soil?","Roots",["Flower","Leaf","Seed"]],
+      ["🍃","Which part of the plant makes food from sunlight?","Leaves",["Roots","Stem","Seeds"]],
+      ["🥬","The stem's job is to…","Carry water up to the leaves",["Make seeds","Dig holes","Catch bugs"]],
+      ["🌻","Why do flowers have bright colours and smells?","To attract bees and butterflies",["To scare birds","To stay warm","To make noise"]]],
+     [["🌬️","How do dandelion seeds travel?","Blown by the wind",["They walk","By mail","They swim"]],
+      ["🐕","Burrs stick to a dog's fur. How are those seeds travelling?","Carried by animals",["Blown by wind","Floating on water","Rolling uphill"]],
+      ["🐰","An animal that eats only plants is a…","Herbivore",["Carnivore","Omnivore","Dinosaur"]],
+      ["🦊","An animal that eats other animals is a…","Carnivore",["Herbivore","Vegetable","Plant"]],
+      ["🔗","Food chain: sun → grass → rabbit → ?","Fox",["Rock","Cloud","Carrot"]]],
+     [["🐝","When bees carry pollen from flower to flower, it's called…","Pollination",["Hibernation","Migration","Evaporation"]],
+      ["☀️","Plants making food from sunlight is called…","Photosynthesis",["Hibernation","Pollution","Erosion"]],
+      ["🌲","Trees that keep their needles all winter are…","Coniferous (evergreen)",["Deciduous","Bald","Hibernating"]],
+      ["🍁","Trees that lose their leaves in fall are…","Deciduous",["Coniferous","Evergreen","Plastic"]],
+      ["🐻‍❄️","How does a polar bear stay warm?","Thick fur and a layer of fat",["A heater","Eating ice","Running all day"]]]]);
+    function natQ(L){if(L===2){var w=pick(WINTER),wr=shuf(["fly south (migrate)","sleep all winter (hibernate)","store food and stay active","turn white to hide in snow","grow thicker fur and stay"].filter(function(x){return x!==w[2];})).slice(0,2);
+        return {e:w[0],q:"What do "+w[1].toLowerCase()+" do in winter?",a:cap(w[2]),opts:[cap(w[2])].concat(wr.map(cap)),tip:w[1]+" "+w[2]+"."};}
+      return natBank(L);}
+    var faithR=bank([[["🕯️","How many candles are on the Advent wreath?","4",["2","10"]],["🎄","Christmas is Jesus'…","Birthday",["Bedtime","Lunch"]],["👼","Who told Mary she would have a baby?","An angel",["A king","A shepherd"]],["🐑","Who visited baby Jesus first?","Shepherds",["Pirates","Robots"]],["🏠","Jesus was born in a…","Stable",["Castle","Spaceship"]]],
+      [["👨‍👩‍👦","The Holy Family is Jesus, Mary and…","Joseph",["Noah","Peter"]],["⭐","What led the Wise Men to Jesus?","A star",["A map","A GPS"]],["🎁","How many Wise Men are in the story?","3",["2","12"]],["🏙️","Jesus was born in the town of…","Bethlehem",["London","Rome"]],["👼","Angels are God's…","Messengers",["Pets","Chefs"]],["💜","The Advent candles are purple and…","Pink",["Green","Black"]]]]);
+
+    /* ======================= SKILL LISTS ======================= */
+    /* g = grade shown for each level, start = level they begin at */
+    var SK={
+     tyson:{grade:5,list:[
+      {id:"mult",ic:"✖️",n:"Multiplication",g:[4,5,5,5,6,6,7],start:3,gen:multQ},
+      {id:"mental",ic:"⚡",n:"Mental math",g:[4,5,5,6,6,7,7],start:2,gen:mentalQ},
+      {id:"div",ic:"➗",n:"Division",g:[4,5,5,5,6,6,7],start:2,gen:divQ},
+      {id:"word",ic:"📝",n:"Word problems",g:[4,5,5,5,6,6,7],start:2,gen:wordQ},
+      {id:"gov",ic:"🏛️",n:"Government",g:[5,5,5,6,7],start:1,gen:civicsQ},
+      {id:"earth",ic:"🌎",n:"People & environment",g:[5,5,5,7],start:1,gen:earthQ},
+      {id:"write",ic:"✍️",n:"Persuasive writing",g:[5,5,5,6,6,7],start:1,gen:writeQ},
+      {id:"read",ic:"📚",n:"Reading & words",g:[4,5,5,5,6,7],start:2,gen:readQ},
+      {id:"faith",ic:"🙏",n:"Faith & virtues",g:[5,5,5,6],start:1,gen:faithT}]},
+     riyek:{grade:1,list:[
+      {id:"sounds",ic:"🔤",n:"Sounds",g:[1,1,1,1,2,2,2],start:1,gen:soundsQ},
+      {id:"readw",ic:"📖",n:"Read it!",g:[1,1,1,2,2,2,3],start:1,gen:readR},
+      {id:"sight",ic:"⭐",n:"Magic words",g:[1,1,2],start:1,gen:sightQ},
+      {id:"add",ic:"➕",n:"Adding",g:[1,1,1,1,2,2,2,3,3],start:2,gen:addQ},
+      {id:"take",ic:"➖",n:"Taking away",g:[1,1,1,1,2,2,3],start:1,gen:takeQ},
+      {id:"pat",ic:"🔁",n:"Patterns & counting",g:[1,1,1,1,2,2,3],start:1,gen:patQ},
+      {id:"cal",ic:"📅",n:"Calendar & clocks",g:[1,1,1,1,1,2,2],start:1,gen:calQ},
+      {id:"code",ic:"🤖",n:"Robot code",g:[1,1,1,2,2],start:1,gen:codeQ},
+      {id:"nat",ic:"🌱",n:"Plants & animals",g:[1,1,2,2,3],start:1,gen:natQ},
+      {id:"faith",ic:"🙏",n:"Advent & Jesus",g:[1,1],start:1,gen:faithR}]}};
+    /* extra weight in Mixed Quest for what's coming up at school */
+    var FOCUS={tyson:{mult:2.5,div:1.2,write:1.3,gov:1.3},riyek:{sounds:1.6,readw:1.5,sight:1.3,add:1.4}};
+    var MATHS={tyson:["mult","mental","div","word"],riyek:["add","take","pat"]};
+    function skill(p,id){return SK[p].list.filter(function(s){return s.id===id;})[0];}
+
+    /* ======================= STATE ======================= */
+    function st(p){S.sq=S.sq||{};var o=S.sq[p]||(S.sq[p]={sk:{},recent:[],bolt:0,day:{date:"",sec:0,chest:0,half:0},total:0});
+      SK[p].list.forEach(function(s){if(!o.sk[s.id])o.sk[s.id]={lv:s.start,st:0,ms:0,n:0,ok:0,top:s.start};});
+      if(o.day.date!==todayIso())o.day={date:todayIso(),sec:0,chest:0,half:0};return o;}
+    function lvOf(p,id){return st(p).sk[id].lv;}
+    function gLab(s,lv){var g=s.g[lv-1];return "Gr "+g;}
+    function above(p,s,lv){return s.g[lv-1]>SK[p].grade;}
+
+    /* ======================= UI ======================= */
+    var G=null,box=function(){return $("#sqBody");},lastTouch=Date.now(),kbd=null;
+    function hdr(p){var o=st(p),m=Math.floor(o.day.sec/60);return m;}
+    function open(){openOv("ovSQ");$("#sqTitle").textContent="🏫 School Quest";
+      var f=function(p){home(p);};f.info=function(p){var o=st(p);return "Today: "+hdr(p)+" / 30 min studied";};
+      pickPlayer(box(),"Who's studying?","Questions get harder as you get better!",f);}
+    function studyBar(p){var o=st(p),m=Math.min(30,o.day.sec/60),w=el("div","sqtime "+p);
+      w.appendChild(el("span",null,o.day.chest?"🏆 30 minutes done today!":"📚 Study time today"));
+      var bar=el("div","sqbar"),fill=el("i");fill.style.width=(m/30*100)+"%";bar.appendChild(fill);w.appendChild(bar);
+      w.appendChild(el("b",null,Math.floor(o.day.sec/60)+" / 30 min"+(o.day.chest?" ✅":" → 🎁 +30 XP")));return w;}
+    function home(p){G=null;kbd=null;var b=box();b.textContent="";var o=st(p);
+      var top=el("div","sqhome");var hd=el("div","sqhd");hd.appendChild(el("span","mwho "+p,PC[p].name));hd.appendChild(el("span","sqsub","Lightning best: ⚡ "+(o.bolt||0)));top.appendChild(hd);
+      top.appendChild(studyBar(p));
+      var big=el("div","sqbig");
+      var mx=el("button","sqgo mix","▶ Mixed Quest");mx.appendChild(el("small",null,"10 questions from everything you're learning, with a boss at the end"));mx.addEventListener("click",function(){unlock();round(p,null);});
+      var lt=el("button","sqgo bolt","⚡ Lightning Round");lt.appendChild(el("small",null,"60 seconds of math. How many can you get?"));lt.addEventListener("click",function(){unlock();bolt(p);});
+      big.appendChild(mx);big.appendChild(lt);top.appendChild(big);
+      top.appendChild(el("h3","sqh","Pick a skill to level up"));
+      var gr=el("div","sqgrid");
+      SK[p].list.forEach(function(s){var k=o.sk[s.id],t=el("button","sqtile"+(above(p,s,k.lv)?" up":""));
+        t.appendChild(el("span","sqic",s.ic));t.appendChild(el("b",null,s.n));
+        var lv=el("span","sqlv","Lv "+k.lv+"/"+s.g.length+" · "+gLab(s,k.lv)+(above(p,s,k.lv)?" 🚀":""));t.appendChild(lv);
+        var pb=el("span","sqpips");for(var i=1;i<=s.g.length;i++)pb.appendChild(el("i",i<k.lv?"on":i===k.lv?"now":""));t.appendChild(pb);
+        t.addEventListener("click",function(){unlock();round(p,s.id);});gr.appendChild(t);});
+      top.appendChild(gr);
+      var bt=el("div","gbtns"),sw=el("button","quit","Switch player");sw.addEventListener("click",open);var dn=el("button","quit","Done");dn.addEventListener("click",function(){closeOv("ovSQ");});
+      bt.appendChild(sw);bt.appendChild(dn);top.appendChild(bt);b.appendChild(top);}
+
+    function chooseSkill(p){var o=st(p),list=SK[p].list,f=FOCUS[p]||{},tot=0,w=list.map(function(s){var k=o.sk[s.id],x=(f[s.id]||1)*(1+((s.g.length-k.lv)/s.g.length)*1.5+(k.ms?1:0));
+        if(o.recent.slice(-2).indexOf(s.id)>-1)x*=.25;tot+=x;return x;});
+      var r=Math.random()*tot;for(var i=0;i<list.length;i++){r-=w[i];if(r<=0)return list[i].id;}return list[0].id;}
+    function makeQ(p,sid,lvAdj){var s=skill(p,sid),o=st(p),lv=Math.min(s.g.length,Math.max(1,o.sk[sid].lv+(lvAdj||0))),q,t=0;
+      o.seenQ=o.seenQ||[];
+      do{t++;q=s.gen(lv);}while(t<12&&o.seenQ.indexOf(q.q+"|"+q.a)>-1);
+      o.seenQ.push(q.q+"|"+q.a);if(o.seenQ.length>60)o.seenQ.shift();
+      if(q.opts&&!q.keep)q.opts=shuf(q.opts);q.sid=sid;q.lv=lv;return q;}
+
+    function round(p,sid){G={p:p,mode:sid?"skill":"mix",sid:sid,i:0,n:10,right:0,xp:0,res:[],ups:[],streak:0,best:0};next();}
+    function next(){var g=G;if(!g)return;if(g.i>=g.n)return end();
+      var sid=g.sid||chooseSkill(g.p),boss=g.i===g.n-1;st(g.p).recent.push(sid);if(st(g.p).recent.length>6)st(g.p).recent.shift();
+      g.q=makeQ(g.p,sid,boss?1:0);g.q.boss=boss;g.tries=0;g.lock=false;render();}
+    function render(){var g=G,q=g.q,p=g.p,s=skill(p,q.sid),b=box();b.textContent="";kbd=null;
+      var top=el("div","mtop");var who=el("span","mwho "+p,PC[p].name+" · "+s.ic+" "+s.n+" Lv "+q.lv);top.appendChild(who);
+      if(g.mode!=="bolt"){var dots=el("div","mdots");for(var k=0;k<g.n;k++)dots.appendChild(el("i",k<g.i?(g.res[k]?"ok":"no"):k===g.i?"now":""));top.appendChild(dots);}
+      else top.appendChild(el("span","sqclock",g.left+"s · ⚡ "+g.right));
+      b.appendChild(top);
+      if(g.streak>=2)b.appendChild(el("div","sqstreak","🔥 "+g.streak+" in a row!"));
+      var card=el("div","mcard sqcard"+(q.boss?" boss":""));
+      if(q.boss)card.appendChild(el("div","sqboss","👾 BOSS QUESTION · harder · triple XP"));
+      if(above(p,s,q.lv))card.appendChild(el("div","sqabove","🚀 "+gLab(s,q.lv)+" level: above your grade!"));
+      if(q.e)card.appendChild(el("div","qzemo",q.e));
+      if(q.pic)card.appendChild(el("div","sqpic",q.pic));
+      if(q.big)card.appendChild(el("div","sqword",q.big));
+      if(q.grid){var gd=el("div","sqgridq");gd.style.gridTemplateColumns="repeat("+q.grid.length+",1fr)";q.grid.forEach(function(r){r.forEach(function(c){gd.appendChild(el("span",c==="🤖"?"bot":"",c));});});card.appendChild(gd);}
+      var qq=el("div","qzq sqq");q.q.split("\n").forEach(function(line,i){if(i)qq.appendChild(el("br"));qq.appendChild(document.createTextNode(line));});card.appendChild(qq);
+      if(p==="riyek"){var sp=el("button","msay","🔊");sp.addEventListener("click",function(){say(q.say||q.q);});card.appendChild(sp);
+        if(!q.noSay||q.say)setTimeout(function(){if(G===g&&g.q===q)say(q.say||q.q);},250);}
+      b.appendChild(card);var fb=el("div","mfb","");b.appendChild(fb);g.fb=fb;
+      if(q.num&&g.mode!=="bolt")keypad(q,b);
+      else{if(q.num){q.opts=shuf(mcN(+q.a,[+q.a+10,+q.a-1,+q.a+1]));}
+        var ch=el("div","qzopts sqopts"+(q.emo?" emo":"")+(q.opts.length===2?" two":""));q.opts.forEach(function(o){var bt=el("button","qzo",o);bt.addEventListener("click",function(){answer(o,bt);});ch.appendChild(bt);});b.appendChild(ch);}
+      b.scrollTop=0;}
+    function keypad(q,b){var wrap=el("div","sqpad"),disp=el("div","sqdisp","");wrap.appendChild(disp);var val="";
+      function upd(){disp.textContent=val||" ";}
+      var keys=["7","8","9","4","5","6","1","2","3",q.a.indexOf(".")>-1?".":"","0","⌫"],kg=el("div","sqkeys");
+      keys.forEach(function(k){var bt=el("button","sqk"+(k?"":" off"),k);if(k)bt.addEventListener("click",function(){press(k);});kg.appendChild(bt);});
+      var ok=el("button","sqk ok","✓ Check");ok.addEventListener("click",function(){press("ok");});kg.appendChild(ok);wrap.appendChild(kg);b.appendChild(wrap);
+      function press(k){if(G&&G.lock)return;if(k==="⌫")val=val.slice(0,-1);else if(k==="ok"){if(val){answer(val,null);val="";}}else if(val.length<9&&!(k==="."&&val.indexOf(".")>-1))val+=k;upd();}
+      kbd=press;upd();}
+    function same(a,b2){if(a===b2)return true;var x=parseFloat(String(a).replace("−","-").replace(/,/g,"")),y=parseFloat(String(b2).replace("−","-").replace(/,/g,""));return !isNaN(x)&&!isNaN(y)&&/^[−\-\d.,]+$/.test(String(a))&&/^[−\-\d.,]+$/.test(String(b2))&&Math.abs(x-y)<1e-9;}
+    function answer(o,btn){var g=G,q=g.q,p=g.p,k=st(p).sk[q.sid],s=skill(p,q.sid);if(g.lock)return;lastTouch=Date.now();
+      if(same(o,q.a)){g.lock=true;var first=g.tries===0,pts=first?(q.boss?6:2):1;g.xp+=pts;if(first){g.right++;g.streak++;g.best=Math.max(g.best,g.streak);}g.res[g.i]=first;if(btn)btn.classList.add("right");
+        k.n++;if(first&&g.mode!=="bolt"){k.ok++;k.st++;k.ms=0;}
+        var msg=cheer()+"  +"+pts+" XP";
+        var need=above(p,s,k.lv)?4:3;if(first&&g.mode!=="bolt"&&q.lv>=k.lv&&k.st>=need&&k.lv<s.g.length){k.lv++;k.st=0;k.top=Math.max(k.top||0,k.lv);g.ups.push(s.ic+" "+s.n+" → Lv "+k.lv);msg="⬆️ LEVEL UP! "+s.n+" Lv "+k.lv+(above(p,s,k.lv)?" 🚀":"");toast(msg,PC[p].c);}
+        if(first&&g.streak>0&&g.streak%5===0){g.xp+=3;msg+="  🔥 Streak bonus +3";}
+        save();g.fb.className="mfb good";g.fb.textContent=msg;if(AC){try{tone("sine",660,990,0,.12,.2);tone("sine",990,1320,.12,.15,.2);}catch(e){}}
+        if(g.mode==="bolt"){g.i++;setTimeout(function(){if(G===g)bnext();},350);return;}
+        setTimeout(function(){if(G===g){g.i++;next();}},q.tip&&q.lv>=4?1500:1000);return;}
+      g.tries++;if(btn){btn.disabled=true;btn.classList.add("wrong");}if(AC){try{tone("square",220,150,0,.2,.1);}catch(e){}}
+      if(g.mode==="bolt"){g.streak=0;g.fb.className="mfb bad";g.fb.textContent="It's "+q.a;g.lock=true;setTimeout(function(){if(G===g){g.i++;bnext();}},900);return;}
+      if(g.tries<2&&(p==="riyek"||(q.opts&&q.opts.length>2)||q.num)){g.fb.className="mfb try";g.fb.textContent=q.num?"Not quite. Check your work and try again!":"Almost! Try again 😊";if(p==="riyek")say("Almost! Try again.");return;}
+      g.lock=true;g.res[g.i]=false;g.streak=0;k.n++;k.st=0;k.ms++;
+      if(k.ms>=2&&k.lv>1){k.lv--;k.ms=0;}save();
+      g.fb.className="mfb bad";g.fb.textContent="The answer is: "+q.a;
+      $$("#sqBody .qzo").forEach(function(x){if(x.textContent===q.a)x.classList.add("right");});
+      var tip=el("div","sqtip");tip.appendChild(el("b",null,"💡 How it works"));tip.appendChild(el("p",null,q.tip||(/…|___/.test(q.q)?q.q.replace(/…|___/,q.a):q.q+" → "+q.a)));
+      var go=el("button","sqgo mix small","Got it ➜");go.addEventListener("click",function(){g.i++;next();});tip.appendChild(go);
+      g.fb.parentNode.insertBefore(tip,g.fb.nextSibling);if(p==="riyek")say("The answer is "+q.a+". "+(q.tip||""));
+      setTimeout(function(){try{tip.scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}},50);}
+    function toast(t,c){var d=el("div","sqtoast",t);d.style.background=c;document.body.appendChild(d);setTimeout(function(){d.remove();},1800);try{confetti(c);}catch(e){}if(G&&G.p==="riyek")say("Level up!");}
+    function end(){var g=G,p=g.p,b=box();b.textContent="";var bonus=g.right===g.n?10:g.right>=8?5:0;
+      var c=el("div","mend");c.appendChild(el("div","mstar",g.right>=9?"🏆":g.right>=7?"⭐":"💪"));c.appendChild(el("h3",null,g.right+" out of "+g.n+" first try!"));
+      if(g.best>=3)c.appendChild(el("p","mlvl","Best streak: 🔥 "+g.best));
+      if(g.ups.length){var u=el("div","squps");u.appendChild(el("b",null,"Level ups this round"));g.ups.forEach(function(x){u.appendChild(el("span",null,"⬆️ "+x));});c.appendChild(u);}
+      else c.appendChild(el("p","mlvl",g.right>=7?"So close to levelling up. Keep going!":"Every round makes your brain stronger!"));
+      var got=brainXP(p,g.xp+bonus,"School Quest");c.appendChild(el("div","earn",got>0?"+"+got+" XP":"Brain XP maxed today, but your levels still count!"));
+      c.appendChild(studyBar(p));
+      var bt=el("div","gbtns"),a=el("button","go","Keep going ➜");a.addEventListener("click",function(){round(p,g.sid);});
+      var h=el("button","quit","Skills");h.addEventListener("click",function(){home(p);});var d=el("button","quit","Done");d.addEventListener("click",function(){closeOv("ovSQ");});
+      bt.appendChild(a);bt.appendChild(h);bt.appendChild(d);c.appendChild(bt);b.appendChild(c);if(g.right>=9)confetti(PC[p].c);
+      if(p==="riyek")say("Great job Riyek! You got "+g.right+"!");G=null;}
+
+    function bolt(p){G={p:p,mode:"bolt",i:0,n:999,right:0,xp:0,res:[],ups:[],streak:0,best:0,left:60};var g=G;
+      g.timer=setInterval(function(){if(G!==g){clearInterval(g.timer);return;}g.left--;var c=$("#sqBody .sqclock");if(c)c.textContent=g.left+"s · ⚡ "+g.right;
+        if(g.left<=0){clearInterval(g.timer);boltEnd();}},1000);bnext();}
+    function bnext(){var g=G;if(!g||g.mode!=="bolt"||g.left<=0)return;var sid=pick(MATHS[g.p]);g.q=makeQ(g.p,sid,-1);g.q.tip="";g.tries=0;g.lock=false;render();}
+    function boltEnd(){var g=G,p=g.p,o=st(p),b=box();b.textContent="";var nb=g.right>(o.bolt||0);if(nb)o.bolt=g.right;save();
+      var c=el("div","mend");c.appendChild(el("div","mstar",nb?"🏆":"⚡"));c.appendChild(el("h3",null,g.right+" right in 60 seconds!"));
+      c.appendChild(el("p","mlvl",nb?"NEW PERSONAL BEST!":"Your best: "+o.bolt));
+      var got=brainXP(p,Math.min(20,g.right),"Lightning Round");c.appendChild(el("div","earn",got>0?"+"+got+" XP":"Brain XP maxed today"));
+      var bt=el("div","gbtns"),a=el("button","go","Again!");a.addEventListener("click",function(){bolt(p);});var h=el("button","quit","Skills");h.addEventListener("click",function(){home(p);});
+      bt.appendChild(a);bt.appendChild(h);c.appendChild(bt);b.appendChild(c);if(nb)confetti(PC[p].c);G=null;}
+
+    /* study clock: counts while a question is on screen and someone touched it in the last 2 minutes */
+    setInterval(function(){var ov=$("#ovSQ");if(!ov||ov.hidden||document.hidden)return;var p=G&&G.p;if(!p)return;if(Date.now()-lastTouch>120000)return;
+      var o=st(p);o.day.sec+=5;
+      if(!o.day.half&&o.day.sec>=900){o.day.half=1;toast("📚 15 minutes! Halfway to the chest!",PC[p].c);}
+      if(!o.day.chest&&o.day.sec>=1800){o.day.chest=1;addXP(p,30,"30 minutes of study!");toast("🏆 30 MINUTES STUDIED! +30 XP",PC[p].c);}
+      save();},5000);
+    document.addEventListener("pointerdown",function(){lastTouch=Date.now();},true);
+    document.addEventListener("keydown",function(e){if(!kbd||$("#ovSQ").hidden)return;var k=e.key;if(/^[0-9.]$/.test(k))kbd(k);else if(k==="Backspace")kbd("⌫");else if(k==="Enter")kbd("ok");else return;e.preventDefault();});
+    return {open:open,SK:SK,make:makeQ,st:st,cur:function(){return G;}};
+  })();
+  window.SQX=SQX;$("#schoolBtn").addEventListener("click",SQX.open);
+
 
   /* ---------- School this month card ---------- */
   function renderSchool(){
