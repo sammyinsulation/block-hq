@@ -1081,7 +1081,7 @@ var MATH=(function(){
 
 /* ---------- SCHOOL: what the boys are learning (from teacher emails). Update this block each month. ---------- */
 var SCHOOL={
- version:"2026-12b", month:"December 2026", updated:"Nov 30, 2026",
+ version:"2026-12b", month:"December 2026", updated:"Dec 1, 2026",
  /* school days off: the 8am school alarm stays quiet on these */
  off:[["2026-12-19","2027-01-03"]],
  kids:{
@@ -1126,6 +1126,7 @@ var SCHOOL={
   ["","tyson","Send a box of tissues to Ms. Jackson's class"],
   ["","family","Snow gear every day: boots, snow pants, hat, mitts. Spare socks and gloves in their bags"],
   ["","tyson","School Climate Survey (Gr 4-8): fill in the opt-out form only if you don't want Tyson to take part"],
+  ["","family","Parent School Climate Survey (optional, anonymous): link is in the Parent/Guardian Letter in the Nov 30 OLOL Office email"],
   ["2026-12-04","tyson","Help Tyson review multiplication before Friday's test"]]
 };
 function schoolOff(k){return SCHOOL.off.some(function(r){return k>=r[0]&&k<=r[1];});}
