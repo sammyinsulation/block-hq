@@ -1,7 +1,7 @@
 {
- "version": "2026-12b",
+ "version": "2026-12c",
  "month": "December 2026",
- "updated": "Dec 1, 2026",
+ "updated": "Dec 7, 2026",
  "off": [
   [
    "2026-12-19",
@@ -13,14 +13,14 @@
    "teacher": "Ms. Jackson · Grade 4/5",
    "items": [
     [
-     "✖️",
+     "➗",
      "Math",
-     "Multiplication: 2-digit × 2-digit (and 1-digit × 2-digit). Test Friday Dec 4!"
+     "Introduction to division (multiplication unit finished)"
     ],
     [
      "📚",
      "Language",
-     "Novel study, comprehension questions, independent reading, persuasive paragraphs"
+     "Novel study, comprehension questions, independent reading, similes and metaphors (persuasive paragraphs finished)"
     ],
     [
      "🏛️",
@@ -30,7 +30,7 @@
     [
      "🙏",
      "Religion & Family Life",
-     "Holiness and conscience; God's gift of self"
+     "Advent; the 10 Commandments; God's gift of self"
     ],
     [
      "💛",
@@ -72,15 +72,16 @@
  },
  "focus": {
   "tyson": {
-   "mult": 4,
-   "write": 2.5,
+   "div": 3.5,
+   "fig": 3,
+   "read": 2,
    "gov": 2.5,
    "earth": 2,
    "faith": 2,
-   "read": 1.5,
+   "mult": 1.2,
    "mental": 1.2,
    "word": 1,
-   "div": 0.4
+   "write": 0.8
   },
   "riyek": {
    "sounds": 3,
@@ -128,21 +129,21 @@
    "2026-12-07",
    "",
    "family",
-   "Christmas gift shop ($3 a ticket, 2 gifts max)",
-   "Buy tickets on SchoolCashOnline ($3 each, max 2 per child)"
+   "Christmas gift shop: kids shop today",
+   "Make sure tickets are bought on SchoolCashOnline ($3 each, max 2)"
+  ],
+  [
+   "2026-12-07",
+   "",
+   "tyson",
+   "Grinch movie field trip: form + payment due TODAY",
+   "Return Tyson's field trip form and pay on SchoolCashOnline (no cash)"
   ],
   [
    "2026-12-08",
    "",
    "family",
-   "Christmas gift shop ($3 a ticket, 2 gifts max)",
-   ""
-  ],
-  [
-   "2026-12-10",
-   "09:30",
-   "family",
-   "Advent Mass at school",
+   "Gift shop make-up day (for kids absent Monday)",
    ""
   ],
   [
@@ -153,11 +154,25 @@
    "Pack Riyek's blue Home Reading folder"
   ],
   [
+   "2026-12-10",
+   "09:30",
+   "family",
+   "Advent Mass at school",
+   ""
+  ],
+  [
    "2026-12-11",
    "",
    "riyek",
    "Library day",
    ""
+  ],
+  [
+   "2026-12-11",
+   "",
+   "tyson",
+   "Assessment folder comes home · library day",
+   "Sign Tyson's assessment folder and send it back"
   ],
   [
    "2026-12-14",
@@ -170,8 +185,8 @@
    "2026-12-14",
    "",
    "tyson",
-   "Field trip (details coming)",
-   "Watch for the field trip form or fee"
+   "Field trip: The Grinch at the movie theatre (popcorn + drink included)",
+   ""
   ],
   [
    "2026-12-15",
@@ -218,9 +233,19 @@
  ],
  "parent": [
   [
-   "2026-11-30",
-   "riyek",
-   "Christmas concert RSVP is due today (link in the concert letter)"
+   "2026-12-07",
+   "tyson",
+   "Grinch field trip (Dec 14): return the form and pay on SchoolCashOnline (no cash) by Monday"
+  ],
+  [
+   "2026-12-11",
+   "tyson",
+   "Sign Tyson's assessment folder (comes home Fri Dec 11) and return it ASAP"
+  ],
+  [
+   "",
+   "family",
+   "Dec 4 OLOL Weekly Update is a PDF link in the OLOL Office email: open it yourself to check for anything new"
   ],
   [
    "",
@@ -246,15 +271,12 @@
    "",
    "family",
    "Parent School Climate Survey (optional, anonymous): link is in the Parent/Guardian Letter in the Nov 30 OLOL Office email"
-  ],
-  [
-   "2026-12-04",
-   "tyson",
-   "Help Tyson review multiplication before Friday's test"
   ]
  ],
- "app": "2026-11-30d",
+ "app": "2026-12-07a",
  "seen": [
+  "2026-12-04 OLOL Office: Weekly Update Dec 4",
+  "2026-12-04 Jackson: Week at a Glance Dec 7-11",
   "2026-11-30 OLOL Office: School Climate Survey (parent/guardian survey)",
   "2026-11-30 Burnett-Cooke: December Curriculum Update",
   "2026-11-30 Jackson: Gift shop",

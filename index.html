@@ -1081,53 +1081,280 @@ var MATH=(function(){
 
 /* ---------- SCHOOL: what the boys are learning (from teacher emails). Update this block each month. ---------- */
 var SCHOOL={
- version:"2026-12b", month:"December 2026", updated:"Dec 1, 2026",
- /* school days off: the 8am school alarm stays quiet on these */
- off:[["2026-12-19","2027-01-03"]],
- kids:{
-  tyson:{teacher:"Ms. Jackson · Grade 4/5",items:[
-   ["✖️","Math","Multiplication: 2-digit × 2-digit (and 1-digit × 2-digit). Test Friday Dec 4!"],
-   ["📚","Language","Novel study, comprehension questions, independent reading, persuasive paragraphs"],
-   ["🏛️","Social Studies","What government is and does; different views on environmental and social issues; balancing people's needs with caring for the environment"],
-   ["🙏","Religion & Family Life","Holiness and conscience; God's gift of self"],
-   ["💛","Virtue of the month","Hope"]]},
-  riyek:{teacher:"Mrs. Burnett-Cooke · Grade 1",items:[
-   ["🔤","Phonics","sh, th, ch sounds; -ck and -ng endings; ff, ll, ss, zz words; all, ull, oll words; blends like bl, st, spl, str"],
-   ["📖","Reading & writing","Magic words and high-frequency words, retelling Christmas stories, Christmas quick writes, neat upper and lower case printing"],
-   ["➕","Math","+0 and −0, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"],
-   ["🌱","Science","Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"],
-   ["🙏","Religion & Family Life","Advent, the Holy Family, angels as God's messengers, a new baby brings love"]]}},
- /* study focus from the teacher emails: weight in Mixed Quest (2+ = "In class now" on the skill map) */
- focus:{tyson:{mult:4,write:2.5,gov:2.5,earth:2,faith:2,read:1.5,mental:1.2,word:1,div:0.4},
-        riyek:{sounds:3,sight:2.5,readw:2.5,add:2.5,pat:2,cal:2,code:2,nat:2,faith:2,take:1}},
- /* [date, time, who, text, what a parent needs to do ("" if nothing)] */
- events:[
-  ["2026-11-30","","family","Last day for Angel Tree gifts + gift shop drop-off","Send gifts in today"],
-  ["2026-12-03","17:45","riyek","Christmas concert 6pm (arrive 5:45, wear Christmas colours)","Drive Riyek: drop off in the gym by 5:45 in Christmas colours"],
-  ["2026-12-04","","tyson","Multiplication test",""],
-  ["2026-12-04","","family","Gift shop: last drop-off day","Send any gift shop donations"],
-  ["2026-12-07","","family","Christmas gift shop ($3 a ticket, 2 gifts max)","Buy tickets on SchoolCashOnline ($3 each, max 2 per child)"],
-  ["2026-12-08","","family","Christmas gift shop ($3 a ticket, 2 gifts max)",""],
-  ["2026-12-10","09:30","family","Advent Mass at school",""],
-  ["2026-12-10","","riyek","Return blue Home Reading folder","Pack Riyek's blue Home Reading folder"],
-  ["2026-12-11","","riyek","Library day",""],
-  ["2026-12-14","","family","Christmas Hat Day",""],
-  ["2026-12-14","","tyson","Field trip (details coming)","Watch for the field trip form or fee"],
-  ["2026-12-15","","family","Candy Cane Day",""],
-  ["2026-12-16","","family","Christmas Character Day + Christmas luncheon","Check the office info about the luncheon"],
-  ["2026-12-17","","family","Christmas Sweater Day",""],
-  ["2026-12-18","","family","PJ Day · last school day before break",""],
-  ["2026-12-19","","family","Christmas break starts 🎄",""],
-  ["2027-01-04","","family","Back to school",""]],
- /* standing parent to-dos: [due date or "", who, text]. Undated ones stay until a parent taps ✓ */
- parent:[
-  ["2026-11-30","riyek","Christmas concert RSVP is due today (link in the concert letter)"],
-  ["","riyek","Initial Riyek's planner every evening"],
-  ["","tyson","Send a box of tissues to Ms. Jackson's class"],
-  ["","family","Snow gear every day: boots, snow pants, hat, mitts. Spare socks and gloves in their bags"],
-  ["","tyson","School Climate Survey (Gr 4-8): fill in the opt-out form only if you don't want Tyson to take part"],
-  ["","family","Parent School Climate Survey (optional, anonymous): link is in the Parent/Guardian Letter in the Nov 30 OLOL Office email"],
-  ["2026-12-04","tyson","Help Tyson review multiplication before Friday's test"]]
+ "version": "2026-12c",
+ "month": "December 2026",
+ "updated": "Dec 7, 2026",
+ "off": [
+  [
+   "2026-12-19",
+   "2027-01-03"
+  ]
+ ],
+ "kids": {
+  "tyson": {
+   "teacher": "Ms. Jackson · Grade 4/5",
+   "items": [
+    [
+     "➗",
+     "Math",
+     "Introduction to division (multiplication unit finished)"
+    ],
+    [
+     "📚",
+     "Language",
+     "Novel study, comprehension questions, independent reading, similes and metaphors (persuasive paragraphs finished)"
+    ],
+    [
+     "🏛️",
+     "Social Studies",
+     "What government is and does; different views on environmental and social issues; balancing people's needs with caring for the environment"
+    ],
+    [
+     "🙏",
+     "Religion & Family Life",
+     "Advent; the 10 Commandments; God's gift of self"
+    ],
+    [
+     "💛",
+     "Virtue of the month",
+     "Hope"
+    ]
+   ]
+  },
+  "riyek": {
+   "teacher": "Mrs. Burnett-Cooke · Grade 1",
+   "items": [
+    [
+     "🔤",
+     "Phonics",
+     "sh, th, ch sounds; -ck and -ng endings; ff, ll, ss, zz words; all, ull, oll words; blends like bl, st, spl, str"
+    ],
+    [
+     "📖",
+     "Reading & writing",
+     "Magic words and high-frequency words, retelling Christmas stories, Christmas quick writes, neat upper and lower case printing"
+    ],
+    [
+     "➕",
+     "Math",
+     "+0 and −0, counting on/back 1, 2, 3, pairs that make 10, doubles to 20, patterns, reading a calendar, position words for coding"
+    ],
+    [
+     "🌱",
+     "Science",
+     "Plant life cycles and needs; how animals and plants get ready for winter (migrate, hibernate)"
+    ],
+    [
+     "🙏",
+     "Religion & Family Life",
+     "Advent, the Holy Family, angels as God's messengers, a new baby brings love"
+    ]
+   ]
+  }
+ },
+ "focus": {
+  "tyson": {
+   "div": 3.5,
+   "fig": 3,
+   "read": 2,
+   "gov": 2.5,
+   "earth": 2,
+   "faith": 2,
+   "mult": 1.2,
+   "mental": 1.2,
+   "word": 1,
+   "write": 0.8
+  },
+  "riyek": {
+   "sounds": 3,
+   "sight": 2.5,
+   "readw": 2.5,
+   "add": 2.5,
+   "pat": 2,
+   "cal": 2,
+   "code": 2,
+   "nat": 2,
+   "faith": 2,
+   "take": 1
+  }
+ },
+ "events": [
+  [
+   "2026-11-30",
+   "",
+   "family",
+   "Last day for Angel Tree gifts + gift shop drop-off",
+   "Send gifts in today"
+  ],
+  [
+   "2026-12-03",
+   "17:45",
+   "riyek",
+   "Christmas concert 6pm (arrive 5:45, wear Christmas colours)",
+   "Drive Riyek: drop off in the gym by 5:45 in Christmas colours"
+  ],
+  [
+   "2026-12-04",
+   "",
+   "tyson",
+   "Multiplication test",
+   ""
+  ],
+  [
+   "2026-12-04",
+   "",
+   "family",
+   "Gift shop: last drop-off day",
+   "Send any gift shop donations"
+  ],
+  [
+   "2026-12-07",
+   "",
+   "family",
+   "Christmas gift shop: kids shop today",
+   "Make sure tickets are bought on SchoolCashOnline ($3 each, max 2)"
+  ],
+  [
+   "2026-12-07",
+   "",
+   "tyson",
+   "Grinch movie field trip: form + payment due TODAY",
+   "Return Tyson's field trip form and pay on SchoolCashOnline (no cash)"
+  ],
+  [
+   "2026-12-08",
+   "",
+   "family",
+   "Gift shop make-up day (for kids absent Monday)",
+   ""
+  ],
+  [
+   "2026-12-10",
+   "",
+   "riyek",
+   "Return blue Home Reading folder",
+   "Pack Riyek's blue Home Reading folder"
+  ],
+  [
+   "2026-12-10",
+   "09:30",
+   "family",
+   "Advent Mass at school",
+   ""
+  ],
+  [
+   "2026-12-11",
+   "",
+   "riyek",
+   "Library day",
+   ""
+  ],
+  [
+   "2026-12-11",
+   "",
+   "tyson",
+   "Assessment folder comes home · library day",
+   "Sign Tyson's assessment folder and send it back"
+  ],
+  [
+   "2026-12-14",
+   "",
+   "family",
+   "Christmas Hat Day",
+   ""
+  ],
+  [
+   "2026-12-14",
+   "",
+   "tyson",
+   "Field trip: The Grinch at the movie theatre (popcorn + drink included)",
+   ""
+  ],
+  [
+   "2026-12-15",
+   "",
+   "family",
+   "Candy Cane Day",
+   ""
+  ],
+  [
+   "2026-12-16",
+   "",
+   "family",
+   "Christmas Character Day + Christmas luncheon",
+   "Check the office info about the luncheon"
+  ],
+  [
+   "2026-12-17",
+   "",
+   "family",
+   "Christmas Sweater Day",
+   ""
+  ],
+  [
+   "2026-12-18",
+   "",
+   "family",
+   "PJ Day · last school day before break",
+   ""
+  ],
+  [
+   "2026-12-19",
+   "",
+   "family",
+   "Christmas break starts 🎄",
+   ""
+  ],
+  [
+   "2027-01-04",
+   "",
+   "family",
+   "Back to school",
+   ""
+  ]
+ ],
+ "parent": [
+  [
+   "2026-12-07",
+   "tyson",
+   "Grinch field trip (Dec 14): return the form and pay on SchoolCashOnline (no cash) by Monday"
+  ],
+  [
+   "2026-12-11",
+   "tyson",
+   "Sign Tyson's assessment folder (comes home Fri Dec 11) and return it ASAP"
+  ],
+  [
+   "",
+   "family",
+   "Dec 4 OLOL Weekly Update is a PDF link in the OLOL Office email: open it yourself to check for anything new"
+  ],
+  [
+   "",
+   "riyek",
+   "Initial Riyek's planner every evening"
+  ],
+  [
+   "",
+   "tyson",
+   "Send a box of tissues to Ms. Jackson's class"
+  ],
+  [
+   "",
+   "family",
+   "Snow gear every day: boots, snow pants, hat, mitts. Spare socks and gloves in their bags"
+  ],
+  [
+   "",
+   "tyson",
+   "School Climate Survey (Gr 4-8): fill in the opt-out form only if you don't want Tyson to take part"
+  ],
+  [
+   "",
+   "family",
+   "Parent School Climate Survey (optional, anonymous): link is in the Parent/Guardian Letter in the Nov 30 OLOL Office email"
+  ]
+ ]
 };
 function schoolOff(k){return SCHOOL.off.some(function(r){return k>=r[0]&&k<=r[1];});}
 
@@ -2627,6 +2854,48 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
 
     /* ======================= SKILL LISTS ======================= */
     /* g = grade shown for each level, start = level they begin at */
+    /* Similes & metaphors (Ms. Jackson, Dec 7-11). Kumon-style: spot it -> build it -> what it means -> all figures of speech -> idioms/rewriting */
+    var FIG_S=["The snow was as soft as a pillow.","He ran like the wind.","Her eyes sparkled like diamonds.","The baby slept like a log.","The lake was as smooth as glass.","My brother is as busy as a bee.","The puppy was as playful as a kitten.","Our hallway was as cold as a fridge.","She swims like a fish.","The cookie was as hard as a rock.","His voice was like thunder.","The road wound like a snake.","The bus was as packed as a can of sardines.","The stars shone like tiny lights."];
+    var FIG_M=["The classroom was a zoo.","Her smile was sunshine.","The snow was a white blanket.","Dad is a bear in the morning.","Time is a thief.","The stars were diamonds in the sky.","My little brother is a tornado.","The hallway was a freezer.","His heart is gold.","The moon was a silver coin.","Life is a rollercoaster.","The lake was a mirror.","The road was a ribbon across the hills.","Her room is a pigsty."];
+    var FIG_AS=[["cold","ice"],["busy","a bee"],["light","a feather"],["quiet","a mouse"],["brave","a lion"],["slow","a snail"],["sly","a fox"],["tall","a giraffe"],["white","snow"],["strong","an ox"],["sweet","honey"],["bright","the sun"],["flat","a pancake"],["wise","an owl"],["fast","a cheetah"],["hard","a rock"]];
+    var FIG_MEAN=[["🌞","'Her smile was sunshine' means…","She looked happy and warm",["She was very hot","She was outside","She wore yellow"],"A metaphor says she IS sunshine: bright and warm, like a happy smile."],
+      ["🐒","'The classroom was a zoo' means…","It was wild and noisy",["There were animals inside","It was very clean","It was a field trip"],"Zoos are loud and busy, so the class was loud and busy."],
+      ["🪵","'The baby slept like a log' means…","The baby slept very deeply",["The baby was made of wood","The baby fell down","The baby was outside"],"Logs don't move at all, so the baby slept without moving: very deeply."],
+      ["🐝","'Mom is as busy as a bee' means…","Mom has lots to do",["Mom makes honey","Mom is buzzing","Mom is outside"],"Bees work all day, so 'busy as a bee' means working hard on many things."],
+      ["🌪️","'My little brother is a tornado' means…","He makes a big mess fast",["He is a storm","He can fly","He is very quiet"],"A tornado spins and wrecks things fast, just like a messy little brother."],
+      ["⏳","'Time is a thief' means…","Time goes by and we can't get it back",["Clocks steal things","Time is a person","Someone stole a watch"],"A thief takes things away. Time 'takes' our hours and they don't come back."],
+      ["🧊","'The lake was a mirror' means…","The water was very still and shiny",["The lake was made of glass","You can comb your hair there","The lake was frozen solid"],"A mirror is smooth and reflects things. A calm lake reflects the sky."],
+      ["🪨","'The cookie was as hard as a rock' means…","The cookie was very hard to bite",["The cookie was grey","The cookie had rocks in it","The cookie was heavy"],"Rocks are very hard, so the simile tells us the cookie was VERY hard."],
+      ["💛","'His heart is gold' means…","He is very kind",["His heart is shiny","He is rich","He is sick"],"Gold is precious. A 'heart of gold' means someone is kind and good."],
+      ["🎢","'Life is a rollercoaster' means…","Life has ups and downs",["Life is a ride at a fair","Life is scary all the time","Life goes in a circle"],"A rollercoaster goes up and down, like good and hard times in life."]];
+    var FIG_ALL=[["The wind howled all night.","Personification","The wind can't really howl. Giving human or animal actions to a thing is personification."],
+      ["The leaves danced in the breeze.","Personification","Leaves can't dance like people: that's personification."],
+      ["The sun smiled down on us.","Personification","The sun can't smile. A human action given to a thing = personification."],
+      ["I've told you a million times!","Hyperbole","A million is a huge exaggeration. Exaggerating for effect is hyperbole."],
+      ["This backpack weighs a ton!","Hyperbole","It doesn't really weigh a ton. Big exaggeration = hyperbole."],
+      ["I'm so hungry I could eat a horse.","Hyperbole","Nobody can eat a horse: it's an exaggeration (hyperbole)."],
+      ["Buzz! went the bee.","Onomatopoeia","'Buzz' sounds like the noise it names: onomatopoeia."],
+      ["The bacon sizzled in the pan.","Onomatopoeia","'Sizzle' sounds like the sound itself: onomatopoeia."],
+      ["Splash! He jumped in the pool.","Onomatopoeia","'Splash' imitates the sound: onomatopoeia."]];
+    var FIG_IDI=[["🌧️","'It's raining cats and dogs' means…","It's raining very hard",["Pets are falling","It's a little rainy","Animals are wet"],"An idiom is a saying that doesn't mean the exact words. This one means heavy rain."],
+      ["🍰","'That test was a piece of cake' means…","The test was easy",["There was cake at the test","The test was delicious","The test was short"],"'A piece of cake' is an idiom for something easy."],
+      ["🦵","'Break a leg!' means…","Good luck!",["Be careful","Go to the doctor","Run faster"],"Actors say 'break a leg' to wish good luck. Idioms don't mean the exact words."],
+      ["🐱","'Let the cat out of the bag' means…","Tell a secret",["Free a pet","Go shopping","Make a mess"],"This idiom means telling something that was supposed to be a secret."],
+      ["🧊","'Break the ice' means…","Get people talking when they first meet",["Smash a frozen pond","Feel cold","Stop being friends"],"Breaking the ice means ending an awkward silence with new people."],
+      ["⏰","'Once in a blue moon' means…","Very rarely",["Every night","At bedtime","On cloudy days"],"A 'blue moon' is rare, so this idiom means almost never."],
+      ["🦋","'I have butterflies in my stomach' means…","I feel nervous",["I ate a bug","I'm hungry","I feel sick from food"],"That fluttery nervous feeling is called 'butterflies'. It's a metaphor turned idiom."]];
+    var FIG_SW=[["The classroom was like a zoo.","The classroom was a zoo."],["Her smile was like sunshine.","Her smile was sunshine."],["The lake was like a mirror.","The lake was a mirror."],["My brother is like a tornado.","My brother is a tornado."],["The snow was like a white blanket.","The snow was a white blanket."],["Life is like a rollercoaster.","Life is a rollercoaster."]];
+    function figQ(L){
+      if(L===1){var sim=Math.random()<.5,s=pick(sim?FIG_S:FIG_M);return {e:sim?"🔗":"🟰",q:"Simile or metaphor?\n\""+s+"\"",a:sim?"Simile":"Metaphor",opts:["Simile","Metaphor"],keep:true,tip:sim?"It compares using 'like' or 'as', so it's a simile.":"It says one thing IS another (no 'like' or 'as'), so it's a metaphor."};}
+      if(L===2){var p=pick(FIG_AS),w=shuf(FIG_AS.filter(function(x){return x!==p;})).slice(0,3).map(function(x){return x[1];});
+        return {e:"🧩",q:"Finish the simile:\n\"as "+p[0]+" as …\"",a:p[1],opts:[p[1]].concat(w),tip:"Pick something that is famous for being "+p[0]+": as "+p[0]+" as "+p[1]+"."};}
+      if(L===3)return B(pick(FIG_MEAN));
+      if(L===4){if(Math.random()<.35){var sim2=Math.random()<.5,s2=pick(sim2?FIG_S:FIG_M);return {e:"🔍",q:"What kind of figurative language?\n\""+s2+"\"",a:sim2?"Simile":"Metaphor",opts:shuf([sim2?"Simile":"Metaphor",sim2?"Metaphor":"Simile","Personification","Hyperbole"]),tip:sim2?"'Like' or 'as' = simile.":"Says it IS something else = metaphor."};}
+        var f=pick(FIG_ALL),others=shuf(["Simile","Metaphor","Personification","Hyperbole","Onomatopoeia"].filter(function(x){return x!==f[1];})).slice(0,3);
+        return {e:"🔍",q:"What kind of figurative language?\n\""+f[0]+"\"",a:f[1],opts:[f[1]].concat(others),tip:f[2]};}
+      if(Math.random()<.4){var sw=pick(FIG_SW),bad=sw[0].replace(" like "," as ");return {e:"🔁",q:"Change this simile into a metaphor:\n\""+sw[0]+"\"",a:sw[1],opts:[sw[1],bad,sw[0].replace(".", " sometimes."),sw[1].replace(" is "," isn't ").replace(" was "," wasn't ")],tip:"Drop 'like' or 'as' and say it IS the thing: that turns a simile into a metaphor."};}
+      return B(pick(FIG_IDI));}
+
     var SK={
      tyson:{grade:5,list:[
       {id:"mult",ic:"✖️",n:"Multiplication",g:[4,5,5,5,6,6,7],start:3,gen:multQ},
@@ -2637,6 +2906,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
       {id:"earth",ic:"🌎",n:"People & environment",g:[5,5,5,7],start:1,gen:earthQ},
       {id:"write",ic:"✍️",n:"Persuasive writing",g:[5,5,5,6,6,7],start:1,gen:writeQ},
       {id:"read",ic:"📚",n:"Reading & words",g:[4,5,5,5,6,7],start:2,gen:readQ},
+      {id:"fig",ic:"🔗",n:"Similes & metaphors",g:[4,5,5,6,7],start:1,gen:figQ},
       {id:"faith",ic:"🙏",n:"Faith & virtues",g:[5,5,5,6],start:1,gen:faithT}]},
      riyek:{grade:1,list:[
       {id:"sounds",ic:"🔤",n:"Sounds",g:[1,1,1,1,2,2,2],start:1,gen:soundsQ},
@@ -2831,7 +3101,7 @@ var PUZ={"t1":[["8/5k2/r6R/8/p7/2K5/8/8 w - - 0 1","h6a6",["h6e6","h6g6"]],["8/8
   renderSchool();setInterval(renderSchool,3600000);
 
   /* ---------- Live school updates: school.json is checked every 10 minutes ---------- */
-  var APP_BUILD="2026-11-30d";
+  var APP_BUILD="2026-12-07a";
   function pullSchool(){if(!window.fetch||location.protocol==="file:")return;
     fetch("school.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(!d||!d.version)return;
       var busy=$$(".ov:not([hidden])").length||document.querySelector("dialog[open]");
