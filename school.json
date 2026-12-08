@@ -1,7 +1,7 @@
 {
- "version": "2026-12c",
+ "version": "2026-12d",
  "month": "December 2026",
- "updated": "Dec 7, 2026",
+ "updated": "Dec 8, 2026",
  "off": [
   [
    "2026-12-19",
@@ -199,8 +199,8 @@
    "2026-12-16",
    "",
    "family",
-   "Christmas Character Day + Christmas luncheon",
-   "Check the office info about the luncheon"
+   "Christmas Character Day + Christmas ham lunch in the gym",
+   "Send $6 per child for the lunch if you didn't add it to the hot lunch order"
   ],
   [
    "2026-12-17",
@@ -271,10 +271,16 @@
    "",
    "family",
    "Parent School Climate Survey (optional, anonymous): link is in the Parent/Guardian Letter in the Nov 30 OLOL Office email"
+  ],
+  [
+   "2026-12-16",
+   "family",
+   "Christmas lunch (Wed Dec 16): send $6 per boy to the school if you didn't already add it to the hot lunch order"
   ]
  ],
  "app": "2026-12-07a",
  "seen": [
+  "2026-12-08 OLOL Office: Christmas Luncheon Dec 16",
   "2026-12-04 OLOL Office: Weekly Update Dec 4",
   "2026-12-04 Jackson: Week at a Glance Dec 7-11",
   "2026-11-30 OLOL Office: School Climate Survey (parent/guardian survey)",
