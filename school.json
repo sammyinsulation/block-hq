@@ -1,7 +1,7 @@
 {
- "version": "2026-12d",
+ "version": "2026-12e",
  "month": "December 2026",
- "updated": "Dec 8, 2026",
+ "updated": "Dec 9, 2026",
  "off": [
   [
    "2026-12-19",
@@ -175,6 +175,13 @@
    "Sign Tyson's assessment folder and send it back"
   ],
   [
+   "2026-12-11",
+   "",
+   "family",
+   "Photo re-take orders due (Colledge Studios)",
+   "Order re-take photos by Fri Dec 11 if you want them; late orders get an extra fee"
+  ],
+  [
    "2026-12-14",
    "",
    "family",
@@ -276,10 +283,16 @@
    "2026-12-16",
    "family",
    "Christmas lunch (Wed Dec 16): send $6 per boy to the school if you didn't already add it to the hot lunch order"
+  ],
+  [
+   "2026-12-11",
+   "family",
+   "Photo re-take orders (Colledge Studios) due Fri Dec 11; late orders get a handling/delivery fee"
   ]
  ],
  "app": "2026-12-07a",
  "seen": [
+  "2026-12-09 OLOL Office: Colledge Studios Photo Re-Take Orders due Dec 11",
   "2026-12-08 OLOL Office: Christmas Luncheon Dec 16",
   "2026-12-04 OLOL Office: Weekly Update Dec 4",
   "2026-12-04 Jackson: Week at a Glance Dec 7-11",
